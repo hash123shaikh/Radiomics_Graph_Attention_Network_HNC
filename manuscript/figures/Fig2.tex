@@ -162,8 +162,8 @@
   \textbf{External test:} HN1, \nPatMAA{} patients, MAASTRO Clinic. Never used for training or model selection.};
 \draw[stage, line width=2.5pt] (dev.east) -- (tst.west);
 
-%% ================================================================ no-edge control strip
-\node[anchor=west, font=\sffamily\fontsize{7.5}{9}\selectfont\bfseries, text=black!65] at (9.05,-0.48) {No-edge control (MLP)};
+%% ================================================================ no-graph control strip
+\node[anchor=west, font=\sffamily\fontsize{7.5}{9}\selectfont\bfseries, text=black!65] at (9.05,-0.48) {No-graph control (MLP)};
 \begin{scope}[every node/.append style={minimum height=8mm, text width=9mm, minimum width=10mm}]
   \node[blk=blue]   (cin) at (9.50,-1.60) {$\mathbf{x}_i$};
   \node[blk=gray]   (l1)  at (10.85,-1.60) {Linear 1\\(32)};

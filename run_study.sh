@@ -32,7 +32,7 @@ step 7  "graph networks: ablation, 3 other representations" bash -c "
         $PY scripts/train_population_graph.py --region total   --clinical mateus --n_jobs $J &&
         $PY scripts/train_population_graph.py --region primary --clinical burden --n_jobs $J &&
         $PY scripts/train_population_graph.py --region primary --clinical mateus --n_jobs $J"
-step 8  "graph versus edgeless network (all four representations)" bash -c "
+step 8  "graph versus no-graph network (all four representations)" bash -c "
         for p in popgnn_burden_total popgnn_total popgnn_burden popgnn; do $PY scripts/compare_graph_mlp.py --prefix \$p; done"
 step 9  "seed robustness"                       $PY scripts/seed_robustness.py --n_jobs "$J"
 step 10 "conventional classifiers"              $PY scripts/train_conventional_classifiers.py --region total --n_jobs "$J"

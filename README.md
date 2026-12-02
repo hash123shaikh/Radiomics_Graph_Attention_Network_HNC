@@ -6,7 +6,7 @@ after radiotherapy for head and neck cancer as well as a published deep learning
 **what actually drives their performance**: the patient graph, or how the tumour is described.
 
 <p align="center">
-  <img src="manuscript/figures/Fig2_architecture.png" width="100%" alt="Overview of the method: whole-tumour radiomic features, inductive patient graph, two message-passing layers, ten-seed ensemble, external evaluation, and the edgeless control">
+  <img src="manuscript/figures/Fig2_architecture.png" width="100%" alt="Overview of the method: whole-tumour radiomic features, inductive patient graph, two message-passing layers, ten-seed ensemble, external evaluation, and the no-graph control">
 </p>
 
 **Contents:** [The study in brief](#the-study-in-brief) ·
