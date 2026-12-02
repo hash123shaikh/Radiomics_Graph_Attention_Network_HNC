@@ -1,7 +1,6 @@
 # Population-graph manuscript (Arabian Journal for Science and Engineering submission)
 
-*Graph neural networks on primary and nodal tumour radiomics for outcome prediction in head and neck
-cancer: a multicentre external validation study.*
+*The tumour, not the graph: primary and nodal tumour radiomics drive graph neural network outcome prediction in head and neck cancer, a multicentre external validation study.*
 
 | Path | Content |
 |---|---|
