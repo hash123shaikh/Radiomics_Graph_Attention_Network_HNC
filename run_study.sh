@@ -37,4 +37,7 @@ step 8  "graph versus no-graph network (all four representations)" bash -c "
 step 9  "seed robustness"                       $PY scripts/seed_robustness.py --n_jobs "$J"
 step 10 "conventional classifiers"              $PY scripts/train_conventional_classifiers.py --region total --n_jobs "$J"
 step 11 "manuscript tables, figures, numbers"   $PY manuscript/scripts/make_assets.py
+step 12 "revision analyses: equivalence, matched-feature region contrast, volume baseline, calibration" bash -c "
+        $PY scripts/train_conventional_classifiers.py --region primary --n_jobs $J &&
+        $PY scripts/revision_checks.py && $PY manuscript/scripts/make_revision_tables.py"
 echo "=== Done. Results: outputs/results/   Manuscript assets: manuscript/generated/"

@@ -31,3 +31,6 @@
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+# AI peer-review reports (private, not for GitHub)
+/peer_review/

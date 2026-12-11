@@ -1,9 +1,9 @@
 \section*{Supplementary Note 1: Reporting guidelines and quality assessment}
 This study is reported according to three checklists: TRIPOD+AI for prediction models built with regression or machine learning, CLAIM 2024 for artificial intelligence in medical imaging, and CLEAR for radiomics. Its methodological quality was also scored with two radiomics-specific tools, METRICS and the Radiomics Quality Score (RQS). The author completed all five assessments. In the tables that follow, each item is marked as reported, partly reported, not reported or not applicable, and its location is given as a section, table or figure of the main text.
 
-The checklists are largely complete. Of the TRIPOD+AI items, 35 were reported, 11 partly reported, 3 not reported and 3 not applicable. For CLAIM 2024 the counts were 35, 4, 4 and 1, and for CLEAR 47, 3, 8 and 0. The METRICS score was 82.5\%, which falls in the ``excellent'' band, and the RQS was 14 of 36 points (38.9\%).
+The checklists are largely complete. Of the TRIPOD+AI items, 35 were reported, 11 partly reported, 3 not reported and 3 not applicable. For CLAIM 2024 the counts were 35, 4, 4 and 1, and for CLEAR 47, 3, 8 and 0. The self-assessed METRICS score was 84.3\% and the RQS was 15 of 36 points (41.7\%); both are self-assessments by the author.
 
-The items that were not fully met fall into three groups. Calibration and clinical utility were not assessed, because the study was designed as a benchmark of discrimination against a CNN for which only AUCs were published. Segmentation reliability and detailed imaging protocols could not be reported, because the public collections provide a single delineation per patient and describe acquisition only in their own reports. Finally, the extracted features and trained models are not released as files, but they can be regenerated exactly from the public images with the released code.
+The items that were not fully met fall into three groups. Clinical utility was not assessed and calibration only by its intercept and slope, because the study was designed as a benchmark of discrimination against a CNN for which only AUCs were published. Segmentation reliability and detailed imaging protocols could not be reported, because the public collections provide a single delineation per patient and describe acquisition only in their own reports. Finally, the extracted features and trained models are not released as files, but they can be regenerated exactly from the public images with the released code.
 
 
 \begin{longtable}{@{}L{0.06\linewidth}L{0.36\linewidth}L{0.08\linewidth}L{0.415\linewidth}@{}}
@@ -46,8 +46,8 @@ The items that were not fully met fall into three groups. Calibration and clinic
 12a & Use and partitioning of data & Yes & Sections 2.1 and 2.3 \\
 12b & Handling of predictors & Yes & Section 2.3 \\
 12c & Model type, building steps, tuning, internal validation & Yes & Sections 2.3--2.4 \\
-12d & Heterogeneity across clusters & Partly & Centre-based cohort split; per-fold ranges (Table 3) \\
-12e & Performance measures and model comparison & Partly & Section 2.5 (AUC, paired bootstrap); calibration and clinical utility not assessed \\
+12d & Heterogeneity across clusters & Partly & Centre-based cohort split; per-fold ranges (Table 4) \\
+12e & Performance measures and model comparison & Partly & Section 2.5 (AUC, paired bootstrap, equivalence test, calibration intercept and slope); clinical utility not assessed \\
 12f & Model updating & n/a & No updating performed \\
 12g & Calculation of predictions in evaluation & Yes & Section 2.3 (mean probability of the ten-seed ensemble); released code \\
 13 & Class imbalance & Yes & Weighted loss (Section 2.3); balanced class weights (Section 2.4) \\
@@ -70,7 +70,7 @@ The items that were not fully met fall into three groups. Calibration and clinic
 21 & Participants and events in each analysis & Yes & Table 1 (outcome cohorts); Section 3.1 \\
 22 & Full model specification & Partly & Section 2.3; Supplementary Table S1; released code (trained weights not released) \\
 23a & Performance with confidence intervals & Yes & Tables 3--5; Figs. 3--6; subgroups not analysed \\
-23b & Heterogeneity in performance across clusters & Partly & Per-fold ranges (Table 3) \\
+23b & Heterogeneity in performance across clusters & Partly & Per-fold ranges (Table 4) \\
 24 & Model updating results & n/a & No updating performed \\
 \grouprow{4}{Discussion}
 25 & Interpretation & Yes & Section 4 \\
@@ -167,7 +167,7 @@ The items that were not fully met fall into three groups. Calibration and clinic
 5 & Rationale for using a radiomic approach & Yes & Introduction, paragraphs 2--4 \\
 6 & Study objective(s) & Yes & Introduction, last paragraph \\
 \grouprow{4}{Method: study design}
-7 & Adherence to guidelines or checklists & Yes & Section 2.5; Table 2; Supplementary Tables S3--S7 \\
+7 & Adherence to guidelines or checklists & Yes & Section 2.5; Supplementary Tables S3--S7 \\
 8 & Ethical details & Yes & Declarations \\
 9 & Sample size calculation & Yes & Section 2.1 (based on availability) \\
 10 & Study nature & Yes & Section 2.1 (retrospective cohorts) \\
@@ -216,7 +216,7 @@ The items that were not fully met fall into three groups. Calibration and clinic
 45 & Flowchart for eligibility criteria & No & Numbers in Table 1; no flowchart \\
 46 & Feature statistics & Partly & Selector and subset size in Supplementary Table S1; feature names not listed \\
 47 & Model performance evaluation & Yes & Validation (Supplementary Table S1) and test (Tables 3--5) \\
-48 & Comparison with non-radiomic and combined approaches & Yes & Section 3.5; Table 3 \\
+48 & Comparison with non-radiomic and combined approaches & Yes & Sections 3.3 and 3.5; Table 4 \\
 \grouprow{4}{Discussion}
 49 & Overview of important findings & Yes & Section 4, paragraph 1 \\
 50 & Previous works with differences from the current study & Yes & Section 4, paragraphs 3--4 \\
@@ -232,7 +232,7 @@ The items that were not fully met fall into three groups. Calibration and clinic
 \end{longtable}
 
 \begin{longtable}{@{}L{0.04\linewidth}L{0.17\linewidth}L{0.37\linewidth}rcL{0.21\linewidth}@{}}
-\caption{METRICS self-assessment (Kocak et al., 2024). Score: weight if the item is met and 0 otherwise; conditional items whose condition does not apply (n/a) are excluded from the denominator. Total 0.7899 of 0.9575 applicable, METRICS score 82.5\% (excellent quality).}\label{tab:metrics}\\
+\caption{METRICS self-assessment (Kocak et al., 2024). Score: weight if the item is met and 0 otherwise; conditional items whose condition does not apply (n/a) are excluded from the denominator. Total 0.8075 of 0.9575 applicable, METRICS score 84.3\% (self-assessed).}\label{tab:metrics}\\
 \toprule
 \tabh{No.} & \tabh{Category} & \tabh{Item} & \tabh{Weight} & \tabh{Met} & \tabh{Comment} \\
 \midrule
@@ -264,7 +264,7 @@ The items that were not fully met fall into three groups. Calibration and clinic
 19 & \quad modelling & Handling of confounding factors & 0.0300 & No & Not adjusted \\
 20 & Metrics and & Appropriate performance evaluation metrics for task & 0.0352 & Yes & AUC \\
 21 & \quad comparison & Consideration of uncertainty & 0.0234 & Yes & Bootstrap; seed re-runs \\
-22 &  & Calibration assessment & 0.0176 & No & Not assessed \\
+22 &  & Calibration assessment & 0.0176 & Yes & Calibration intercept and slope (Section 3.5) \\
 23 &  & Use of uni-parametric imaging or proof of its inferiority & 0.0117 & Yes & CT only \\
 24 &  & Comparison with a non-radiomic approach or proof of added clinical value & 0.0293 & Yes & Clinical-only models \\
 25 &  & Comparison with simple or classical statistical models & 0.0176 & Yes & Logistic regression \\
@@ -274,11 +274,11 @@ The items that were not fully met fall into three groups. Calibration and clinic
 29 &  & Code availability & 0.0075 & Yes & Public repository \\
 30 &  & Model availability & 0.0075 & No & Not released \\
 \midrule
- & & Total score & 0.7899 & & 82.5\% of 0.9575 \\
+ & & Total score & 0.8075 & & 84.3\% of 0.9575 \\
 \end{longtable}
 
 \begin{longtable}{@{}L{0.04\linewidth}L{0.40\linewidth}ccL{0.34\linewidth}@{}}
-\caption{Radiomics Quality Score (Lambin et al., 2017) self-assessment. Total 14 of 36 points (38.9\%).}\label{tab:rqs}\\
+\caption{Radiomics Quality Score (Lambin et al., 2017) self-assessment. Total 15 of 36 points (41.7\%).}\label{tab:rqs}\\
 \toprule
 \tabh{No.} & \tabh{Criterion} & \tabh{Points} & \tabh{Range} & \tabh{Justification} \\
 \midrule
@@ -298,7 +298,7 @@ The items that were not fully met fall into three groups. Calibration and clinic
 7 & Detection and discussion of biological correlates & 0 & 0 to 1 & Not measured \\
 8 & Cut-off analyses & 0 & 0 to 1 & No risk groups \\
 9 & Discrimination statistics & 2 & 0 to 2 & AUC with bootstrap intervals \\
-10 & Calibration statistics & 0 & 0 to 2 & Not assessed \\
+10 & Calibration statistics & 1 & 0 to 2 & Calibration intercept and slope (Section 3.5) \\
 11 & Prospective study registered in a trial database & 0 & 0 to 7 & Retrospective \\
 12 & Validation & 3 & $-$5 to 5 & External, one other institution \\
 13 & Comparison to gold standard & 2 & 0 to 2 & T and N category models \\
@@ -306,5 +306,5 @@ The items that were not fully met fall into three groups. Calibration and clinic
 15 & Cost-effectiveness analysis & 0 & 0 to 1 & Not performed \\
 16 & Open science and data & 3 & 0 to 4 & Open images, segmentations and code \\
 \midrule
- & Total & 14 & $-$8 to 36 & 38.9\% of the maximum \\
+ & Total & 15 & $-$8 to 36 & 41.7\% of the maximum \\
 \end{longtable}

@@ -61,7 +61,8 @@ Table S3 & TRIPOD+AI checklist.\\[4pt]
 Table S4 & CLAIM 2024 checklist.\\[4pt]
 Table S5 & CLEAR checklist.\\[4pt]
 Table S6 & METRICS self-assessment.\\[4pt]
-Table S7 & Radiomics Quality Score self-assessment.\\
+Table S7 & Radiomics Quality Score self-assessment.\\[4pt]
+Table S8 & External AUC over the whole graph grid.\\
 \end{tabular}
 
 \clearpage
@@ -82,7 +83,7 @@ For every combination of endpoint, development design and input set, one configu
 \caption{External AUC on HN1 of the chosen configurations when retrained with disjoint ten-seed ensembles (seeds from 1000 onwards)}\label{tab:seed}
 \tabsetup
 \input{tables/tabS_seed}
-\tabnote{Reported, AUC of the model in Table~3 of the main text (seeds 0--9); SD, standard deviation over the re-runs; Above CNN, number of re-runs whose AUC exceeded that of the CNN.}
+\tabnote{Reported, AUC of the model in Table~4 of the main text (seeds 0--9); SD, standard deviation over the re-runs; Above CNN, number of re-runs whose AUC exceeded that of the CNN.}
 \end{table}
 
 \clearpage
@@ -91,4 +92,10 @@ For every combination of endpoint, development design and input set, one configu
 \renewcommand{\arraystretch}{1.15}
 \input{tables/tabS_checklists}
 }
+\clearpage
+\section*{External AUC over the whole graph grid}
+Table~S8 shows, for every endpoint, design and input set, the external AUC of the configuration chosen on validation and the distribution of the external AUC over all 162 graph configurations, with the share of configurations above the CNN and the Spearman correlation between validation and external AUC. It shows how much of any difference from the CNN depends on which configuration was selected.
+
+\input{tables/tabS_grid}
+
 \end{document}
