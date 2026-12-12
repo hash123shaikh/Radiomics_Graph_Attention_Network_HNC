@@ -1,62 +1,35 @@
-% Cover letter for the AJSE submission.
 \documentclass[11pt,a4paper]{article}
-\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage[a4paper,margin=2.5cm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
 \usepackage{microtype}
-\usepackage{xcolor}
-\usepackage{tabularx}
-\usepackage{booktabs}
 \usepackage[hidelinks]{hyperref}
-\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{7pt}
+\setlength{\parskip}{8pt}
 \begin{document}
 
-\begin{flushright}
-Hasan Shaikh\\
-Department of Computer Science and Engineering\\
-Aligarh Muslim University, Aligarh, Uttar Pradesh 202002, India\\
-\href{mailto:hasanshaikh3198@gmail.com}{hasanshaikh3198@gmail.com}\\[4pt]
 12 December 2026
-\end{flushright}
 
-The Editor-in-Chief\\
+Dr Junji Shiraishi\\
+Editor-in-Chief\\
 \emph{Radiological Physics and Technology}
 
-\textbf{Submission of an original research article: ``Graph neural networks for CT-based outcome prediction in head and neck cancer: does the patient graph matter?''}
+Dear Dr Shiraishi,
 
-Dear Editor,
+I am submitting the manuscript ``Graph neural networks for CT-based outcome prediction in head and neck cancer: does the patient graph matter?'' for consideration as a Research Article in \emph{Radiological Physics and Technology}.
 
-I am pleased to submit the above manuscript for consideration as an original article in \emph{Radiological Physics and Technology}.
+Graph neural networks that link each patient to similar patients are increasingly used to predict outcome from CT radiomics, but it is rarely tested whether the patient graph itself improves prediction. In this study, each graph model was compared with the identical network without the graph, using two public head and neck cancer cohorts (294 patients for development and 137 for external testing). The graph did not improve prediction of locoregional recurrence, distant metastasis or death, and both models assigned nearly the same risk to each patient. A simpler model therefore gives the same clinical risk stratification and is easier to use in practice.
 
-Graph neural networks that link each patient to similar patients are increasingly proposed for predicting outcome after radiotherapy from CT radiomics, but they are almost never compared with the same network trained without the graph. On the public protocol of a published convolutional neural network for head and neck cancer, this study paired every graph model with that control. The graph did not help: the two were equivalent within 0.05 AUC in 14 of 18 comparisons, gave nearly the same predicted risk to each test patient (Spearman correlation 0.96 to 0.97) and placed 81 to 88\% of patients in the same risk group. Both were poorly calibrated, and logistic regression on tumour volume alone did as well for distant metastasis and survival. For clinical physicists and radiation oncologists, the message is practical: a graph model needs the training patients at every prediction and is harder to deploy, so it should be compared with the same network without the graph and with simple clinical baselines before it is adopted. The code that reproduces every number is released.
+The manuscript is original, has not been published elsewhere and is not under consideration by another journal. There are no competing interests. All data are public, and the code is openly available.
 
-The manuscript is original, has not been published before and is not under consideration for publication elsewhere.
+Thank you for considering this manuscript.
 
-\textbf{Suggested reviewers}
+Yours sincerely,
 
-The following researchers hold a PhD, have published on radiomics, machine learning or computed tomography analysis in cancer, work at institutions in four countries other than India, and, to my knowledge, have no conflict of interest with me and no joint research activity in the last two years.
-
-\begin{tabularx}{\linewidth}{@{}l X l@{}}
-\toprule
-Name & Department and institution & E-mail \\
-\midrule
-Dr Urszula Smyczy\'nska & Department of Biostatistics and Translational Medicine, Medical University of \L\'od\'z, \L\'od\'z, Poland & urszula.smyczynska@umed.lodz.pl \\
-Dr Vojt\v{e}ch Bystr\'y & Bioinformatics Core Facility, Central European Institute of Technology (CEITEC), Masaryk University, Brno, Czech Republic & vojtech.bystry@ceitec.muni.cz \\
-Prof.\ Jo\~ao Luiz Azevedo de Carvalho & Department of Electrical Engineering, University of Bras\'ilia, Bras\'ilia, Brazil & joaocarvalho@unb.br \\
-Prof.\ Guillermo Cabrera-Vives & Department of Computer Science, University of Concepci\'on, Concepci\'on, Chile & guillecabrera@inf.udec.cl \\
-\bottomrule
-\end{tabularx}
-
-\smallskip
-{\small Relevant work: Smyczy\'nska -- radiomics and machine learning for predicting toxicity after head and neck radiotherapy (Cancers 2021); Bystr\'y -- radiogenomic risk stratification in head and neck cancer (Eur.\ J.\ Nucl.\ Med.\ Mol.\ Imaging 2023); Carvalho -- machine learning on CT radiomics for tumour and nodal staging (Cancers 2026); Cabrera-Vives -- machine learning and computer vision, including a CT dataset with tumour and lymph-node segmentations (Sci.\ Data 2026).}
-
-Thank you for considering this manuscript. I look forward to hearing from you.
-
-Yours sincerely,\\[4pt]
 Hasan Shaikh\\
-Department of Computer Science and Engineering, Aligarh Muslim University, Aligarh, India
+Department of Computer Science and Engineering\\
+Aligarh Muslim University, Aligarh 202002, India\\
+\href{mailto:hasanshaikh3198@gmail.com}{hasanshaikh3198@gmail.com}
 
 \end{document}

@@ -20,7 +20,7 @@ def main():
         print('already highlighted'); return
     out, n_win = [], 0
     for line in s.split('\n'):
-        cells = [c.strip() for c in line.rstrip().removesuffix('\\\\').split('&')]
+        _l = line.rstrip(); _l = _l[:-2] if _l.endswith('\\\\') else _l; cells = [c.strip() for c in _l.split('&')]
         if len(cells) == 7 and all(NUM.match(c) for c in cells[2:]):
             vals = [float(NUM.match(c).group(1)) for c in cells[2:]]
             best = max(vals)
