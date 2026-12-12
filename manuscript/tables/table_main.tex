@@ -10,22 +10,22 @@
 \rowcolor{tabhead}\color{white}\tabh{Design} & \color{white}\tabh{Inputs} & \color{white}\tabh{AUC} & \color{white}\tabh{AUC} & \color{white}\tabh{AUC} & \color{white}\tabh{AUC} & \color{white}\tabh{AUC} \\
 \midrule
 \grouprow{7}{Locoregional recurrence (2 years)}
-5-fold CV & Imaging & 0.53 & 0.62 (0.52--0.68) & 0.59 (0.55--0.62) & 0.58 (0.56--0.62) & 0.53 \\
- & Imaging + clinical & 0.57 & 0.59 (0.53--0.65) & 0.59 (0.50--0.64) & 0.68 (0.62--0.73) & 0.76 \\
-Cohort split & Imaging & 0.45 & 0.63 [0.51, 0.74] & 0.64 [0.52, 0.75] & 0.54 [0.41, 0.67] & 0.34 \\
- & Imaging + clinical & 0.59 & 0.60 [0.46, 0.72] & 0.58 [0.45, 0.71] & 0.75 [0.66, 0.84] & 0.75 \\
+5-fold CV & Imaging & 0.53 & \cellcolor{tabwin}\textbf{0.62} (0.52--0.68) & 0.59 (0.55--0.62) & 0.58 (0.56--0.62) & 0.53 \\
+ & Imaging + clinical & 0.57 & \cellcolor{tabwin}0.59 (0.53--0.65) & 0.59 (0.50--0.64) & 0.68 (0.62--0.73) & \textbf{0.76} \\
+Cohort split & Imaging & 0.45 & \cellcolor{tabwin}0.63 [0.51, 0.74] & \textbf{0.64} [0.52, 0.75] & 0.54 [0.41, 0.67] & 0.34 \\
+ & Imaging + clinical & 0.59 & \cellcolor{tabwin}0.60 [0.46, 0.72] & 0.58 [0.45, 0.71] & \textbf{0.75} [0.66, 0.84] & \textbf{0.75} \\
 \grouprow{7}{Distant metastasis (2 years)}
-5-fold CV & Imaging & 0.83 & 0.85 (0.82--0.86) & 0.85 (0.81--0.87) & 0.87 (0.84--0.89) & 0.85 \\
- & Imaging + clinical & 0.88 & 0.87 (0.85--0.88) & 0.86 (0.85--0.88) & 0.86 (0.83--0.89) & 0.87 \\
-Cohort split & Imaging & 0.89 & 0.87 [0.71, 0.99] & 0.86 [0.70, 0.99] & 0.82 [0.63, 0.98] & 0.85 \\
- & Imaging + clinical & 0.93 & 0.85 [0.68, 0.98] & 0.86 [0.71, 0.97] & 0.88 [0.74, 0.99] & 0.89 \\
+5-fold CV & Imaging & 0.83 & \cellcolor{tabwin}0.85 (0.82--0.86) & 0.85 (0.81--0.87) & \textbf{0.87} (0.84--0.89) & 0.85 \\
+ & Imaging + clinical & \textbf{0.88} & 0.87 (0.85--0.88) & 0.86 (0.85--0.88) & 0.86 (0.83--0.89) & 0.87 \\
+Cohort split & Imaging & \textbf{0.89} & 0.87 [0.71, 0.99] & 0.86 [0.70, 0.99] & 0.82 [0.63, 0.98] & 0.85 \\
+ & Imaging + clinical & \textbf{0.93} & 0.85 [0.68, 0.98] & 0.86 [0.71, 0.97] & 0.88 [0.74, 0.99] & 0.89 \\
 \grouprow{7}{Overall survival (4 years)}
-5-fold CV & Imaging & 0.63 & 0.73 (0.72--0.75) & 0.74 (0.74--0.75) & 0.73 (0.72--0.74) & 0.72 \\
- & Imaging + clinical & 0.68 & 0.72 (0.70--0.74) & 0.72 (0.71--0.73) & 0.74 (0.74--0.75) & 0.72 \\
-Cohort split & Imaging & 0.67 & 0.72 [0.61, 0.82] & 0.73 [0.63, 0.83] & 0.73 [0.63, 0.82] & 0.72 \\
- & Imaging + clinical & 0.69 & 0.70 [0.58, 0.80] & 0.72 [0.61, 0.81] & 0.73 [0.62, 0.82] & 0.73 \\
+5-fold CV & Imaging & 0.63 & \cellcolor{tabwin}0.73 (0.72--0.75) & \textbf{0.74} (0.74--0.75) & 0.73 (0.72--0.74) & 0.72 \\
+ & Imaging + clinical & 0.68 & \cellcolor{tabwin}0.72 (0.70--0.74) & 0.72 (0.71--0.73) & \textbf{0.74} (0.74--0.75) & 0.72 \\
+Cohort split & Imaging & 0.67 & \cellcolor{tabwin}0.72 [0.61, 0.82] & \textbf{0.73} [0.63, 0.83] & \textbf{0.73} [0.63, 0.82] & 0.72 \\
+ & Imaging + clinical & 0.69 & \cellcolor{tabwin}0.70 [0.58, 0.80] & 0.72 [0.61, 0.81] & \textbf{0.73} [0.62, 0.82] & \textbf{0.73} \\
 \botrule
 \end{tabularx}
-\tabnote{5-fold CV: mean (range) of the five per-fold AUCs; cohort split: AUC [95\% bootstrap CI]. GNN, graph neural network; MLP, multilayer perceptron; RF, random forest. $^{a}$Published CNN~\cite{mateus2023}; values from the original report. $^{b}$Whole-tumour features and tumour-burden clinical variables; the GNN is the best of GCN, GraphSAGE and GAT on validation (architectures in Table S1), and the MLP is the same network without edges, chosen separately. $^{c}$L2-penalised logistic regression or random forest on the same whole-tumour features with the extended clinical set (age, sex, HPV status, T and N category, subsite, concurrent chemotherapy), chosen on validation. $^{d}$L2-penalised logistic regression ($C=0.3$) on the whole-tumour GTV volume alone (imaging rows) or with the extended clinical set (imaging + clinical rows); no selection.}
+\tabnote{Bold, highest AUC in the row; shaded, graph model above the published CNN. 5-fold CV: mean (range) of the five per-fold AUCs; cohort split: AUC [95\% bootstrap CI]. GNN, graph neural network; MLP, multilayer perceptron; RF, random forest. $^{a}$Published CNN~\cite{mateus2023}; values from the original report. $^{b}$Whole-tumour features and tumour-burden clinical variables; the GNN is the best of GCN, GraphSAGE and GAT on validation (architectures in Table S1), and the MLP is the same network without edges, chosen separately. $^{c}$L2-penalised logistic regression or random forest on the same whole-tumour features with the extended clinical set (age, sex, HPV status, T and N category, subsite, concurrent chemotherapy), chosen on validation. $^{d}$L2-penalised logistic regression ($C=0.3$) on the whole-tumour GTV volume alone (imaging rows) or with the extended clinical set (imaging + clinical rows); no selection.}
 \end{widetab}
 \end{table*}

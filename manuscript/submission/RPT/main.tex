@@ -288,6 +288,8 @@
 % header colour and a group row that carries a p value in the last of five columns (Table 1)
 \definecolor{tabhead}{RGB}{0,95,107}
 \newcommand{\grouprowp}[2]{\rowcolor{tabgroup}\multicolumn{4}{l}{\textbf{#1}} & #2 \\}
+% highlight colour for cells where the graph model outperforms the published CNN (Table 5)
+\definecolor{tabwin}{RGB}{255,232,170}
 % ---- end tables/tablestyle.tex ----
 
 
@@ -459,29 +461,33 @@ Model development followed four sequential stages (Fig.~\ref{fig:dev}). The deve
 The graph model was evaluated against five reference models (Table~\ref{tab:models}). The matched no-graph model provided the primary comparison, as it differed from the graph model only in the absence of patient links. The published CNN~\cite{mateus2023}, a two-dimensional network developed on the same patients and designs, served as the deep learning benchmark; its external AUCs were taken from the original report because individual predictions are not publicly available. Conventional machine learning comprised L2-penalised logistic regression and random forests~\cite{pedregosa2011sklearn,breiman2001rf}, trained on the same radiomic features with an extended clinical set (age, sex, human papillomavirus (HPV) status, T and N category, tumour subsite and concurrent chemotherapy) and selected by the same criterion as the graph model. Three logistic regression models without tuning, based on tumour volume, the extended clinical set and their combination, represented information that is routinely available and thus defined the performance that an imaging model must exceed to be of clinical value.
 
 % ---- begin tables/table_models.tex ----
-% Table 2. Models evaluated in this study (Sections 2.6-2.8).
+% Table 2. Models evaluated in this study (Sections 2.6-2.8). Colour-coded role column.
+\definecolor{roleA}{RGB}{204,232,229}  % index model
+\definecolor{roleB}{RGB}{214,229,244}  % matched control
+\definecolor{roleC}{RGB}{253,233,200}  % deep learning benchmark
+\definecolor{roleD}{RGB}{231,224,243}  % conventional machine learning
+\definecolor{roleE}{RGB}{234,234,231}  % clinical baselines
+\providecommand{\rolecell}[2]{\cellcolor{#1}\textbf{#2}}
 \begin{table}[!htb]
 \centering
 \begin{widetab}
-\caption{Models evaluated in this study}\label{tab:models}
-\tabsetup\renewcommand{\arraystretch}{1.18}
-\begin{tabularx}{\linewidth}{Q{3.0cm} Q{3.3cm} J Q{2.6cm}}
+\caption{Models evaluated in this study, grouped by their role in the analysis}\label{tab:models}
+\tabsetup\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.25cm} Q{3.0cm} Q{3.25cm} J}
 \toprule
-\rowcolor{tabhead}\color{white}\tabh{Model} & \color{white}\tabh{Input data} & \color{white}\tabh{Description} & \color{white}\tabh{Role} \\
+\rowcolor{tabhead}\color{white}\tabh{Role} & \color{white}\tabh{Model} & \color{white}\tabh{Input data} & \color{white}\tabh{Description} \\
 \midrule
-Graph neural network (GCN, GraphSAGE or GAT) & Selected radiomic features (2--8), with or without clinical variables & Patients linked to their 5--20 most similar training patients; two message-passing layers & Index model \\
-\addlinespace
-Multilayer perceptron & As for the graph model & Identical architecture and training without patient links & Matched control \\
-\addlinespace
-Published CNN~\cite{mateus2023} & Axial CT slice of largest tumour area, with or without clinical variables & Two-dimensional convolutional network on the same patients and designs; AUC from the original report & Deep learning benchmark \\
-\addlinespace
-Logistic regression (L2) or random forest & Radiomic features and extended clinical variables$^{a}$ & Tuned and selected as for the graph model & Conventional machine learning \\
-\addlinespace
-Logistic regression, tumour volume & Volume of primary and nodal GTV & Single-variable model without tuning & Clinical baseline \\
-\addlinespace
-Logistic regression, clinical variables & Extended clinical variables$^{a}$ & Multivariable model without tuning & Clinical baseline \\
-\addlinespace
-Logistic regression, volume and clinical variables & Both of the above & Multivariable model without tuning & Clinical baseline \\
+\rolecell{roleA}{Index model} & \textbf{Graph neural network} (GCN, GraphSAGE or GAT) & 2--8 selected radiomic features, with or without clinical variables & Each patient is linked to the 5--20 most similar training patients; two message-passing layers combine the patient's features with those of the linked patients \\
+\arrayrulecolor{black!12}\midrule\arrayrulecolor{black}
+\rolecell{roleB}{Matched control} & \textbf{Multilayer perceptron} (no-graph model) & Identical to the graph model & Same architecture and training without patient links; isolates the contribution of the graph (primary comparison) \\
+\arrayrulecolor{black!12}\midrule\arrayrulecolor{black}
+\rolecell{roleC}{Deep learning benchmark} & \textbf{Published CNN}~\cite{mateus2023} & Axial CT slice through the largest tumour area, with or without clinical variables & Two-dimensional convolutional network developed on the same patients and designs; AUC taken from the original report \\
+\arrayrulecolor{black!12}\midrule\arrayrulecolor{black}
+\rolecell{roleD}{Conventional machine learning} & \textbf{Logistic regression (L2)} or \textbf{random forest} & Radiomic features and extended clinical variables$^{a}$ & Tuned and selected by the same procedure as the graph model \\
+\arrayrulecolor{black!12}\midrule\arrayrulecolor{black}
+\cellcolor{roleE} & \textbf{Tumour volume} & Volume of primary and nodal GTV & Logistic regression on a single variable, without tuning \\
+\cellcolor{roleE} & \textbf{Clinical variables} & Extended clinical variables$^{a}$ & Logistic regression, without tuning \\
+\multirow{-3}{=}{\cellcolor{roleE}\textbf{Clinical baselines}} & \textbf{Volume + clinical variables} & Both of the above & Logistic regression, without tuning; information routinely available in practice \\
 \botrule
 \end{tabularx}
 \tabnote{AUC, area under the receiver operating characteristic curve; CNN, convolutional neural network; GAT, graph attention network; GCN, graph convolutional network; GTV, gross tumour volume. $^{a}$Age, sex, human papillomavirus status, T and N category, tumour subsite and concurrent chemotherapy.}
@@ -614,23 +620,23 @@ External performance of all models is summarised in Table~\ref{tab:main} and Fig
 \rowcolor{tabhead}\color{white}\tabh{Design} & \color{white}\tabh{Inputs} & \color{white}\tabh{AUC} & \color{white}\tabh{AUC} & \color{white}\tabh{AUC} & \color{white}\tabh{AUC} & \color{white}\tabh{AUC} \\
 \midrule
 \grouprow{7}{Locoregional recurrence (2 years)}
-5-fold CV & Imaging & 0.53 & 0.62 (0.52--0.68) & 0.59 (0.55--0.62) & 0.58 (0.56--0.62) & 0.53 \\
- & Imaging + clinical & 0.57 & 0.59 (0.53--0.65) & 0.59 (0.50--0.64) & 0.68 (0.62--0.73) & 0.76 \\
-Cohort split & Imaging & 0.45 & 0.63 [0.51, 0.74] & 0.64 [0.52, 0.75] & 0.54 [0.41, 0.67] & 0.34 \\
- & Imaging + clinical & 0.59 & 0.60 [0.46, 0.72] & 0.58 [0.45, 0.71] & 0.75 [0.66, 0.84] & 0.75 \\
+5-fold CV & Imaging & 0.53 & \cellcolor{tabwin}\textbf{0.62} (0.52--0.68) & 0.59 (0.55--0.62) & 0.58 (0.56--0.62) & 0.53 \\
+ & Imaging + clinical & 0.57 & \cellcolor{tabwin}0.59 (0.53--0.65) & 0.59 (0.50--0.64) & 0.68 (0.62--0.73) & \textbf{0.76} \\
+Cohort split & Imaging & 0.45 & \cellcolor{tabwin}0.63 [0.51, 0.74] & \textbf{0.64} [0.52, 0.75] & 0.54 [0.41, 0.67] & 0.34 \\
+ & Imaging + clinical & 0.59 & \cellcolor{tabwin}0.60 [0.46, 0.72] & 0.58 [0.45, 0.71] & \textbf{0.75} [0.66, 0.84] & \textbf{0.75} \\
 \grouprow{7}{Distant metastasis (2 years)}
-5-fold CV & Imaging & 0.83 & 0.85 (0.82--0.86) & 0.85 (0.81--0.87) & 0.87 (0.84--0.89) & 0.85 \\
- & Imaging + clinical & 0.88 & 0.87 (0.85--0.88) & 0.86 (0.85--0.88) & 0.86 (0.83--0.89) & 0.87 \\
-Cohort split & Imaging & 0.89 & 0.87 [0.71, 0.99] & 0.86 [0.70, 0.99] & 0.82 [0.63, 0.98] & 0.85 \\
- & Imaging + clinical & 0.93 & 0.85 [0.68, 0.98] & 0.86 [0.71, 0.97] & 0.88 [0.74, 0.99] & 0.89 \\
+5-fold CV & Imaging & 0.83 & \cellcolor{tabwin}0.85 (0.82--0.86) & 0.85 (0.81--0.87) & \textbf{0.87} (0.84--0.89) & 0.85 \\
+ & Imaging + clinical & \textbf{0.88} & 0.87 (0.85--0.88) & 0.86 (0.85--0.88) & 0.86 (0.83--0.89) & 0.87 \\
+Cohort split & Imaging & \textbf{0.89} & 0.87 [0.71, 0.99] & 0.86 [0.70, 0.99] & 0.82 [0.63, 0.98] & 0.85 \\
+ & Imaging + clinical & \textbf{0.93} & 0.85 [0.68, 0.98] & 0.86 [0.71, 0.97] & 0.88 [0.74, 0.99] & 0.89 \\
 \grouprow{7}{Overall survival (4 years)}
-5-fold CV & Imaging & 0.63 & 0.73 (0.72--0.75) & 0.74 (0.74--0.75) & 0.73 (0.72--0.74) & 0.72 \\
- & Imaging + clinical & 0.68 & 0.72 (0.70--0.74) & 0.72 (0.71--0.73) & 0.74 (0.74--0.75) & 0.72 \\
-Cohort split & Imaging & 0.67 & 0.72 [0.61, 0.82] & 0.73 [0.63, 0.83] & 0.73 [0.63, 0.82] & 0.72 \\
- & Imaging + clinical & 0.69 & 0.70 [0.58, 0.80] & 0.72 [0.61, 0.81] & 0.73 [0.62, 0.82] & 0.73 \\
+5-fold CV & Imaging & 0.63 & \cellcolor{tabwin}0.73 (0.72--0.75) & \textbf{0.74} (0.74--0.75) & 0.73 (0.72--0.74) & 0.72 \\
+ & Imaging + clinical & 0.68 & \cellcolor{tabwin}0.72 (0.70--0.74) & 0.72 (0.71--0.73) & \textbf{0.74} (0.74--0.75) & 0.72 \\
+Cohort split & Imaging & 0.67 & \cellcolor{tabwin}0.72 [0.61, 0.82] & \textbf{0.73} [0.63, 0.83] & \textbf{0.73} [0.63, 0.82] & 0.72 \\
+ & Imaging + clinical & 0.69 & \cellcolor{tabwin}0.70 [0.58, 0.80] & 0.72 [0.61, 0.81] & \textbf{0.73} [0.62, 0.82] & \textbf{0.73} \\
 \botrule
 \end{tabularx}
-\tabnote{5-fold CV: mean (range) of the five per-fold AUCs; cohort split: AUC [95\% bootstrap CI]. GNN, graph neural network; MLP, multilayer perceptron; RF, random forest. $^{a}$Published CNN~\cite{mateus2023}; values from the original report. $^{b}$Whole-tumour features and tumour-burden clinical variables; the GNN is the best of GCN, GraphSAGE and GAT on validation (architectures in Table S1), and the MLP is the same network without edges, chosen separately. $^{c}$L2-penalised logistic regression or random forest on the same whole-tumour features with the extended clinical set (age, sex, HPV status, T and N category, subsite, concurrent chemotherapy), chosen on validation. $^{d}$L2-penalised logistic regression ($C=0.3$) on the whole-tumour GTV volume alone (imaging rows) or with the extended clinical set (imaging + clinical rows); no selection.}
+\tabnote{Bold, highest AUC in the row; shaded, graph model above the published CNN. 5-fold CV: mean (range) of the five per-fold AUCs; cohort split: AUC [95\% bootstrap CI]. GNN, graph neural network; MLP, multilayer perceptron; RF, random forest. $^{a}$Published CNN~\cite{mateus2023}; values from the original report. $^{b}$Whole-tumour features and tumour-burden clinical variables; the GNN is the best of GCN, GraphSAGE and GAT on validation (architectures in Table S1), and the MLP is the same network without edges, chosen separately. $^{c}$L2-penalised logistic regression or random forest on the same whole-tumour features with the extended clinical set (age, sex, HPV status, T and N category, subsite, concurrent chemotherapy), chosen on validation. $^{d}$L2-penalised logistic regression ($C=0.3$) on the whole-tumour GTV volume alone (imaging rows) or with the extended clinical set (imaging + clinical rows); no selection.}
 \end{widetab}
 \end{table*}
 % ---- end tables/table_main.tex ----
