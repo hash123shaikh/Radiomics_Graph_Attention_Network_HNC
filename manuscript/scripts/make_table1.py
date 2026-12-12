@@ -7,6 +7,7 @@ categorical variables, Mann-Whitney U test for continuous ones).
     python manuscript/scripts/make_table1.py   ->  manuscript/tables/table_cohort.tex
 """
 import glob
+import sys
 import json
 from pathlib import Path
 
@@ -143,6 +144,8 @@ def main():
     OUT.write_text(tex)
     print('written', OUT)
     print(body)
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent)); import table_colours; table_colours.main(sorted((Path(__file__).resolve().parents[1] / 'tables').glob('*.tex')))
 
 
 if __name__ == '__main__':

@@ -40,6 +40,6 @@ step 11 "manuscript tables, figures, numbers"   $PY manuscript/scripts/make_asse
 step 12 "revision analyses: equivalence, matched-feature region contrast, volume baseline, calibration" bash -c "
         $PY scripts/train_conventional_classifiers.py --region primary --n_jobs $J &&
         $PY scripts/revision_checks.py && $PY manuscript/scripts/make_revision_tables.py &&
-        $PY manuscript/scripts/make_clinical_figures.py && PYTHONPATH=. $PY manuscript/scripts/make_table1.py &&
+        $PY manuscript/scripts/make_clinical_figures.py && PYTHONPATH=. $PY manuscript/scripts/make_table1.py && $PY manuscript/scripts/table_colours.py &&
         (cd manuscript/figures && tectonic fig_dev.tex)"
 echo "=== Done. Results: outputs/results/   Manuscript assets: manuscript/generated/"

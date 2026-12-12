@@ -2,13 +2,13 @@
 % Booktabs-type rules, no vertical lines, bold column heads, shaded group rows
 % (as in the reproducibility paper), footnotes with superscript lower-case letters (AJSE).
 % Requires xcolor with the [table] option (loaded via \PassOptionsToPackage{table}{xcolor}).
-\definecolor{tabgroup}{RGB}{221,230,241}   % group (endpoint / section) rows
+\definecolor{tabgroup}{RGB}{222,239,238}   % group (endpoint / section) rows
 \definecolor{tabalt}{RGB}{244,246,249}     % optional zebra rows
 \providecommand{\tablebodyfont}{\small}
 \providecommand{\tablefootnotefont}{\footnotesize}
 \providecommand{\botrule}{\bottomrule}
 % \grouprow{<number of columns>}{<label>}: full-width shaded group heading
-\newcommand{\grouprow}[2]{\multicolumn{#1}{@{}l}{\textit{#2}}\\}
+\newcommand{\grouprow}[2]{\rowcolor{tabgroup}\multicolumn{#1}{l}{\textbf{\textit{#2}}}\\}
 % \th{<text>}: bold column heading; \sub{<text>}: indented sub-row label
 \newcommand{\tabh}[1]{\textbf{#1}}
 \newcommand{\sub}[1]{\hspace*{0.9em}#1}
@@ -24,5 +24,5 @@
 % widetab: table body 1.8 cm wider than the text block, centred (extends 0.9 cm into each margin)
 \newenvironment{widetab}{\noindent\hspace*{-0.9cm}\begin{minipage}{\dimexpr\textwidth+1.8cm\relax}\centering}{\end{minipage}\hspace*{-0.9cm}}
 % header colour and a group row that carries a p value in the last of five columns (Table 1)
-\definecolor{tabhead}{RGB}{31,78,121}
-\newcommand{\grouprowp}[2]{\multicolumn{4}{@{}l}{#1} & #2 \\}
+\definecolor{tabhead}{RGB}{0,95,107}
+\newcommand{\grouprowp}[2]{\rowcolor{tabgroup}\multicolumn{4}{l}{\textbf{#1}} & #2 \\}

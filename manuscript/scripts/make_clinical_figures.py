@@ -331,3 +331,5 @@ if __name__ == '__main__':
     fig_forest(); fig_grid(); risk_groups(); fig_compare()
     (TAB / 'numbers_clinical.tex').write_text(''.join(f'\\newcommand{{\\{k}}}{{{v}}}\n' for k, v in sorted(NUM.items())))
     print(NUM)
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent)); import table_colours; table_colours.main(sorted((Path(__file__).resolve().parents[1] / 'tables').glob('*.tex')))
