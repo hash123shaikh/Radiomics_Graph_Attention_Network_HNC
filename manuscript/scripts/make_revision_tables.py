@@ -116,7 +116,7 @@ body = r"""% Table 4. Representation ablation (2 x 2): tumour region x clinical 
 """ + '\n'.join(lines) + r"""
 \botrule
 \end{tabularx}
-\tabnote{CV: mean of the per-fold AUCs; Cohort: AUC in the cohort split. Img, imaging; +Cl, imaging and clinical; volume, GTV volume in four bins; burden, volume bins of the total GTV with the logarithm of the nodal GTV volume and the number of nodal GTV structures. $^{a}$Mateus et al., Tables 3 and 4. $^{b}$Configurations restricted to the 14 shape and 93 original-image features, whose values do not depend on the crop margin, so that the two regions differ only in the mask.}
+\tabnote{CV: mean of the per-fold AUCs; Cohort: AUC in the cohort split. Img, imaging; +Cl, imaging and clinical; volume, GTV volume in four bins; burden, volume bins of the total GTV with the logarithm of the nodal GTV volume and the number of nodal GTV structures. $^{a}$Published CNN, values from the original report. $^{b}$Configurations restricted to the 14 shape and 93 original-image features, whose values do not depend on the crop margin, so that the two regions differ only in the mask.}
 \end{table*}
 """
 (TAB / 'table_ablation.tex').write_text(body)

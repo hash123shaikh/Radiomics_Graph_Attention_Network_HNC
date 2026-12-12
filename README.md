@@ -1,4 +1,4 @@
-# Do patient-similarity graphs improve CT radiomic outcome prediction in head and neck cancer?
+# Graph neural networks for CT-based outcome prediction in head and neck cancer: does the patient graph matter?
 
 *A matched comparison of graph neural networks with and without the graph*
 
@@ -83,7 +83,7 @@ gave almost the same risk to each patient, and put most patients in the same ris
 | How do they compare with simpler options? | Similar to the published **CNN**, and **tumour volume alone** in a logistic regression did about as well for distant metastasis and survival |
 
 <p align="center">
-  <img src="manuscript/figures/fig_risk.png" width="90%" alt="Calibration curves and risk-group event rates for the graph and no-graph models">
+  <img src="manuscript/figures/fig_riskgroups.png" width="90%" alt="Event rates in low, intermediate and high risk groups for the graph and no-graph models">
 </p>
 
 ---

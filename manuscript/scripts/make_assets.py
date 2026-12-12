@@ -260,7 +260,7 @@ def table_ablation():
         for d in DESIGNS:
             for i in INPUTS:
                 ref.append(fam(MAIN).query('task==@t and design==@d and inputs==@i and family=="graph"').mateus.iloc[0])
-    body.append('CNN (Mateus et al.) & -- & ' + ' & '.join(f'{r:.2f}' for r in ref) + ' & -- \\\\')
+    body.append('Published CNN & -- & ' + ' & '.join(f'{r:.2f}' for r in ref) + ' & -- \\\\')
     body.append('\\midrule')
     abl = []
     for prefix, region, clin in REPS:
@@ -422,7 +422,7 @@ def fig_auc(F, C):
                 c = C[(C.task == t) & (C.design == d) & (C.inputs == i)].iloc[0]
                 ax.scatter(c.ours, y - 0.32, color=CAT[3], marker='^', s=18, zorder=3,
                            label='Logistic/RF' if j == 0 else None)
-            ax.scatter(g.mateus, y + 0.32, color=CAT[6], marker='D', s=22, zorder=3, label='CNN (Mateus et al.)' if j == 0 else None)
+            ax.scatter(g.mateus, y + 0.32, color=CAT[6], marker='D', s=22, zorder=3, label='Published CNN' if j == 0 else None)
         ax.axvline(0.5, color=NEUTRAL, lw=0.8, ls='--')
         ax.set_title(TLONG[t])
         ax.set_xlim(0.3, 1.0)
@@ -530,10 +530,10 @@ def fig_seed(O):
         ax.set_title(TLONG[t])
         ax.set_ylabel('External AUC' if t == 'LR' else '')
     from matplotlib.lines import Line2D
-    h = [Line2D([], [], marker='o', ls='', color=CAT[0], label='Population GNN, re-run'),
+    h = [Line2D([], [], marker='o', ls='', color=CAT[0], label='GNN, re-run'),
          Line2D([], [], marker='o', ls='', color=CAT[2], label='MLP, re-run'),
          Line2D([], [], marker='_', ls='', ms=10, color=INK, label='Reported (seeds 0–9)'),
-         Line2D([], [], color=CAT[6], label='CNN (Mateus et al.)')]
+         Line2D([], [], color=CAT[6], label='Published CNN')]
     fig.legend(handles=h, loc='lower center', ncol=4, bbox_to_anchor=(0.5, -0.06))
     fig.tight_layout(rect=(0, 0.05, 1, 1))
     save(fig, 'fig_seed')

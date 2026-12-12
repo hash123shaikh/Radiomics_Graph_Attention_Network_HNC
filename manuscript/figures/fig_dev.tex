@@ -1,0 +1,60 @@
+% Model development and selection workflow (compiled on its own to fig_dev.pdf with tectonic).
+\documentclass[border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+\definecolor{dev}{RGB}{31,78,121}
+\definecolor{devl}{RGB}{226,236,247}
+\definecolor{grid}{RGB}{123,94,167}
+\definecolor{gridl}{RGB}{238,233,246}
+\definecolor{sel}{RGB}{42,157,111}
+\definecolor{sell}{RGB}{226,243,236}
+\definecolor{test}{RGB}{200,65,60}
+\definecolor{testl}{RGB}{250,231,230}
+\begin{document}
+\sffamily\footnotesize
+\begin{tikzpicture}[
+  box/.style={draw=#1, fill=#1l, rounded corners=3pt, line width=0.7pt, align=center, inner sep=4pt},
+  head/.style={font=\bfseries\small, text=#1},
+  arr/.style={-{Stealth[length=2.6mm]}, line width=0.9pt, draw=black!65},
+  node distance=4mm and 6mm]
+
+% column 1: data and designs
+\node[head=dev] (h1) at (0,0) {1\enspace Development data};
+\node[box=dev, text width=4.3cm, below=2mm of h1] (cohort) {\textbf{Development cohort}\\HN-PET-CT, 4 Canadian centres\\294 patients};
+\node[box=dev, text width=4.3cm, below=of cohort] (cv) {\textbf{Design A: 5-fold cross-validation}\\4 folds train, 1 fold validates;\\repeated for all 5 folds};
+\node[box=dev, text width=4.3cm, below=of cv] (cs) {\textbf{Design B: cohort split}\\train: HGJ + CHUS\\validate: HMR + CHUM};
+\draw[arr] (cohort) -- (cv); \draw[arr] (cv) -- (cs);
+
+% column 2: candidate models
+\node[head=grid] (h2) at (6.5,0) {2\enspace Candidate models (training data)};
+\node[box=grid, text width=6.0cm, below=2mm of h2] (grid) {\textbf{Graph models: 162 per setting}\\[2pt]
+\begin{tabular}{@{}r@{\;}l@{}}
+\phantom{$\times$\,}2 & feature pools (107 or 479 features)\\
+$\times$\,3 & selection methods (mRMR, lasso, correlation)\\
+$\times$\,3 & numbers of features (2, 4, 8)\\
+$\times$\,3 & neighbours per patient (5, 10, 20)\\
+$\times$\,3 & GNN types (GCN, GraphSAGE, GAT)\\
+\end{tabular}};
+\node[box=grid, text width=6.0cm, below=of grid] (mlp) {\textbf{No-graph models: 18 per setting}\\same feature choices, identical network\\without patient links (MLP)};
+\node[font=\scriptsize, text=black!70, text width=6.0cm, align=center, below=1.5mm of mlp] (set) {setting = endpoint (LR, DM, death) $\times$ design (A, B)\\$\times$ inputs (radiomics, or radiomics + clinical);\\each model averages 10 random initialisations};
+
+% column 3: selection
+\node[head=sel] (h3) at (13.1,0) {3\enspace Selection (validation data)};
+\node[box=sel, text width=3.9cm, below=2mm of h3] (s1) {Highest validation AUC\\among the 162 graph models\\$\rightarrow$ \textbf{selected graph model}};
+\node[box=sel, text width=3.9cm, below=of s1] (s2) {Highest validation AUC\\among the 18 no-graph models\\$\rightarrow$ \textbf{selected no-graph model}};
+
+% column 4: external test
+\node[head=test, below=5mm of s2] (h4) {4\enspace External test (once)};
+\node[box=test, text width=3.9cm, below=2mm of h4] (t) {\textbf{HN1, MAASTRO Clinic}\\137 patients, never used for\\training or selection\\[2pt]AUC, equivalence test,\\risk groups, calibration};
+
+\coordinate (m) at ($(cohort.east)!0.5!(cs.east)$);
+\draw[arr] (m) -- node[above, font=\scriptsize, text=black!70]{train} (m -| grid.west);
+\draw[arr] (grid.east) -- (s1.west);
+\draw[arr] (mlp.east) -- (s2.west);
+\draw[arr] (s1.east) -- ++(0.4,0) |- (t.east);
+\draw[arr] (s2.east) -- ++(0.4,0);
+\end{tikzpicture}
+\end{document}

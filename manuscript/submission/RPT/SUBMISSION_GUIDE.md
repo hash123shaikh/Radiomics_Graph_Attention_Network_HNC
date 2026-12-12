@@ -7,7 +7,7 @@ Built by `manuscript/scripts/make_submission.py`. Every file below is ready to u
 | File | Upload as (item type) |
 |---|---|
 | `main.tex` | Manuscript (LaTeX source, single file) |
-| `Fig1.pdf` … `Fig6.pdf` | Figure (one item per figure, in this order) |
+| `Fig1.pdf` … `Fig7.pdf` | Figure (one item per figure, in this order) |
 | `references.bib`, `main.bbl`, `sn-jnl.cls`, `sn-vancouver-num.bst` | LaTeX supplementary files (needed to build the PDF) |
 | `Title_page.pdf` | Title page |
 | `ESM_1.pdf` | Electronic Supplementary Material (Online Resource 1) |
@@ -21,7 +21,7 @@ and keep `main.tex` and the other LaTeX files as source files (the journal requi
 ## Metadata fields
 
 * **Article type:** Research Article
-* **Title (20 words):** Do patient-similarity graphs improve CT radiomic outcome prediction in head and neck cancer? Matched comparison with and without the graph
+* **Title (17 words):** Graph neural networks for CT-based outcome prediction in head and neck cancer: does the patient graph matter?
 * **Running title:** Patient-similarity graphs for head and neck cancer outcome
 * **Keywords (6):** Head and neck cancer; Radiomics; Graph neural network; Outcome prediction; External validation; Radiotherapy
 * **Abstract:** copy from `Manuscript_reference_build.pdf` (about 245 words, structured)
@@ -34,12 +34,12 @@ and keep `main.tex` and the other LaTeX files as source files (the journal requi
 
 | Requirement | Limit | This manuscript |
 |---|---|---|
-| Title | ≤ 20 words, no uncommon abbreviations | 20 words; only CT |
+| Title | ≤ 20 words, no uncommon abbreviations | 17 words; only CT |
 | Abstract | ≤ 250 words, no references | about 245 words |
 | Keywords | 4–6 | 6 |
-| Main text (incl. acknowledgements and declarations) | ≤ 4000 words | about 3250 |
+| Main text (incl. acknowledgements and declarations) | ≤ 4000 words | about 3400 |
 | References | ≤ 50, Vancouver, numbered in square brackets, with DOI links | 34 |
-| Figures + tables | ≤ 14 | 10 (4 tables, 6 figures) |
+| Figures + tables | ≤ 14 | 12 (5 tables, 7 figures) |
 | Layout | single column, double spacing, consecutive line numbers | yes |
 | Sections | Introduction, Materials and methods, Results, Discussion, Conclusions, Declarations, References | yes |
 | Declarations before references | competing interests, ethics, data availability | yes, plus funding, consent, AI use, contributions, code |

@@ -1,0 +1,27 @@
+% Table 2. Models compared in this study (written by hand; describes Sections 2.6-2.8).
+\begin{table}[!tp]
+\centering
+\begin{widetab}
+\caption{Models compared in this study. All models were evaluated on the same external test patients}\label{tab:models}
+\tabsetup\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{Q{2.8cm} Q{3.1cm} J Q{2.7cm}}
+\toprule
+\rowcolor{tabhead}\color{white}\tabh{Model} & \color{white}\tabh{Input} & \color{white}\tabh{How it predicts} & \color{white}\tabh{Purpose in this study} \\
+\midrule
+\grouprow{4}{Index model}
+Graph model (GNN: GCN, GraphSAGE or GAT) & 2--8 selected CT radiomic features, with or without clinical variables & Each patient is linked to the 5--20 most similar training patients; two message-passing layers combine the patient's features with those of the linked patients & Model under evaluation \\
+\grouprow{4}{Matched control}
+No-graph model (MLP) & Identical to the graph model & Same layers and training, but without patient links: each patient is predicted from their own features only & Isolates the effect of the patient graph (primary comparison) \\
+\grouprow{4}{Benchmark}
+Published CNN~\cite{mateus2023} & Axial CT slice through the largest tumour area, with or without clinical variables & Two-dimensional convolutional neural network trained on the same patients and designs; AUCs taken from the original report & Deep learning reference on the same public benchmark \\
+\grouprow{4}{Conventional machine learning}
+Logistic regression (L2) or random forest & Same radiomic features plus the extended clinical set$^{a}$ & Standard classifiers tuned and selected exactly like the graph model & Reference without deep learning \\
+\grouprow{4}{Clinical baselines (no tuning)}
+Tumour volume alone & Volume of the primary and nodal GTV & Logistic regression on a single variable & Simplest imaging baseline \\
+Clinical variables alone & Extended clinical set$^{a}$ & Logistic regression & Clinical reference without imaging \\
+Tumour volume + clinical variables & Both of the above & Logistic regression & Combined clinical baseline \\
+\botrule
+\end{tabularx}
+\tabnote{CNN, convolutional neural network; GAT, graph attention network; GCN, graph convolutional network; GNN, graph neural network; GTV, gross tumour volume; MLP, multilayer perceptron. $^{a}$Age, sex, HPV status, T and N category, tumour subsite and concurrent chemotherapy.}
+\end{widetab}
+\end{table}

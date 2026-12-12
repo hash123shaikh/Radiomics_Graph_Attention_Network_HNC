@@ -1,6 +1,6 @@
 # Manuscript (target journal: *Radiological Physics and Technology*)
 
-*Do patient-similarity graphs improve CT radiomic outcome prediction in head and neck cancer? A matched comparison with and without the graph.*
+*Graph neural networks for CT-based outcome prediction in head and neck cancer: does the patient graph matter? A matched comparison with and without the graph.*
 
 | Path | Content |
 |---|---|

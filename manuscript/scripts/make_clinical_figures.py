@@ -1,15 +1,18 @@
 """
-Clinically oriented figures and tables added in the second revision, computed from the saved predictions (no retraining).
+Results figures and the risk-group table, computed from the saved predictions (no retraining).
 
-  Fig. 3  forest plot of the paired graph-minus-no-graph AUC difference with the equivalence margin
-  Fig. 4  external AUC of every graph configuration (162 per setting) against the selected model and the CNN
-  Fig. 5  calibration on HN1 and observed event rate in low/intermediate/high risk groups, graph vs no-graph
-  Table   risk groups (cut-offs = tertiles of the predicted risk of the validation patients) and agreement
-          between the graph and no-graph model
+  fig_forest       graph-minus-no-graph difference in external AUC, with the +/-0.05 equivalence margin
+  fig_riskgroups   observed event rate in the low, intermediate and high predicted-risk groups (HN1)
+  fig_calibration  calibration of the predicted risks on HN1
+  fig_compare      external AUC of the graph model next to the no-graph model, conventional machine
+                   learning, the published CNN, tumour volume alone and clinical variables alone
+  fig_grid         external AUC of every graph configuration (supplementary figure)
+  table_risk.tex   risk groups (cut-offs = tertiles of the predicted risk of the validation patients)
 
     python manuscript/scripts/make_clinical_figures.py
-Writes  manuscript/figures/fig_{forest,grid,risk}.pdf|png, manuscript/tables/table_risk.tex, tables/numbers_clinical.tex
+Writes  manuscript/figures/fig_*.pdf|png, manuscript/tables/table_risk.tex, tables/numbers_clinical.tex
 """
+import re
 import sys
 from pathlib import Path
 
@@ -34,16 +37,17 @@ FIG, TAB = MS / 'figures', MS / 'tables'
 PFX = 'popgnn_burden_total'
 GRAPH = ('gcn', 'sage', 'gat')
 TASKS, DESIGNS, INPUTS = ['LR', 'DM', 'OS'], ['MATEUS_CV', 'MATEUS_COHORT'], ['imaging', 'imaging+clinical']
-TLONG = {'LR': 'Locoregional recurrence', 'DM': 'Distant metastasis', 'OS': 'Overall survival'}
-TSHORT = {'LR': 'LR, 2 years', 'DM': 'DM, 2 years', 'OS': 'Death, 4 years'}
+TLONG = {'LR': 'Locoregional recurrence', 'DM': 'Distant metastasis', 'OS': 'Death'}
+TTAB = {'LR': 'Locoregional recurrence within 2 years', 'DM': 'Distant metastasis within 2 years', 'OS': 'Death within 4 years'}
 DNAME = {'MATEUS_CV': '5-fold CV', 'MATEUS_COHORT': 'Cohort split'}
-INAME = {'imaging': 'Imaging', 'imaging+clinical': 'Imaging + clinical', 'clinical': 'Clinical only'}
-BLUE, GREEN, RED, GREY, INK, INK2 = '#2a78d6', '#1baf7a', '#e34948', '#c9c8c2', '#0b0b0b', '#52514e'
+INAME = {'imaging': 'radiomics', 'imaging+clinical': 'radiomics + clinical', 'clinical': 'clinical only'}
+BLUE, GREEN, ORANGE, RED, PURPLE, GREY, INK, INK2 = '#1f5fa8', '#2a9d6f', '#e08a1e', '#c8413c', '#7b5ea7', '#bdbcb6', '#0b0b0b', '#4a4945'
+GROUPC = ['#9ecae1', '#4292c6', '#08519c']
 plt.rcParams.update({
     'figure.facecolor': 'white', 'axes.facecolor': 'white', 'savefig.facecolor': 'white',
     'axes.edgecolor': GREY, 'axes.labelcolor': INK2, 'axes.titlesize': 9, 'axes.titleweight': 'bold',
     'axes.labelsize': 8.5, 'xtick.color': INK2, 'ytick.color': INK2, 'xtick.labelsize': 7.5, 'ytick.labelsize': 7.5,
-    'axes.grid': True, 'axes.axisbelow': True, 'grid.color': '#e4e3df', 'grid.linewidth': 0.6,
+    'axes.grid': True, 'axes.axisbelow': True, 'grid.color': '#e9e8e4', 'grid.linewidth': 0.6,
     'axes.spines.top': False, 'axes.spines.right': False, 'legend.frameon': False, 'legend.fontsize': 7.5,
     'font.size': 8.5, 'font.family': 'DejaVu Sans', 'pdf.fonttype': 42})
 NUM = {}
@@ -55,78 +59,148 @@ def save(fig, name):
     plt.close(fig)
 
 
-def tex(v, d=2):
-    s = f'{v:+.{d}f}' if d == 3 else f'{v:.{d}f}'
-    return s.replace('-', '$-$')
+def panel_letters(axes, x=None, y=None):
+    """Prefix each panel title with its letter, left-aligned (avoids overlap with long titles)."""
+    for a, l in zip(np.ravel(axes), 'abcdefghi'):
+        t = a.get_title()
+        a.set_title('')
+        a.set_title(f'{l}   {t}', loc='left', fontsize=8.3, fontweight='bold')
 
 
-# ── Fig. 3: forest plot of graph minus no-graph ─────────────────────────────────────────────────
+# ── Forest plot: graph minus no-graph ────────────────────────────────────────────────────────────
 def fig_forest():
     E = pd.read_csv(REV / 'equivalence.csv')
-    fig, axes = plt.subplots(1, 3, figsize=(7.4, 3.0), sharey=True)
+    fig, axes = plt.subplots(1, 3, figsize=(7.4, 3.1), sharey=True)
     order = [(d, i) for d in DESIGNS for i in INPUTS + ['clinical']]
-    labels = [f'{DNAME[d]}: {INAME[i]}' for d, i in order]
+    labels = [f'{DNAME[d]}, {INAME[i]}' for d, i in order]
     for ax, t in zip(axes, TASKS):
-        ax.axvspan(-0.05, 0.05, color='#e8f1e4', zorder=0)
+        ax.axvspan(-0.05, 0.05, color='#e3efe0', zorder=0)
         ax.axvline(0, color=INK2, lw=0.8)
+        n_eq = 0
         for j, (d, i) in enumerate(order):
             r = E[(E.task == t) & (E.design == d) & (E.inputs == i)].iloc[0]
             y = len(order) - 1 - j
-            c = BLUE if r.equivalent else RED
-            ax.plot([r.ci90_lo, r.ci90_hi], [y, y], color=c, lw=1.4)
-            ax.scatter(r.delta, y, s=22, color=c if r.equivalent else 'white', edgecolor=c, zorder=3, lw=1.2)
+            c = BLUE if r.equivalent else ORANGE
+            n_eq += bool(r.equivalent)
+            ax.plot([r.ci90_lo, r.ci90_hi], [y, y], color=c, lw=1.6, solid_capstyle='round')
+            ax.scatter(r.delta, y, s=26, color=c if r.equivalent else 'white', edgecolor=c, zorder=3, lw=1.3)
+        ax.axhline(2.5, color=GREY, lw=0.6, ls='-')
         ax.set_xlim(-0.12, 0.16)
-        ax.set_xticks([-0.1, -0.05, 0, 0.05, 0.1, 0.15]); ax.set_xticklabels(['$-$0.10', '', '0', '', '0.10', ''])
-        ax.set_title(TLONG[t])
-        ax.set_xlabel('AUC, graph $-$ no graph')
-        ax.text(0.02, 0.995, '$\\leftarrow$ no graph better', transform=ax.transAxes, fontsize=6.3, color=INK2, va='top')
-        ax.text(0.98, 0.995, 'graph better $\\rightarrow$', transform=ax.transAxes, fontsize=6.3, color=INK2, va='top', ha='right')
+        ax.set_xticks([-0.1, -0.05, 0, 0.05, 0.1, 0.15]); ax.set_xticklabels(['$-$0.1', '', '0', '', '0.1', ''], fontsize=7)
+        ax.set_title(TLONG[t], fontsize=8.5)
+        ax.text(0.5, 0.015, f'equivalent in {n_eq} of 6', transform=ax.transAxes, ha='center', va='bottom', fontsize=6.8, color=BLUE, fontweight='bold')
+        ax.set_xlabel('Difference in AUC\n(graph $-$ no graph)', fontsize=7.8)
     axes[0].set_yticks(range(len(order)))
     axes[0].set_yticklabels(labels[::-1], fontsize=7)
-    axes[0].set_ylim(-0.7, len(order) - 0.1)
-    h = [Line2D([], [], color=BLUE, marker='o', label='Equivalent (90% CI inside $\\pm$0.05)'),
-         Line2D([], [], color=RED, marker='o', mfc='white', label='Not shown equivalent (CI too wide)'),
-         plt.Rectangle((0, 0), 1, 1, color='#e8f1e4', label='Equivalence margin $\\pm$0.05')]
-    fig.legend(handles=h, loc='lower center', ncol=3, bbox_to_anchor=(0.5, -0.07))
+    axes[0].set_ylim(-1.0, len(order) - 0.3)
+    for ax in axes:
+        ax.text(-0.115, len(order) - 0.45, 'favours\nno graph', fontsize=5.8, color=INK2, va='top')
+        ax.text(0.155, len(order) - 0.45, 'favours\ngraph', fontsize=5.8, color=INK2, va='top', ha='right')
+    panel_letters(axes, x=-0.05, y=1.16)
+    h = [Line2D([], [], color=BLUE, marker='o', label='Equivalent: 90% CI within $\\pm$0.05'),
+         Line2D([], [], color=ORANGE, marker='o', mfc='white', label='Equivalence not shown: CI too wide'),
+         plt.Rectangle((0, 0), 1, 1, color='#e3efe0', label='Equivalence margin ($\\pm$0.05 AUC)')]
+    fig.legend(handles=h, loc='lower center', ncol=3, bbox_to_anchor=(0.5, -0.09))
     fig.tight_layout(rect=(0, 0.06, 1, 1), w_pad=0.6)
     save(fig, 'fig_forest')
 
 
-# ── Fig. 4: external AUC over the whole graph grid ───────────────────────────────────────────────
+# ── Supplementary: external AUC over the whole graph grid ───────────────────────────────────────
 def fig_grid():
-    fig, axes = plt.subplots(1, 3, figsize=(7.4, 2.9), sharey=True)
-    rng = np.random.default_rng(0)
+    fig, axes = plt.subplots(1, 3, figsize=(7.4, 3.0), sharey=True)
     for ax, t in zip(axes, TASKS):
         for j, (d, i) in enumerate([(d, i) for d in DESIGNS for i in INPUTS]):
             S = pd.read_csv(G / f'{PFX}_{t}_{d}.csv')
             col = 'test_auc_fold_mean' if d == 'MATEUS_CV' else 'test_auc'
             gs = S[(S.inputs == i) & S.model.isin(GRAPH)]
             ms = S[(S.inputs == i) & (S.model == 'mlp')]
-            x = gs[col].values
-            ax.boxplot(x, positions=[j], widths=0.5, showfliers=False, patch_artist=True,
-                       boxprops=dict(facecolor='#d3e4f7', edgecolor=BLUE, lw=0.8), medianprops=dict(color=BLUE, lw=1.4),
+            ax.boxplot(gs[col].values, positions=[j], widths=0.5, showfliers=False, patch_artist=True,
+                       boxprops=dict(facecolor='#d6e4f2', edgecolor=BLUE, lw=0.8), medianprops=dict(color=BLUE, lw=1.4),
                        whiskerprops=dict(color=BLUE, lw=0.8), capprops=dict(color=BLUE, lw=0.8))
-            ax.scatter(j + rng.uniform(-0.18, 0.18, len(x)), x, s=2.5, color=BLUE, alpha=0.35, zorder=2)
             ax.scatter(j + 0.33, ms[col].median(), marker='s', s=20, color=GREEN, zorder=4)
-            sel = gs.loc[gs.val_auc.idxmax(), col]
-            ax.scatter(j, sel, marker='o', s=34, facecolor='white', edgecolor=INK, lw=1.2, zorder=5)
+            ax.scatter(j, gs.loc[gs.val_auc.idxmax(), col], marker='o', s=34, facecolor='white', edgecolor=INK, lw=1.2, zorder=5)
             ax.plot([j - 0.3, j + 0.3], [CNN_AUC[(d, i)][t]] * 2, color=RED, lw=1.6, zorder=4)
         ax.axhline(0.5, color=GREY, ls='--', lw=0.8)
         ax.set_xticks(range(4))
-        ax.set_xticklabels(['CV\nImg', 'CV\nImg+Cl', 'Cohort\nImg', 'Cohort\nImg+Cl'], fontsize=6.8)
-        ax.set_title(TLONG[t])
-        ax.set_ylim(0.25, 1.0)
-    axes[0].set_ylabel('External AUC (HN1)')
-    h = [plt.Rectangle((0, 0), 1, 1, facecolor='#d3e4f7', edgecolor=BLUE, label='All 162 graph configurations'),
-         Line2D([], [], marker='o', ls='', mfc='white', mec=INK, label='Graph model chosen on validation'),
-         Line2D([], [], marker='s', ls='', color=GREEN, label='No-graph median (18 configurations)'),
+        ax.set_xticklabels(['CV\nradiomics', 'CV\n+ clinical', 'Split\nradiomics', 'Split\n+ clinical'], fontsize=6.6)
+        ax.set_title(TLONG[t], fontsize=8.5)
+        ax.set_ylim(0.3, 1.0)
+    axes[0].set_ylabel('External AUC')
+    h = [plt.Rectangle((0, 0), 1, 1, facecolor='#d6e4f2', edgecolor=BLUE, label='162 graph configurations'),
+         Line2D([], [], marker='o', ls='', mfc='white', mec=INK, label='Configuration selected on validation'),
+         Line2D([], [], marker='s', ls='', color=GREEN, label='No-graph models (median)'),
          Line2D([], [], color=RED, lw=1.6, label='Published CNN')]
-    fig.legend(handles=h, loc='lower center', ncol=4, bbox_to_anchor=(0.5, -0.06), fontsize=7)
+    fig.legend(handles=h, loc='lower center', ncol=4, bbox_to_anchor=(0.5, -0.07), fontsize=7)
     fig.tight_layout(rect=(0, 0.06, 1, 1), w_pad=0.6)
     save(fig, 'fig_grid')
 
 
-# ── Fig. 5 and risk table: calibration and risk groups, cohort split, imaging + clinical ─────────
+# ── Comparison of all models ─────────────────────────────────────────────────────────────────────
+def parse_table_main():
+    """Graph, no-graph, conventional and CNN AUCs from tables/table_main.tex (imaging + clinical rows)."""
+    out = {}
+    tex = (TAB / 'table_main.tex').read_text()
+    blocks = re.split(r'\\grouprow\{\d+\}\{', tex)[1:]
+    num = r'(\d\.\d\d)'
+    for t, blk in zip(TASKS, blocks):
+        rows = [l for l in blk.splitlines() if l.strip().endswith('\\\\') and '&' in l]
+        for d, row in (('MATEUS_CV', rows[1]), ('MATEUS_COHORT', rows[3])):
+            c = [x.strip() for x in row.rstrip('\\ ').split('&')]
+            def first(s):
+                return float(re.search(num, s).group(1))
+            def ci(s):
+                m = re.search(r'[\[(](\d\.\d\d)[,\u2013-]+\s*(\d\.\d\d)[\])]', s.replace('--', '-'))
+                return (float(m.group(1)), float(m.group(2))) if m else (np.nan, np.nan)
+            out[(t, d)] = {'cnn': first(c[2]), 'graph': (first(c[3]), *ci(c[3])), 'mlp': (first(c[4]), *ci(c[4])),
+                           'cls': (first(c[5]), *ci(c[5]))}
+    return out
+
+
+def macros():
+    m = {}
+    for f in ('numbers_revision.tex',):
+        for k, v in re.findall(r'\\newcommand\{\\(\w+)\}\{([^}]*)\}', (TAB / f).read_text()):
+            m[k] = v
+    return m
+
+
+def fig_compare():
+    T, M = parse_table_main(), macros()
+    models = [('graph', 'Graph model (GNN)', BLUE, 'o'), ('mlp', 'Same network, no graph', GREEN, 's'),
+              ('cls', 'Conventional ML (LR / RF)', PURPLE, 'D'), ('cnn', 'Published CNN', RED, '^'),
+              ('vol', 'Tumour volume alone', ORANGE, 'v'), ('clin', 'Clinical variables alone', INK2, 'P')]
+    fig, axes = plt.subplots(1, 3, figsize=(7.4, 3.2), sharey=True)
+    for ax, t in zip(axes, TASKS):
+        for y, (key, lab, c, mk) in enumerate(models[::-1]):
+            for d, off, filled in (('MATEUS_COHORT', 0.13, True), ('MATEUS_CV', -0.13, False)):
+                r = T[(t, d)]
+                dd = 'Coh' if d == 'MATEUS_COHORT' else 'CV'
+                if key in ('graph', 'mlp', 'cls'):
+                    v, lo, hi = r[key]
+                elif key == 'cnn':
+                    v, lo, hi = r['cnn'], np.nan, np.nan
+                elif key == 'vol':
+                    v, lo, hi = float(M[f'blW{t}{dd}Vol']), np.nan, np.nan
+                else:
+                    v, lo, hi = float(M[f'blW{t}{dd}Clin']), np.nan, np.nan
+                if filled and not np.isnan(lo):
+                    ax.plot([lo, hi], [y + off] * 2, color=c, lw=1.1, alpha=0.8)
+                ax.scatter(v, y + off, marker=mk, s=28, color=c if filled else 'white', edgecolor=c, lw=1.2, zorder=3)
+        ax.axvline(0.5, color=GREY, ls='--', lw=0.8)
+        ax.set_xlim(0.3, 1.0)
+        ax.set_title(TLONG[t], fontsize=8.5)
+        ax.set_xlabel('External AUC')
+    axes[0].set_yticks(range(len(models)))
+    axes[0].set_yticklabels([m[1] for m in models[::-1]], fontsize=7.2)
+    panel_letters(axes, x=-0.05, y=1.04)
+    h = [Line2D([], [], marker='o', ls='-', color=INK2, label='Cohort split (with 95% CI where available)'),
+         Line2D([], [], marker='o', ls='', mfc='white', mec=INK2, label='5-fold cross-validation (mean)')]
+    fig.legend(handles=h, loc='lower center', ncol=2, bbox_to_anchor=(0.5, -0.06))
+    fig.tight_layout(rect=(0, 0.05, 1, 1), w_pad=0.6)
+    save(fig, 'fig_compare')
+
+
+# ── Risk groups and calibration: cohort split, imaging + clinical ────────────────────────────────
 def selected(t, family):
     R = pd.read_csv(G / f'{PFX}_{t}_MATEUS_COHORT.csv')
     S = R[R.inputs == 'imaging+clinical']
@@ -147,8 +221,7 @@ def risk_groups():
         for fam in ('graph', 'mlp'):
             v, te = preds(t, selected(t, fam))
             cut = np.quantile(v.prob, [1 / 3, 2 / 3])
-            te = te.assign(group=np.digitize(te.prob, cut))
-            out[fam] = te
+            out[fam] = te.assign(group=np.digitize(te.prob, cut))
         g, m = out['graph'], out['mlp'].loc[out['graph'].index]
         curves[t] = (g, m)
         agree = (g.group == m.group).mean()
@@ -170,74 +243,90 @@ def risk_groups():
     NUM['agreeMin'] = f"{100 * D.agree.min():.0f}"; NUM['agreeMax'] = f"{100 * D.agree.max():.0f}"
     NUM['rhoMin'] = f"{D.rho.min():.2f}"; NUM['rhoMax'] = f"{D.rho.max():.2f}"
 
-    # table
     def cell(n, e):
-        return f'{e}/{n} ({100 * e / n:.0f}\\%)' if n else '0/0'
+        return f'{e}/{n} ({100 * e / n:.0f})' if n else '0/0'
     body = []
     for t in TASKS:
-        body.append(f'\\grouprow{{6}}{{{TLONG[t]} ({TSHORT[t].split(", ")[1]})}}')
-        for fam, nm in (('graph', 'Graph (GNN)'), ('mlp', 'No graph (MLP)')):
+        body.append(f'\\grouprow{{6}}{{{TTAB[t]}}}')
+        for fam, nm in (('graph', 'Graph model (GNN)'), ('mlp', 'No-graph model (MLP)')):
             r = D[(D.task == t) & (D.model == fam)].iloc[0]
-            ag = f"{100 * r.agree:.0f}\\% / {r.rho:.2f}" if fam == 'graph' else ''
-            body.append(f"{nm} & {cell(r.low_n, r.low_e)} & {cell(r.mid_n, r.mid_e)} & {cell(r.high_n, r.high_e)} & {cell(r.n, r.e)} & {ag} \\\\")
+            ag = f"\\multirow{{2}}{{*}}{{{100 * r.agree:.0f} / {r.rho:.2f}}}" if fam == 'graph' else ''
+            body.append(f"\\sub{{{nm}}} & {cell(r.low_n, r.low_e)} & {cell(r.mid_n, r.mid_e)} & {cell(r.high_n, r.high_e)} & {cell(r.n, r.e)} & {ag} \\\\")
     T = r"""% Risk groups on HN1 (make_clinical_figures.py). Cut-offs: tertiles of the predicted risk of the validation patients.
 \begin{table}[!tp]
 \centering
 \begin{widetab}
-\caption{Observed events in the HN1 test patients assigned to low, intermediate and high predicted risk by the graph model and by the same network without the graph (cohort split, imaging and clinical inputs)}\label{tab:risk}
+\caption{Observed outcomes of the external test patients in the low-, intermediate- and high-risk groups assigned by the graph model and by the identical network without the graph}\label{tab:risk}
 \tabsetup
-\begin{tabularx}{\linewidth}{Q{2.6cm} P{2.0cm} P{2.0cm} P{2.0cm} P{2.0cm} C}
+\begin{tabularx}{\linewidth}{J P{2.0cm} P{2.0cm} P{2.0cm} P{2.0cm} P{1.9cm}}
 \toprule
- & \multicolumn{3}{c}{\tabh{Predicted risk group}} & & \\
-\cmidrule(lr){2-4}
-\tabh{Model} & \tabh{Low} & \tabh{Intermediate} & \tabh{High} & \tabh{All} & \tabh{Same group / $\rho$}$^{a}$ \\
+\rowcolor{tabhead} & \multicolumn{3}{c}{\color{white}\tabh{Predicted risk group}} & & \\
+\rowcolor{tabhead}\color{white}\tabh{Model} & \color{white}\tabh{Low} & \color{white}\tabh{Intermediate} & \color{white}\tabh{High} & \color{white}\tabh{All} & \color{white}\tabh{Agreement}$^{a}$ \\
 \midrule
 """ + '\n'.join(body) + r"""
 \botrule
 \end{tabularx}
-\tabnote{Risk groups were defined by the tertiles of the predicted risk of the validation patients (HMR and CHUM) and applied unchanged to HN1, so no test outcome was used. Cells give events / patients (\%). $^{a}$Share of HN1 patients placed in the same risk group by the two models, and Spearman correlation $\rho$ between their predicted risks.}
+\tabnote{Cells give events / patients (\%). Cohort split with radiomic and clinical inputs. The risk groups were defined by the tertiles of the predicted risk of the validation patients and applied unchanged to the external test cohort, so no test outcome was used. $^{a}$Percentage of test patients placed in the same risk group by the two models / Spearman correlation between their predicted risks.}
 \end{widetab}
 \end{table}
 """
     (TAB / 'table_risk.tex').write_text(T)
 
-    # figure: top row calibration, bottom row risk groups
-    fig, axes = plt.subplots(2, 3, figsize=(7.4, 5.0))
-    for k, t in enumerate(TASKS):
+    # risk-group figure
+    fig, axes = plt.subplots(1, 3, figsize=(7.4, 2.8), sharey=True)
+    for ax, t in zip(axes, TASKS):
         g, m = curves[t]
-        ax = axes[0, k]
-        ax.plot([0, 1], [0, 1], color=GREY, ls='--', lw=0.8)
-        for te, c, mk, lab in ((g, BLUE, 'o', 'Graph (GNN)'), (m, GREEN, 's', 'No graph (MLP)')):
+        w = 0.38
+        for off, (te, c, lab) in zip((-w / 2, w / 2), ((g, BLUE, 'Graph model (GNN)'), (m, GREEN, 'No-graph model (MLP)'))):
+            rates = [100 * te[te.group == j].label.mean() if (te.group == j).any() else 0 for j in range(3)]
+            ns = [(te.group == j).sum() for j in range(3)]
+            es = [int(te[te.group == j].label.sum()) for j in range(3)]
+            bars = ax.bar(np.arange(3) + off, rates, w, color=c, label=lab)
+            for b, n, e, rt in zip(bars, ns, es, rates):
+                ax.text(b.get_x() + b.get_width() / 2, b.get_height() + 1.5, f'{rt:.0f}%', ha='center', fontsize=6.4, color=INK)
+                ax.text(b.get_x() + b.get_width() / 2, -7.5, f'{e}/{n}', ha='center', fontsize=5.6, color=INK2)
+        ax.axhline(100 * g.label.mean(), color=INK2, ls=':', lw=0.9)
+        ax.set_xticks(range(3)); ax.set_xticklabels(['Low', 'Intermediate', 'High'])
+        ax.tick_params(axis='x', pad=11)
+        ax.set_ylim(0, 80)
+        ax.set_title(TLONG[t], fontsize=8.5)
+        ax.set_xlabel('Predicted risk group')
+        ax.text(0.03, 0.96, f'same group: {100 * (g.group == m.group).mean():.0f}% of patients', transform=ax.transAxes, fontsize=6.4, va='top', color=INK2)
+    axes[0].set_ylabel('Patients with the event (%)')
+    panel_letters(axes, x=-0.08, y=1.06)
+    h = [plt.Rectangle((0, 0), 1, 1, color=BLUE, label='Graph model (GNN)'), plt.Rectangle((0, 0), 1, 1, color=GREEN, label='Same network without graph (MLP)'),
+         Line2D([], [], color=INK2, ls=':', label='Event rate in the whole test cohort')]
+    fig.legend(handles=h, loc='lower center', ncol=3, bbox_to_anchor=(0.5, -0.08))
+    fig.tight_layout(rect=(0, 0.06, 1, 1), w_pad=0.8)
+    save(fig, 'fig_riskgroups')
+
+    # calibration figure
+    M = macros()
+    fig, axes = plt.subplots(1, 3, figsize=(7.4, 2.75))
+    for ax, t in zip(axes, TASKS):
+        g, m = curves[t]
+        ax.plot([0, 1], [0, 1], color=GREY, ls='--', lw=0.9)
+        for te, c, mk in ((g, BLUE, 'o'), (m, GREEN, 's')):
             q = pd.qcut(te.prob.rank(method='first'), 4, labels=False)
             pr, ob = te.prob.groupby(q).mean(), te.label.groupby(q).mean()
-            ax.plot(pr, ob, color=c, marker=mk, ms=4, lw=1.2, label=lab)
-        ax.set_xlim(0, 1); ax.set_ylim(0, 1)
-        ax.set_title(TLONG[t])
-        ax.set_xlabel('Predicted risk'); ax.set_ylabel('Observed event rate' if k == 0 else '')
-        ax = axes[1, k]
-        w = 0.36
-        for off, (te, c, lab) in zip((-w / 2, w / 2), ((g, BLUE, 'Graph (GNN)'), (m, GREEN, 'No graph (MLP)'))):
-            rates = [te[te.group == j].label.mean() if (te.group == j).any() else 0 for j in range(3)]
-            ns = [(te.group == j).sum() for j in range(3)]
-            bars = ax.bar(np.arange(3) + off, rates, w, color=c, alpha=0.85, label=lab)
-            for b, n in zip(bars, ns):
-                ax.text(b.get_x() + b.get_width() / 2, b.get_height() + 0.01, f'{n}', ha='center', fontsize=6, color=INK2)
-        ax.axhline(g.label.mean(), color=INK2, ls=':', lw=0.9)
-        ax.set_xticks(range(3)); ax.set_xticklabels(['Low', 'Intermediate', 'High'])
-        ax.set_ylim(0, max(0.75, ax.get_ylim()[1]))
-        ax.set_xlabel('Predicted risk group'); ax.set_ylabel('Observed event rate' if k == 0 else '')
-        ax.text(0.02, 0.97, f'same group: {100 * (g.group == m.group).mean():.0f}%', transform=ax.transAxes, fontsize=6.8, va='top')
-    for a, l in zip(axes.ravel(), 'abcdef'):
-        a.text(-0.16, 1.06, l, transform=a.transAxes, fontsize=10, fontweight='bold')
-    h = [Line2D([], [], color=BLUE, marker='o', label='Graph (GNN)'), Line2D([], [], color=GREEN, marker='s', label='No graph (MLP)'),
-         Line2D([], [], color=GREY, ls='--', label='Perfect calibration'), Line2D([], [], color=INK2, ls=':', label='Overall event rate')]
-    fig.legend(handles=h, loc='lower center', ncol=4, bbox_to_anchor=(0.5, -0.03))
-    fig.tight_layout(rect=(0, 0.04, 1, 1), h_pad=1.2)
-    save(fig, 'fig_risk')
+            ax.plot(100 * pr, 100 * ob, color=c, marker=mk, ms=4.5, lw=1.3)
+        ax.set_xlim(0, 100); ax.set_ylim(0, 100)
+        ax.plot([0, 100], [0, 100], color=GREY, ls='--', lw=0.9)
+        ax.set_aspect('equal')
+        ax.set_title(TLONG[t], fontsize=8.5)
+        ax.set_xlabel('Predicted risk (%)')
+        ax.text(0.04, 0.95, f"slope {M[f'cal{t}Slope']}", transform=ax.transAxes, fontsize=6.6, va='top', color=BLUE)
+    axes[0].set_ylabel('Observed event rate (%)')
+    panel_letters(axes, x=-0.16, y=1.06)
+    h = [Line2D([], [], color=BLUE, marker='o', label='Graph model (GNN)'), Line2D([], [], color=GREEN, marker='s', label='Same network without graph (MLP)'),
+         Line2D([], [], color=GREY, ls='--', label='Perfect calibration')]
+    fig.legend(handles=h, loc='lower center', ncol=3, bbox_to_anchor=(0.5, -0.07))
+    fig.tight_layout(rect=(0, 0.06, 1, 1), w_pad=1.0)
+    save(fig, 'fig_calibration')
     print(D.round(2).to_string(index=False))
 
 
 if __name__ == '__main__':
-    fig_forest(); fig_grid(); risk_groups()
+    fig_forest(); fig_grid(); risk_groups(); fig_compare()
     (TAB / 'numbers_clinical.tex').write_text(''.join(f'\\newcommand{{\\{k}}}{{{v}}}\n' for k, v in sorted(NUM.items())))
     print(NUM)

@@ -42,7 +42,7 @@
 \begin{center}
 {\Large\bfseries Online Resource 1}\\[4pt]
 {\normalsize Supplementary Information}\\[8pt]
-{\large\bfseries Do patient-similarity graphs improve CT radiomic outcome prediction in head and neck cancer? Matched comparison with and without the graph}\\[8pt]
+{\large\bfseries Graph neural networks for CT-based outcome prediction in head and neck cancer: does the patient graph matter?}\\[8pt]
 {\normalsize\itshape Radiological Physics and Technology}\\[8pt]
 {\normalsize Hasan Shaikh}\\[2pt]
 {\small Department of Computer Science and Engineering, Aligarh Muslim University, Aligarh, Uttar Pradesh 202002, India}\\[2pt]
@@ -89,7 +89,7 @@ For every combination of endpoint, development design and input set, one configu
 \caption{External AUC on HN1 of the chosen configurations when retrained with disjoint ten-seed ensembles (seeds from 1000 onwards)}\label{tab:seed}
 \tabsetup
 \input{tables/tabS_seed}
-\tabnote{Reported, AUC of the model in Table~4 of the main text (seeds 0--9); SD, standard deviation over the re-runs; Above CNN, number of re-runs whose AUC exceeded that of the CNN.}
+\tabnote{Reported, AUC of the model in Table~5 of the main text (seeds 0--9); SD, standard deviation over the re-runs; Above CNN, number of re-runs whose AUC exceeded that of the CNN.}
 \end{table}
 
 \clearpage
@@ -104,6 +104,8 @@ Table~S8 shows, for every endpoint, design and input set, the external AUC of th
 
 \input{tables/tabS_grid}
 
+Figure~S4 shows the same distributions graphically.
+
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{Fig5.pdf}
@@ -113,7 +115,7 @@ Table~S8 shows, for every endpoint, design and input set, the external AUC of th
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{Fig6.pdf}
-\caption{External AUC on HN1 of the chosen graph models (blue) and no-graph models (green) after retraining with ten new, non-overlapping blocks of ten random starts, by endpoint, design (CV; Coh, cohort split) and inputs (Img, imaging; +Cl, imaging and clinical). Black bars: reported models (seeds 0--9); red lines: CNN of Mateus et al.}\label{fig:s-seed}
+\caption{External AUC on HN1 of the chosen graph models (blue) and no-graph models (green) after retraining with ten new, non-overlapping blocks of ten random starts, by endpoint, design (CV; Coh, cohort split) and inputs (Img, imaging; +Cl, imaging and clinical). Black bars: reported models (seeds 0--9); red lines: published CNN.}\label{fig:s-seed}
 \end{figure}
 
 \clearpage
@@ -128,6 +130,12 @@ The region mattered for DM and OS but not for LR. With the same 107 features, th
 \centering
 \includegraphics[width=\textwidth]{Fig4.pdf}
 \caption{Difference between the external AUC of the chosen graph model and that of the CNN for each combination of radiomic region (rows: primary GTV, or primary and nodal GTV) and clinical variables (volume groups or tumour burden), endpoint, design (CV; Coh, cohort split) and inputs (Img, imaging; +Cl, imaging and clinical). Blue: above the CNN; red: below. The comparison with the CNN is descriptive}\label{fig:s-ablation}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig_grid.pdf}
+\caption{External AUC of all 162 graph models in each setting (box plots), the graph model selected on validation (open circle), the median of the 18 no-graph models (green square) and the published CNN (red line), for locoregional recurrence, distant metastasis and death. CV, 5-fold cross-validation; Split, cohort split. The spread of each box shows how strongly the result depends on the configuration}
 \end{figure}
 
 \clearpage

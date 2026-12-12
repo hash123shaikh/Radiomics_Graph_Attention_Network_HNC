@@ -161,11 +161,6 @@ Breiman L.
 \newblock Mach Learn. 2001;45(1):5--32.
 \newblock \doi{10.1023/A:1010933404324}.
 
-\bibitem[\protect\citeauthoryear{Efron and Tibshirani}{1993}]{efron1993}
-Efron B, Tibshirani RJ.
-\newblock An Introduction to the Bootstrap.
-\newblock New York: Chapman \& Hall; 1993.
-
 \bibitem[\protect\citeauthoryear{Paszke et~al.}{2019}]{paszke2019pytorch}
 Paszke A, Gross S, Massa F, Lerer A, Bradbury J, Chanan G, et~al.
 \newblock {PyTorch}: an imperative style, high-performance deep learning
@@ -214,6 +209,11 @@ Lambin P, Leijenaar RTH, Deist TM, Peerlings J, de~Jong EEC, et~al.
   medicine.
 \newblock Nat Rev Clin Oncol. 2017;14(12):749--762.
 \newblock \doi{10.1038/nrclinonc.2017.141}.
+
+\bibitem[\protect\citeauthoryear{Efron and Tibshirani}{1993}]{efron1993}
+Efron B, Tibshirani RJ.
+\newblock An Introduction to the Bootstrap.
+\newblock New York: Chapman \& Hall; 1993.
 
 \bibitem[\protect\citeauthoryear{Kjems et~al.}{2023}]{kjems2023volume}
 Kjems J, H{\aa}kansson KE, Kristensen CA, Eriksen JG, Kristensen MH, Holm AIS,
