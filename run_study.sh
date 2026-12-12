@@ -41,5 +41,5 @@ step 12 "revision analyses: equivalence, matched-feature region contrast, volume
         $PY scripts/train_conventional_classifiers.py --region primary --n_jobs $J &&
         $PY scripts/revision_checks.py && $PY manuscript/scripts/make_revision_tables.py &&
         $PY manuscript/scripts/make_clinical_figures.py && PYTHONPATH=. $PY manuscript/scripts/make_table1.py && $PY manuscript/scripts/table_colours.py &&
-        (cd manuscript/figures && tectonic fig_dev.tex)"
+        $PY manuscript/scripts/make_fig3.py"
 echo "=== Done. Results: outputs/results/   Manuscript assets: manuscript/generated/"
