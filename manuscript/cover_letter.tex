@@ -19,19 +19,19 @@ Hasan Shaikh\\
 Department of Computer Science and Engineering\\
 Aligarh Muslim University, Aligarh, Uttar Pradesh 202002, India\\
 \href{mailto:hasanshaikh3198@gmail.com}{hasanshaikh3198@gmail.com}\\[4pt]
-11 December 2026
+12 December 2026
 \end{flushright}
 
 The Editor-in-Chief\\
 \emph{Radiological Physics and Technology}
 
-\textbf{Submission of an original research article: ``Do patient-similarity graphs improve radiomic outcome prediction in head and neck cancer?''}
+\textbf{Submission of an original research article: ``Do patient-similarity graphs improve CT radiomic outcome prediction in head and neck cancer? A matched comparison with and without the graph''}
 
 Dear Editor,
 
 I am pleased to submit the above manuscript for consideration as an original article in \emph{Radiological Physics and Technology}.
 
-Graph neural networks that connect similar patients are increasingly proposed for predicting outcome after radiotherapy from planning CT radiomics, but they are almost never compared with the same network trained without the graph. On the public benchmark of a published convolutional neural network for head and neck cancer, this study matched every graph model with that control and tested their equivalence. The graph added no information: graph and no-graph networks were equivalent within 0.05 AUC in 14 of 18 comparisons. What the features described mattered more. With identical features, adding the nodal tumour raised the discrimination of distant metastasis, and logistic regression on whole-tumour volume alone did as well as the graph models. The study also shows that nodal disease was contoured differently in the two public cohorts. These results give a simple standard for evaluating graph and radiomic outcome models, comparison with the same network without the graph and with tumour volume, and the code that reproduces every number is released.
+Graph neural networks that link each patient to similar patients are increasingly proposed for predicting outcome after radiotherapy from CT radiomics, but they are almost never compared with the same network trained without the graph. On the public protocol of a published convolutional neural network for head and neck cancer, this study paired every graph model with that control. The graph did not help: the two were equivalent within 0.05 AUC in 14 of 18 comparisons, gave nearly the same predicted risk to each test patient (Spearman correlation 0.96 to 0.97) and placed 81 to 88\% of patients in the same risk group. Both were poorly calibrated, and logistic regression on tumour volume alone did as well for distant metastasis and survival. For clinical physicists and radiation oncologists, the message is practical: a graph model needs the training patients at every prediction and is harder to deploy, so it should be compared with the same network without the graph and with simple clinical baselines before it is adopted. The code that reproduces every number is released.
 
 The manuscript is original, has not been published before and is not under consideration for publication elsewhere.
 

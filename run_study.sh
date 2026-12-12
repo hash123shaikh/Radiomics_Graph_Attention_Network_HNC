@@ -39,5 +39,6 @@ step 10 "conventional classifiers"              $PY scripts/train_conventional_c
 step 11 "manuscript tables, figures, numbers"   $PY manuscript/scripts/make_assets.py
 step 12 "revision analyses: equivalence, matched-feature region contrast, volume baseline, calibration" bash -c "
         $PY scripts/train_conventional_classifiers.py --region primary --n_jobs $J &&
-        $PY scripts/revision_checks.py && $PY manuscript/scripts/make_revision_tables.py"
+        $PY scripts/revision_checks.py && $PY manuscript/scripts/make_revision_tables.py &&
+        $PY manuscript/scripts/make_clinical_figures.py"
 echo "=== Done. Results: outputs/results/   Manuscript assets: manuscript/generated/"

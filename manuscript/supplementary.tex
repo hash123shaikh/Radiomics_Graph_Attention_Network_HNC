@@ -1,4 +1,4 @@
-% Supplementary Information for main.tex (AJSE submission). Uploaded as a separate file, as required by the journal.
+% Supplementary Information for main.tex (Radiological Physics and Technology submission). Uploaded as a separate file, as required by the journal.
 % Tables use the same style as the main text (tables/tablestyle.tex).
 
 \documentclass[10pt,a4paper]{article}
@@ -27,6 +27,7 @@
 
 \graphicspath{{figures/}}
 \input{tables/numbers}
+\input{tables/numbers_revision}
 
 \setlength{\parskip}{0pt}
 \renewcommand{\topfraction}{0.92}
@@ -41,15 +42,15 @@
 \begin{center}
 {\Large\bfseries Online Resource 1}\\[4pt]
 {\normalsize Supplementary Information}\\[8pt]
-{\large\bfseries Graph neural networks on primary and nodal tumour radiomics for outcome prediction in head and neck cancer: a multicentre external validation study}\\[8pt]
-{\normalsize\itshape Arabian Journal for Science and Engineering}\\[8pt]
+{\large\bfseries Do patient-similarity graphs improve CT radiomic outcome prediction in head and neck cancer? A matched comparison with and without the graph}\\[8pt]
+{\normalsize\itshape Radiological Physics and Technology}\\[8pt]
 {\normalsize Hasan Shaikh}\\[2pt]
 {\small Department of Computer Science and Engineering, Aligarh Muslim University, Aligarh, Uttar Pradesh 202002, India}\\[2pt]
 {\small Corresponding author: Hasan Shaikh, \href{mailto:hasanshaikh3198@gmail.com}{hasanshaikh3198@gmail.com}}
 \end{center}
 
 \vspace{4pt}
-\noindent This supplement gives the details behind the main results. Tables S1 and S2 describe the models that were selected and how stable their external performance was when they were retrained. Supplementary Note~1 and Tables S3--S7 document how the study meets the TRIPOD+AI, CLAIM 2024 and CLEAR reporting checklists and how it scores on the METRICS and RQS quality tools. Section, table and figure numbers refer to the main text.
+\noindent This supplement gives the details behind the main results. Tables S1 and S2 describe the models that were selected and how stable their external performance was when they were retrained. Supplementary Note~1 and Tables S3--S7 document how the study meets the TRIPOD+AI, CLAIM 2024 and CLEAR reporting checklists and how it scores on the METRICS and RQS quality tools. Table S8 and Figures S1 and S2 show how the results vary across all settings and random starts, Table S9 and Figure S3 give the results for the primary GTV alone, and Supplementary Note~2 lists the full model settings. Section, table and figure numbers without an S refer to the main text.
 
 \vspace{6pt}
 \noindent\textbf{Contents}\par\vspace{4pt}
@@ -62,7 +63,12 @@ Table S4 & CLAIM 2024 checklist.\\[4pt]
 Table S5 & CLEAR checklist.\\[4pt]
 Table S6 & METRICS self-assessment.\\[4pt]
 Table S7 & Radiomics Quality Score self-assessment.\\[4pt]
-Table S8 & External AUC over the whole graph grid.\\
+Table S8 & External AUC over the whole graph grid.\\[4pt]
+Figure S1 & Matched comparison of every graph model with the no-graph model using the same features.\\[4pt]
+Figure S2 & External AUC after retraining with new random starts.\\[4pt]
+Table S9 & Primary GTV alone versus the whole tumour.\\[4pt]
+Figure S3 & Difference from the CNN for each tumour region and clinical variable set.\\[4pt]
+Note 2 & Full model settings.\\
 \end{tabular}
 
 \clearpage
@@ -83,7 +89,7 @@ For every combination of endpoint, development design and input set, one configu
 \caption{External AUC on HN1 of the chosen configurations when retrained with disjoint ten-seed ensembles (seeds from 1000 onwards)}\label{tab:seed}
 \tabsetup
 \input{tables/tabS_seed}
-\tabnote{Reported, AUC of the model in Table~4 of the main text (seeds 0--9); SD, standard deviation over the re-runs; Above CNN, number of re-runs whose AUC exceeded that of the CNN.}
+\tabnote{Reported, AUC of the model in Table~5 of the main text (seeds 0--9); SD, standard deviation over the re-runs; Above CNN, number of re-runs whose AUC exceeded that of the CNN.}
 \end{table}
 
 \clearpage
@@ -97,5 +103,45 @@ For every combination of endpoint, development design and input set, one configu
 Table~S8 shows, for every endpoint, design and input set, the external AUC of the configuration chosen on validation and the distribution of the external AUC over all 162 graph configurations, with the share of configurations above the CNN and the Spearman correlation between validation and external AUC. It shows how much of any difference from the CNN depends on which configuration was selected.
 
 \input{tables/tabS_grid}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Fig5.pdf}
+\caption{Matched comparison of every graph model with the no-graph model (MLP) that used the same feature pool, selector, number of features and inputs, on validation (left) and on HN1 (right), by endpoint and GNN type. Values above zero favour the graph. CV differences use the mean of the per-fold AUCs. Horizontal lines inside the violins mark medians. Across the \mcN{} pairs, the graph gave the higher external AUC in \mcFracAll\%}\label{fig:s-matched}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Fig6.pdf}
+\caption{External AUC on HN1 of the chosen graph models (blue) and no-graph models (green) after retraining with ten new, non-overlapping blocks of ten random starts, by endpoint, design (CV; Coh, cohort split) and inputs (Img, imaging; +Cl, imaging and clinical). Black bars: reported models (seeds 0--9); red lines: CNN of Mateus et al.}\label{fig:s-seed}
+\end{figure}
+
+\clearpage
+\section*{Primary GTV alone versus the whole tumour}
+The main analysis used the whole tumour, that is, the primary GTV together with all nodal GTVs. The complete grid was also run with radiomic features of the primary GTV alone, crossed with two forms of the clinical variables: tumour volume in four groups, or the tumour-burden form used in the main text (Table~S9, Fig.~S3). For the primary GTV, the CT was cropped with a 50\,mm margin and eight wavelet sub-bands were added, giving 1223 features. To make sure that any difference came from the region and not from the different feature sets, the comparison was repeated with the 107 shape and original-image features, which are computed inside the contour in the same way for both regions.
+
+The region mattered for DM and OS but not for LR. With the same 107 features, the whole-tumour graph model exceeded the primary-GTV graph model for DM in the cohort split by \rgDMImgOS{} with imaging and \rgDMClinOS{} with imaging and clinical inputs (difference in AUC with 95\% CI from a paired bootstrap). For OS the difference was \rgOSImgAll{} with imaging, and for LR it was \rgLRImgAll. With only seven DM events in HN1, these intervals are wide. The whole-tumour region was introduced after the primary-GTV results on HN1 had been seen, so this comparison is exploratory. It also reflects how the tumours were contoured. A separate nodal GTV was drawn in 109 of 238 (46\%) node-positive development patients, ranging from 14\% at HGJ to 91\% at HMR, but in 73 of 77 (95\%) node-positive HN1 patients. In the development cohort, the structure labelled as the primary GTV therefore often included nodal disease that in HN1 was contoured separately, whereas the whole tumour does not depend on how the disease was subdivided.
+
+\input{tables/table_ablation}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Fig4.pdf}
+\caption{Difference between the external AUC of the chosen graph model and that of the CNN for each combination of radiomic region (rows: primary GTV, or primary and nodal GTV) and clinical variables (volume groups or tumour burden), endpoint, design (CV; Coh, cohort split) and inputs (Img, imaging; +Cl, imaging and clinical). Blue: above the CNN; red: below. The comparison with the CNN is descriptive}\label{fig:s-ablation}
+\end{figure}
+
+\clearpage
+\section*{Supplementary Note 2. Full model settings}
+\textit{Images and features.} The CT and contours were resampled to 1\,mm isotropic voxels (linear interpolation for CT, nearest neighbour for masks). For the whole tumour, the CT was cropped to the mask with a 10\,mm margin, and PyRadiomics 3.0.1 was run in 3D with a fixed bin width of 25 Hounsfield units and otherwise default settings, giving 14 shape, 93 original-image and $4\times93$ Laplacian-of-Gaussian features ($\sigma$ = 1, 2, 3 and 5\,mm). The primary GTV was the structure listed as the primary tumour in the HN-PET-CT delineation index or GTV-1 in HN1; nodal GTVs were the structures listed as nodal in the index, or GTV-2 to GTV-$n$ in HN1.
+
+\textit{Clinical variables.} T category, N category (N0, N1, N2 or higher) and whole-tumour volume in four groups (cut-offs 11, 24 and 43\,cm$^3$) were one-hot coded; the logarithm of the nodal volume and the number of nodal structures (capped at four) were added. A missing categorical value was coded by setting all indicators of that variable to zero.
+
+\textit{Pre-processing.} Using training statistics only, features were median-imputed, log-transformed when strongly skewed (absolute skewness above 2), standardised and clipped at $\pm5$ standard deviations. Feature selection (mRMR, lasso or a univariate filter that removed features correlated at $|r|\geq0.8$ with a higher-ranked one) was fitted on training patients only.
+
+\textit{Graph.} Each node received directed edges from its $k$ most similar training patients ($k$ = 5, 10 or 20) by cosine similarity on the selected features; training nodes did not receive edges from themselves, and validation and test nodes sent no edges.
+
+\textit{Networks and training.} GCN, GraphSAGE and four-head GAT with two message-passing layers of 32 hidden units, exponential linear units, a linear skip connection from the input, a residual connection between layers, input dropout 0.2, hidden dropout 0.5 and a linear output. The no-graph MLP replaced both message-passing layers by linear layers of the same size. Training was full-batch for 150 epochs with Adam (learning rate $5\times10^{-3}$, weight decay $5\times10^{-3}$) and binary cross-entropy weighted by the inverse class ratio, with seeds 0--9 whose predicted probabilities were averaged. Selection used the validation AUC: pooled out-of-fold predictions in CV, and the validation centres in the cohort split.
+
+\textit{Conventional classifiers.} L2-penalised logistic regression ($C$ = 0.03, 0.3 or 3) and random forests (500 trees, depth 3 or 6), both with balanced class weights, on the same whole-tumour features with or without the extended clinical set, selected by the same rule. Fixed baselines used logistic regression with $C=0.3$ and no selection.
 
 \end{document}

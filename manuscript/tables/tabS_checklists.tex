@@ -32,27 +32,27 @@ The items that were not fully met fall into three groups. Clinical utility was n
 5a & Data sources and representativeness & Yes & Section 2.1; Data availability \\
 5b & Dates of data collection and follow-up & No & Given in the collection reports, not in the manuscript \\
 6a & Setting, number and location of centres & Yes & Section 2.1 \\
-6b & Eligibility criteria & Yes & Section 2.1; Table 1, note d \\
-6c & Treatments received and their handling & Partly & Table 1 (concurrent chemotherapy); extended clinical set, Section 2.4 \\
-7 & Data pre-processing and quality checking & Yes & Sections 2.2 and 2.3 \\
+6b & Eligibility criteria & Yes & Section 2.1; Table 1, note b \\
+6c & Treatments received and their handling & Partly & Table 1 (concurrent chemotherapy); extended clinical set, Section 2.6 \\
+7 & Data pre-processing and quality checking & Yes & Section 2.2; Supplementary Note 2 \\
 8a & Outcome definition and time horizon & Yes & Section 2.1 \\
 8b & Qualifications of outcome assessors & n/a & Outcomes taken from the clinical records of the collections \\
 8c & Blinding of outcome assessment & Partly & Outcomes recorded in the collections independently of this study \\
-9a & Choice of initial predictors & Yes & Sections 2.2 and 2.4 \\
-9b & Definition of predictors & Yes & Sections 2.2 and 2.4 \\
+9a & Choice of initial predictors & Yes & Sections 2.3 and 2.6 \\
+9b & Definition of predictors & Yes & Sections 2.3 and 2.6 \\
 9c & Qualifications of predictor assessors & Partly & Section 2.2 (clinical GTVs by radiation oncologists); experience not documented \\
 10 & Sample size & Yes & Section 2.1 (fixed by the public collections, no calculation); events in Table 1 \\
-11 & Missing data & Yes & Sections 2.2 and 2.3 \\
-12a & Use and partitioning of data & Yes & Sections 2.1 and 2.3 \\
-12b & Handling of predictors & Yes & Section 2.3 \\
-12c & Model type, building steps, tuning, internal validation & Yes & Sections 2.3--2.4 \\
-12d & Heterogeneity across clusters & Partly & Centre-based cohort split; per-fold ranges (Table 4) \\
-12e & Performance measures and model comparison & Partly & Section 2.5 (AUC, paired bootstrap, equivalence test, calibration intercept and slope); clinical utility not assessed \\
+11 & Missing data & Yes & Section 2.2; Supplementary Note 2 \\
+12a & Use and partitioning of data & Yes & Sections 2.1 and 2.5 \\
+12b & Handling of predictors & Yes & Sections 2.4--2.5 \\
+12c & Model type, building steps, tuning, internal validation & Yes & Sections 2.4--2.6 \\
+12d & Heterogeneity across clusters & Partly & Centre-based cohort split; per-fold ranges (Table 5) \\
+12e & Performance measures and model comparison & Partly & Section 2.7 (AUC, paired bootstrap, equivalence test, calibration intercept and slope); clinical utility not assessed \\
 12f & Model updating & n/a & No updating performed \\
-12g & Calculation of predictions in evaluation & Yes & Section 2.3 (mean probability of the ten-seed ensemble); released code \\
-13 & Class imbalance & Yes & Weighted loss (Section 2.3); balanced class weights (Section 2.4) \\
+12g & Calculation of predictions in evaluation & Yes & Sections 2.4--2.5 (mean probability of the ten-seed ensemble); released code \\
+13 & Class imbalance & Yes & Weighted loss (Sections 2.4--2.5); balanced class weights (Section 2.6) \\
 14 & Fairness & No & Not assessed (Section 4, limitations) \\
-15 & Model output and thresholds & Yes & Predicted probability, no threshold (Sections 2.3 and 2.5) \\
+15 & Model output and thresholds & Yes & Predicted probability, no threshold (Sections 2.4 and 2.7) \\
 16 & Differences between development and evaluation data & Yes & Table 1; Section 3.1; Section 4 \\
 \grouprow{4}{Open science}
 17 & Ethical approval & Yes & Declarations \\
@@ -68,9 +68,9 @@ The items that were not fully met fall into three groups. Clinical utility was n
 20b & Characteristics of participants & Yes & Table 1, including missing HPV status \\
 20c & Comparison of development and evaluation data & Yes & Table 1 \\
 21 & Participants and events in each analysis & Yes & Table 1 (outcome cohorts); Section 3.1 \\
-22 & Full model specification & Partly & Section 2.3; Supplementary Table S1; released code (trained weights not released) \\
+22 & Full model specification & Partly & Sections 2.4--2.5; Supplementary Table S1; released code (trained weights not released) \\
 23a & Performance with confidence intervals & Yes & Tables 3--5; Figs. 3--6; subgroups not analysed \\
-23b & Heterogeneity in performance across clusters & Partly & Per-fold ranges (Table 4) \\
+23b & Heterogeneity in performance across clusters & Partly & Per-fold ranges (Table 5) \\
 24 & Model updating results & n/a & No updating performed \\
 \grouprow{4}{Discussion}
 25 & Interpretation & Yes & Section 4 \\
@@ -103,11 +103,11 @@ The items that were not fully met fall into three groups. Clinical utility was n
 5 & Prospective or retrospective study & Yes & Section 2.1 (retrospective) \\
 6 & Study goal & Yes & Introduction, last paragraph; Section 2.1 \\
 7 & Data sources & Yes & Section 2.1; Data availability \\
-8 & Inclusion and exclusion criteria & Yes & Section 2.1; Table 1, note d \\
-9 & Data pre-processing & Yes & Sections 2.2 and 2.3 \\
+8 & Inclusion and exclusion criteria & Yes & Section 2.1; Table 1, note b \\
+9 & Data pre-processing & Yes & Section 2.2; Supplementary Note 2 \\
 10 & Selection of data subsets & Yes & Section 2.2 (radiomic regions) \\
 11 & De-identification methods & Yes & De-identified by The Cancer Imaging Archive (Declarations) \\
-12 & Handling of missing data & Yes & Sections 2.2 and 2.3 \\
+12 & Handling of missing data & Yes & Section 2.2; Supplementary Note 2 \\
 13 & Image acquisition protocol & Partly & Section 2.2 (image source; parameters in the collection reports) \\
 14 & Definition of the reference standard & Yes & Section 2.1 \\
 15 & Rationale for the reference standard & Yes & Section 2.1 (endpoints of the CNN protocol) \\
@@ -117,15 +117,15 @@ The items that were not fully met fall into three groups. Clinical utility was n
 19 & Assignment of data to partitions & Yes & Section 2.1 \\
 20 & Level at which partitions are disjoint & Yes & Section 2.1 (patient and centre level) \\
 21 & Intended sample size & Partly & Section 2.1 (fixed by the collections) \\
-22 & Detailed description of the model & Yes & Section 2.3; Fig. 2 \\
-23 & Software libraries, frameworks and packages & Yes & Section 2.5 (with versions) \\
-24 & Initialisation of model parameters & Yes & Section 2.3 \\
-25 & Details of the training approach & Yes & Section 2.3 \\
-26 & Method of selecting the final model & Yes & Section 2.3 \\
-27 & Ensembling techniques & Yes & Section 2.3 (ten-seed averaging) \\
-28 & Metrics of model performance & Yes & Section 2.5 \\
-29 & Statistical measures of significance and uncertainty & Yes & Section 2.5 \\
-30 & Robustness or sensitivity analysis & Yes & Sections 2.4 and 2.5 (ablation, seed re-runs) \\
+22 & Detailed description of the model & Yes & Sections 2.4--2.5; Fig. 2 \\
+23 & Software libraries, frameworks and packages & Yes & Section 2.7 (with versions) \\
+24 & Initialisation of model parameters & Yes & Sections 2.4--2.5 \\
+25 & Details of the training approach & Yes & Sections 2.4--2.5 \\
+26 & Method of selecting the final model & Yes & Sections 2.4--2.5 \\
+27 & Ensembling techniques & Yes & Sections 2.4--2.5 (ten-seed averaging) \\
+28 & Metrics of model performance & Yes & Section 2.7 \\
+29 & Statistical measures of significance and uncertainty & Yes & Section 2.7 \\
+30 & Robustness or sensitivity analysis & Yes & Sections 2.6 and 2.7 (ablation, seed re-runs) \\
 31 & Methods for explainability or interpretability & No & Not performed \\
 32 & Evaluation on internal data & Yes & Validation AUCs (Supplementary Table S1) \\
 33 & Testing on external data & Yes & MAASTRO (HN1), Sections 2.1 and 3 \\
@@ -167,18 +167,18 @@ The items that were not fully met fall into three groups. Clinical utility was n
 5 & Rationale for using a radiomic approach & Yes & Introduction, paragraphs 2--4 \\
 6 & Study objective(s) & Yes & Introduction, last paragraph \\
 \grouprow{4}{Method: study design}
-7 & Adherence to guidelines or checklists & Yes & Section 2.5; Supplementary Tables S3--S7 \\
+7 & Adherence to guidelines or checklists & Yes & Section 2.7; Supplementary Tables S3--S7 \\
 8 & Ethical details & Yes & Declarations \\
 9 & Sample size calculation & Yes & Section 2.1 (based on availability) \\
 10 & Study nature & Yes & Section 2.1 (retrospective cohorts) \\
-11 & Eligibility criteria & Yes & Section 2.1; Table 1, note d \\
+11 & Eligibility criteria & Yes & Section 2.1; Table 1, note b \\
 12 & Flowchart for technical pipeline & No & Not provided \\
 \grouprow{4}{Method: data}
 13 & Data source & Yes & Section 2.1; Data availability (public) \\
 14 & Data overlap & Yes & Section 2.1 \\
-15 & Data split methodology & Yes & Sections 2.1 and 2.3 \\
+15 & Data split methodology & Yes & Sections 2.1 and 2.5 \\
 16 & Imaging protocol & Partly & Section 2.2 (parameters in the collection reports) \\
-17 & Definition of non-radiomic predictor variables & Yes & Sections 2.2 and 2.4 \\
+17 & Definition of non-radiomic predictor variables & Yes & Sections 2.3 and 2.6 \\
 18 & Definition of the reference standard & Yes & Section 2.1 \\
 \grouprow{4}{Method: segmentation}
 19 & Segmentation strategy & Yes & Section 2.2; Fig. 1 \\
@@ -194,29 +194,29 @@ The items that were not fully met fall into three groups. Clinical utility was n
 27 & Number of features & Yes & Section 2.2 (479 whole tumour; 1223 primary GTV) \\
 28 & Default configuration statement & Yes & Section 2.2 \\
 \grouprow{4}{Method: data preparation}
-29 & Handling of missing data & Yes & Sections 2.2 and 2.3 \\
-30 & Details of class imbalance & Yes & Table 1 (event rates); Sections 2.3 and 2.4 \\
+29 & Handling of missing data & Yes & Section 2.2; Supplementary Note 2 \\
+30 & Details of class imbalance & Yes & Table 1 (event rates); Sections 2.4 and 2.6 \\
 31 & Details of segmentation reliability analysis & No & Not possible, one delineation per patient (Section 2.2) \\
-32 & Feature scaling details & Yes & Section 2.3 (training statistics only) \\
-33 & Dimension reduction details & Yes & Section 2.3 \\
+32 & Feature scaling details & Yes & Supplementary Note 2 (training statistics only) \\
+33 & Dimension reduction details & Yes & Sections 2.4--2.5 \\
 \grouprow{4}{Method: modelling}
-34 & Algorithm details & Yes & Sections 2.3 and 2.4 \\
-35 & Training and tuning details & Yes & Section 2.3 \\
+34 & Algorithm details & Yes & Sections 2.4 and 2.6 \\
+35 & Training and tuning details & Yes & Sections 2.4--2.5 \\
 36 & Handling of confounders & No & Cohort differences reported (Table 1) but not adjusted for \\
-37 & Model selection strategy & Yes & Section 2.3 (validation AUC only) \\
+37 & Model selection strategy & Yes & Sections 2.4--2.5 (validation AUC only) \\
 \grouprow{4}{Method: evaluation}
 38 & Testing technique & Yes & Section 2.1 (external, one institution) \\
-39 & Performance metrics and rationale & Yes & Section 2.5 (AUC, as in the CNN study) \\
-40 & Uncertainty evaluation and measures & Yes & Section 2.5 (bootstrap intervals, seed re-runs) \\
-41 & Statistical performance comparison & Yes & Section 2.5 (paired bootstrap; no multiplicity correction) \\
-42 & Comparison with non-radiomic and combined methods & Yes & Sections 2.3 and 2.4 (clinical-only models) \\
+39 & Performance metrics and rationale & Yes & Section 2.7 (AUC, as in the CNN study) \\
+40 & Uncertainty evaluation and measures & Yes & Section 2.7 (bootstrap intervals, seed re-runs) \\
+41 & Statistical performance comparison & Yes & Section 2.7 (paired bootstrap; no multiplicity correction) \\
+42 & Comparison with non-radiomic and combined methods & Yes & Sections 2.4 and 2.6 (clinical-only models) \\
 43 & Interpretability and explainability methods & No & Not performed \\
 \grouprow{4}{Results}
 44 & Baseline demographic and clinical characteristics & Yes & Table 1 (no statistical tests between cohorts) \\
 45 & Flowchart for eligibility criteria & No & Numbers in Table 1; no flowchart \\
 46 & Feature statistics & Partly & Selector and subset size in Supplementary Table S1; feature names not listed \\
 47 & Model performance evaluation & Yes & Validation (Supplementary Table S1) and test (Tables 3--5) \\
-48 & Comparison with non-radiomic and combined approaches & Yes & Sections 3.3 and 3.5; Table 4 \\
+48 & Comparison with non-radiomic and combined approaches & Yes & Section 3.4; Table 5 \\
 \grouprow{4}{Discussion}
 49 & Overview of important findings & Yes & Section 4, paragraph 1 \\
 50 & Previous works with differences from the current study & Yes & Section 4, paragraphs 3--4 \\
@@ -264,7 +264,7 @@ The items that were not fully met fall into three groups. Clinical utility was n
 19 & \quad modelling & Handling of confounding factors & 0.0300 & No & Not adjusted \\
 20 & Metrics and & Appropriate performance evaluation metrics for task & 0.0352 & Yes & AUC \\
 21 & \quad comparison & Consideration of uncertainty & 0.0234 & Yes & Bootstrap; seed re-runs \\
-22 &  & Calibration assessment & 0.0176 & Yes & Calibration intercept and slope (Section 3.5) \\
+22 &  & Calibration assessment & 0.0176 & Yes & Calibration intercept and slope (Section 3.3) \\
 23 &  & Use of uni-parametric imaging or proof of its inferiority & 0.0117 & Yes & CT only \\
 24 &  & Comparison with a non-radiomic approach or proof of added clinical value & 0.0293 & Yes & Clinical-only models \\
 25 &  & Comparison with simple or classical statistical models & 0.0176 & Yes & Logistic regression \\
@@ -293,12 +293,12 @@ The items that were not fully met fall into three groups. Clinical utility was n
 2 & Multiple segmentations & 0 & 0 to 1 & One delineation per patient \\
 3 & Phantom study on all scanners & 0 & 0 to 1 & Not performed \\
 4 & Imaging at multiple time points & 0 & 0 to 1 & Not performed \\
-5 & Feature reduction or adjustment for multiple testing & 3 & $-$3 or 3 & Selection on training data (Section 2.3) \\
+5 & Feature reduction or adjustment for multiple testing & 3 & $-$3 or 3 & Selection on training data (Sections 2.4--2.5) \\
 6 & Multivariable analysis with non-radiomic features & 1 & 0 to 1 & Imaging with clinical inputs \\
 7 & Detection and discussion of biological correlates & 0 & 0 to 1 & Not measured \\
 8 & Cut-off analyses & 0 & 0 to 1 & No risk groups \\
 9 & Discrimination statistics & 2 & 0 to 2 & AUC with bootstrap intervals \\
-10 & Calibration statistics & 1 & 0 to 2 & Calibration intercept and slope (Section 3.5) \\
+10 & Calibration statistics & 1 & 0 to 2 & Calibration intercept and slope (Section 3.3) \\
 11 & Prospective study registered in a trial database & 0 & 0 to 7 & Retrospective \\
 12 & Validation & 3 & $-$5 to 5 & External, one other institution \\
 13 & Comparison to gold standard & 2 & 0 to 2 & T and N category models \\

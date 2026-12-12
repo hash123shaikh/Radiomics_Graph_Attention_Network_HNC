@@ -21,3 +21,5 @@
 \newcolumntype{Q}[1]{>{\raggedright\arraybackslash}p{#1}}
 % common table setup: \tabsetup at the start of every table body
 \newcommand{\tabsetup}{\tablebodyfont\renewcommand{\arraystretch}{1.22}\setlength{\tabcolsep}{4pt}}
+% widetab: table body 1.8 cm wider than the text block, centred (extends 0.9 cm into each margin)
+\newenvironment{widetab}{\noindent\hspace*{-0.9cm}\begin{minipage}{\dimexpr\textwidth+1.8cm\relax}\centering}{\end{minipage}\hspace*{-0.9cm}}

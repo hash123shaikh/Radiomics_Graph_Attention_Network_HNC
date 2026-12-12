@@ -1,4 +1,4 @@
-# Do patient-similarity graphs improve radiomic outcome prediction in head and neck cancer?
+# Do patient-similarity graphs improve CT radiomic outcome prediction in head and neck cancer? A matched comparison with and without the graph
 
 Code and manuscript of a multicentre external validation study. It asks whether **patient-similarity
 graph neural networks**, built on CT radiomic features, can predict recurrence, metastasis and death
@@ -10,16 +10,15 @@ after radiotherapy for head and neck cancer as well as a published deep learning
 </p>
 
 > **Revised manuscript (December 2026), prepared for *Radiological Physics and Technology*.**
-> The revision answers the graph question with a formal equivalence test and adds the simplest baselines.
-> Graph and no-graph networks were **equivalent within ±0.05 AUC in 14 of 18 paired comparisons**, and across
-> 1944 matched configurations the graph raised the external AUC in only 35% (patient-level bootstrap CIs
-> around zero for every endpoint). With the **same 107 shape and original features** in both regions, adding
-> the nodal GTVs raised the distant-metastasis AUC from 0.66 to 0.89 (paired difference 0.23, 95% CI
-> 0.02–0.46), and **logistic regression on whole-tumour volume alone** reached 0.85 for distant metastasis
-> and 0.72 for overall survival, as high as the graph networks. Separate nodal contours were present in
-> 46% of node-positive development patients but 95% of node-positive HN1 patients. The comparison with the
-> published CNN is descriptive. Revision analyses: `scripts/revision_checks.py` and
-> `manuscript/scripts/make_revision_tables.py` (step 12 of `run_study.sh`).
+> The paper asks one question: does the patient graph help when everything else is held fixed? Every graph
+> network was paired with the identical network without the graph. The two were **equivalent within ±0.05 AUC
+> in 14 of 18 paired comparisons**, and across 1944 matched configurations the graph raised the external AUC in
+> only 35%. At the patient level, the graph and no-graph models gave **almost the same predicted risk**
+> (Spearman 0.96–0.97) and put **81–88% of test patients in the same low/intermediate/high risk group**.
+> Both were poorly calibrated, and **logistic regression on tumour volume alone** did as well for distant
+> metastasis (0.85) and survival (0.72). Results for the primary GTV alone are in the supplement.
+> Revision analyses: `scripts/revision_checks.py`, `manuscript/scripts/make_revision_tables.py` and
+> `manuscript/scripts/make_clinical_figures.py` (step 12 of `run_study.sh`).
 
 **Contents:** [The study in brief](#the-study-in-brief) ·
 [Quick start](#quick-start) · [Step by step](#step-by-step) ·
@@ -182,7 +181,7 @@ Each step prints its progress, and a copy is kept in `outputs/logs/stepNN.log`.
 | 9 | `seed_robustness.py` | retrains every chosen model with 10 new 10-seed ensembles | `results/population_graph/popgnn_burden_total_seed_robustness.csv` |
 | 10 | `train_conventional_classifiers.py` | logistic regression and random forests on the same features and splits | `results/conventional/classical_total_*` |
 | 11 | `manuscript/scripts/make_assets.py` | all tables, figures and quoted numbers of the manuscript | `manuscript/generated/` |
-| 12 | `train_conventional_classifiers.py --region primary`, `revision_checks.py`, `manuscript/scripts/make_revision_tables.py` | revision analyses: equivalence of graph and no-graph networks (±0.05 AUC), patient-level bootstrap of the matched comparison, external AUC over the whole grid, region contrast with identical features, volume-only baseline, calibration | `results/revision/*.csv`, `manuscript/tables/numbers_revision.tex`, Tables 2, 3 and S8 |
+| 12 | `train_conventional_classifiers.py --region primary`, `revision_checks.py`, `manuscript/scripts/make_revision_tables.py`, `manuscript/scripts/make_clinical_figures.py` | revision analyses: risk groups and calibration plots of graph vs no-graph, equivalence of graph and no-graph networks (±0.05 AUC), patient-level bootstrap of the matched comparison, external AUC over the whole grid, region contrast with identical features, volume-only baseline, calibration | `results/revision/*.csv`, `manuscript/tables/numbers_revision.tex`, `numbers_clinical.tex`, Tables 3, 4, S8 and S9, Figs. 3, 4 and 6 |
 
 **Run time.** Steps 1–4 read every DICOM series once, so their duration depends mainly on disk speed.
 Steps 6 and 7 dominate the total. One network training takes 0.2–1.1 s on one CPU core, and one

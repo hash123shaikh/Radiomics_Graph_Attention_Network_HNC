@@ -48,19 +48,21 @@ for t in TASKS:
             rows.append(f"{DN[d] if first else ''} & {IN[i]} & {q.graph_test:.2f} & {q.mlp_test:.2f} & {m(e.delta)} [{m(e.ci95_lo)}, {m(e.ci95_hi)}] & "
                         f"[{m(e.ci90_lo)}, {m(e.ci90_hi)}] & {'yes' if e.equivalent else 'no'} \\\\")
             first = False
-body = r"""% Table 5. Graph versus the same network without the graph, with an equivalence test (revision).
+body = r"""% Table 3. Graph versus the same network without the graph, with an equivalence test (revision).
 \begin{table*}[!tp]
 \centering
-\caption{Paired comparison on HN1 of the GNN and the same network without the graph (MLP), each chosen on validation with whole-tumour features, with an equivalence test against a margin of $\pm$0.05 AUC}\label{tab:paired}
+\begin{widetab}
+\caption{Does the graph help? External AUC on HN1 of the graph model (GNN) and of the same network without the graph (MLP), each chosen on validation, with an equivalence test against a margin of $\pm$0.05}\label{tab:paired}
 \tabsetup
-\begin{tabularx}{\textwidth}{Q{1.4cm} Q{1.9cm} P{0.8cm} P{0.8cm} P{3.5cm} P{2.3cm} C}
+\begin{tabularx}{\linewidth}{Q{1.65cm} Q{2.75cm} P{1.1cm} P{1.25cm} P{3.3cm} P{2.3cm} C}
 \toprule
-\tabh{Design} & \tabh{Inputs} & \tabh{GNN AUC} & \tabh{MLP AUC} & \tabh{$\Delta$AUC [95\% CI]}$^{a}$ & \tabh{90\% CI}$^{a}$ & \tabh{Equivalent}$^{b}$ \\
+\tabh{Design} & \tabh{Inputs} & \tabh{Graph AUC} & \tabh{No-graph AUC} & \tabh{$\Delta$AUC [95\% CI]}$^{a}$ & \tabh{90\% CI}$^{a}$ & \tabh{Equivalent}$^{b}$ \\
 \midrule
 """ + '\n'.join(rows) + r"""
 \botrule
 \end{tabularx}
-\tabnote{$\Delta$AUC, GNN minus MLP. AUCs are computed from the predictions averaged over the five fold models (CV) or from the single model (cohort split), which is why the CV values differ slightly from the mean of per-fold AUCs in Table~\ref{tab:main}. $^{a}$Paired patient-level bootstrap (2000 resamples). $^{b}$Equivalent when the 90\% CI lies within $\pm$0.05 (two one-sided tests at the 5\% level).}
+\tabnote{$\Delta$AUC, graph minus no graph. Graph, best of GCN, GraphSAGE and GAT on validation; no graph, the same network with the graph layers replaced by ordinary layers (MLP). AUCs are computed from the predictions averaged over the five fold models (CV) or from the single model (cohort split), which is why the CV values differ slightly from the mean of per-fold AUCs in Table~\ref{tab:main}. $^{a}$Paired patient-level bootstrap (2000 resamples). $^{b}$Equivalent when the 90\% CI lies within $\pm$0.05 (two one-sided tests at the 5\% level).}
+\end{widetab}
 \end{table*}
 """
 (TAB / 'table_paired.tex').write_text(body)
@@ -103,7 +105,7 @@ body = r"""% Table 4. Representation ablation (2 x 2): tumour region x clinical 
 \centering
 \caption{Representation ablation: external AUC on HN1 of the GNN chosen on validation for each combination of radiomic tumour region and clinical variables, with all features of each region and with the same original and shape features in both regions}\label{tab:ablation}
 \tabsetup\setlength{\tabcolsep}{2.6pt}
-\begin{tabularx}{\textwidth}{Q{3.0cm} Q{1.9cm} *{12}{C}}
+\begin{tabularx}{\textwidth}{Q{3.3cm} Q{1.9cm} *{12}{C}}
 \toprule
  & & \multicolumn{4}{c}{\tabh{LR (2 years)}} & \multicolumn{4}{c}{\tabh{DM (2 years)}} & \multicolumn{4}{c}{\tabh{OS (4 years)}} \\
 \cmidrule(lr){3-6}\cmidrule(lr){7-10}\cmidrule(lr){11-14}
@@ -114,7 +116,7 @@ body = r"""% Table 4. Representation ablation (2 x 2): tumour region x clinical 
 """ + '\n'.join(lines) + r"""
 \botrule
 \end{tabularx}
-\tabnote{CV: mean of the per-fold AUCs; Cohort: AUC in the cohort split. Img, imaging; +Cl, imaging and clinical; volume, GTV volume in four bins; burden, volume bins of the total GTV with the logarithm of the nodal GTV volume and the number of nodal GTV structures. $^{a}$Mateus et al.~\cite{mateus2023}, Tables 3 and 4. $^{b}$Configurations restricted to the 14 shape and 93 original-image features, whose values do not depend on the crop margin, so that the two regions differ only in the mask.}
+\tabnote{CV: mean of the per-fold AUCs; Cohort: AUC in the cohort split. Img, imaging; +Cl, imaging and clinical; volume, GTV volume in four bins; burden, volume bins of the total GTV with the logarithm of the nodal GTV volume and the number of nodal GTV structures. $^{a}$Mateus et al., Tables 3 and 4. $^{b}$Configurations restricted to the 14 shape and 93 original-image features, whose values do not depend on the crop margin, so that the two regions differ only in the mask.}
 \end{table*}
 """
 (TAB / 'table_ablation.tex').write_text(body)

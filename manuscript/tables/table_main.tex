@@ -1,11 +1,12 @@
 % Table 3. External discrimination on HN1 of the whole-tumour models chosen on validation, compared with the CNN.
 \begin{table*}[!tp]
 \centering
-\caption{External discrimination on HN1 of the whole-tumour models chosen on validation, compared with the published CNN and with logistic regression on whole-tumour GTV volume. CNN values from Mateus et al.~\cite{mateus2023}}\label{tab:main}
+\begin{widetab}
+\caption{External AUC on HN1 of the models chosen on validation, compared with the published CNN, with conventional classifiers and with logistic regression on tumour volume alone}\label{tab:main}
 \tabsetup
-\begin{tabularx}{\textwidth}{Q{1.5cm} Q{1.7cm} P{0.7cm} C C C P{0.9cm}}
+\begin{tabularx}{\linewidth}{Q{1.65cm} Q{2.75cm} P{0.7cm} C C C P{0.9cm}}
 \toprule
- & & \tabh{CNN}$^{a}$ & \tabh{GNN}$^{b}$ & \tabh{MLP}$^{b}$ & \tabh{Logistic / RF}$^{c}$ & \tabh{Volume}$^{d}$ \\
+ & & \tabh{CNN}$^{a}$ & \tabh{Graph}$^{b}$ & \tabh{No graph}$^{b}$ & \tabh{Logistic / RF}$^{c}$ & \tabh{Volume}$^{d}$ \\
 \tabh{Design} & \tabh{Inputs} & \tabh{AUC} & \tabh{AUC} & \tabh{AUC} & \tabh{AUC} & \tabh{AUC} \\
 \midrule
 \grouprow{7}{Locoregional recurrence (2 years)}
@@ -26,4 +27,5 @@ Cohort split & Imaging & 0.67 & 0.72 [0.61, 0.82] & 0.73 [0.63, 0.83] & 0.73 [0.
 \botrule
 \end{tabularx}
 \tabnote{5-fold CV: mean (range) of the five per-fold AUCs; cohort split: AUC [95\% bootstrap CI]. GNN, graph neural network; MLP, multilayer perceptron; RF, random forest. $^{a}$Mateus et al.~\cite{mateus2023}, Tables 3 and 4. $^{b}$Whole-tumour features and tumour-burden clinical variables; the GNN is the best of GCN, GraphSAGE and GAT on validation (architectures in Table S1), and the MLP is the same network without edges, chosen separately. $^{c}$L2-penalised logistic regression or random forest on the same whole-tumour features with the extended clinical set (age, sex, HPV status, T and N category, subsite, concurrent chemotherapy), chosen on validation. $^{d}$L2-penalised logistic regression ($C=0.3$) on the whole-tumour GTV volume alone (imaging rows) or with the extended clinical set (imaging + clinical rows); no selection.}
+\end{widetab}
 \end{table*}
