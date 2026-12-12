@@ -1,17 +1,15 @@
-# Population-graph manuscript (Arabian Journal for Science and Engineering submission)
+# Manuscript (target journal: *Radiological Physics and Technology*)
 
-*Graph neural networks on primary and nodal tumour radiomics for outcome prediction in head and neck cancer: a multicentre external validation study.*
+*Do patient-similarity graphs improve CT radiomic outcome prediction in head and neck cancer? A matched comparison with and without the graph.*
 
 | Path | Content |
 |---|---|
-| `main.tex` | manuscript (Springer Nature `sn-jnl`, two-column) |
-| `supplementary.tex` | Online Resource 1: Tables S1–S2 and the TRIPOD+AI, CLAIM 2024, CLEAR, METRICS and RQS checklists (Tables S3–S7) |
+| `main.tex` | manuscript (Springer Nature `sn-jnl`) |
+| `supplementary.tex` | Online Resource 1: supplementary tables, figures, notes and the reporting checklists |
 | `title_page.tex`, `cover_letter.tex` | separate submission files |
 | `fig2_standalone.tex` | builds Fig. 2 (TikZ source `figures/Fig2.tex`) as a separate PDF |
 | `figures/`, `tables/` | figures and tables used by the manuscript (edited for the journal; these are the authoritative versions) |
-| `submission_figures/` | Fig1–Fig6 as vector PDF and 600 dpi TIFF for upload |
-| `dropped_figures/` | figures removed from the manuscript (patient-graph example), kept for reference |
-| `manuscript_overleaf.zip` | Overleaf bundle of all sources |
+| `scripts/make_revision_tables.py`, `scripts/make_clinical_figures.py` | revision tables, forest/grid/risk figures and their number files |
 | `scripts/make_assets.py` | regenerates figures, tables and `numbers.tex` from `../outputs/` into `generated/` |
 | `scripts/make_checklists.py` | regenerates the checklist tables into `generated/tables/` |
 | `scripts/make_report.py` | writes `report/popgraph_report.{docx,pdf}` and `report/REPORT.md` |
@@ -19,7 +17,7 @@
 | `report/` | study report |
 
 ## Compile
-Overleaf: upload `manuscript_overleaf.zip`; `main.tex` is the main document (pdfLaTeX → BibTeX → pdfLaTeX ×2).
+Overleaf: upload this folder as a zip; `main.tex` is the main document (pdfLaTeX → BibTeX → pdfLaTeX ×2).
 Locally: `tectonic main.tex`, and likewise for `supplementary.tex`, `title_page.tex`, `cover_letter.tex`.
 
 ## After a re-run of the analysis
@@ -29,3 +27,5 @@ python manuscript/scripts/make_assets.py
 ```
 copy `generated/tables/numbers.tex` to `tables/numbers.tex` (every number in the text updates), and
 compare the other files in `generated/` with the edited versions in `figures/` and `tables/`.
+
+The files submitted earlier to the Arabian Journal for Science and Engineering are archived in `../archive/AJSE-S-26-20070/`.

@@ -290,10 +290,13 @@ Where the results appear in the manuscript:
 │   ├── stats.py                  AUC and bootstrap confidence intervals
 │   └── benchmark.py              published CNN results (Mateus et al. 2023)
 ├── manuscript/                   the paper: main.tex, supplementary.tex, title page, cover letter,
-│   │                             figures, tables, submission figures, Overleaf bundle
-│   ├── scripts/                  make_assets.py (step 11), make_checklists.py, make_report.py
+│   │                             figures, tables
+│   ├── scripts/                  make_assets.py (step 11), make_revision_tables.py and
+│   │                             make_clinical_figures.py (step 12), make_checklists.py, make_report.py
 │   └── generated/                raw output of make_assets.py
-├── results/                    summary tables from our run (aggregated, no patient data)
+├── results/                      summary tables from our run (aggregated, no patient data);
+│                                 revision/ holds the revision analyses
+├── archive/                      files of the earlier AJSE submission (AJSE-S-26-20070)
 ├── environment.yml, requirements.txt, requirements-lock.txt
 ├── data/                         TCIA data (you create it; not in the repository)
 └── outputs/                      everything the pipeline produces (not in the repository)

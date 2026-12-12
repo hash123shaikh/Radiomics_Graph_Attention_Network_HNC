@@ -2,7 +2,7 @@
 
 These are the files submitted to the Arabian Journal for Science and Engineering through Editorial Manager on 4 December 2026.
 
-Editorial Manager does not allow subfolders and will not accept `.tex` files as LaTeX supporting files. For that reason, `main.tex` here is a single-file version of `../../main.tex`:
+Editorial Manager does not allow subfolders and will not accept `.tex` files as LaTeX supporting files. For that reason, `main.tex` here is a single-file version of the AJSE version of `manuscript/main.tex` (commit 873592d):
 - `tables/numbers.tex`, `tables/tablestyle.tex` and the table files are pasted in;
 - `\graphicspath{{figures/}}` is removed;
 - Fig. 2 is included as `Fig2.pdf` instead of `\input{figures/Fig2}`.
