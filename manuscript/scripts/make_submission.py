@@ -38,9 +38,12 @@ def inline_inputs(text):
 
 
 def main():
+    guide = (OUT / 'SUBMISSION_GUIDE.md').read_text() if (OUT / 'SUBMISSION_GUIDE.md').exists() else None
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
+    if guide is not None:
+        (OUT / 'SUBMISSION_GUIDE.md').write_text(guide)
 
     tex = (HERE / 'main.tex').read_text()
     tex = tex.replace(r'\resizebox{\textwidth}{!}{\input{figures/Fig2}}',
