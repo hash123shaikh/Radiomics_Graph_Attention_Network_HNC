@@ -1,5 +1,7 @@
 # Do patient-similarity graphs improve CT radiomic outcome prediction in head and neck cancer? A matched comparison with and without the graph
 
+> **Target journal:** *Radiological Physics and Technology* (Springer Nature; official journal of the Japanese Society of Radiological Technology and the Japan Society of Medical Physics). Manuscript in preparation for submission, December 2026.
+
 Code and manuscript of a multicentre external validation study. It asks whether **patient-similarity
 graph neural networks**, built on CT radiomic features, can predict recurrence, metastasis and death
 after radiotherapy for head and neck cancer as well as a published deep learning model. It also asks
