@@ -1,62 +1,52 @@
-% Title page for the AJSE submission (uploaded separately as "Title Page").
-% AJSE: title, author information (affiliation, corresponding author e-mail, ORCID), abstract,
-% keywords, acknowledgements and Statements and Declarations belong on the title page.
+% Title page for Radiological Physics and Technology (uploaded as a separate file).
+% Contains the items the journal asks for on the title page: title, author, affiliation, corresponding
+% author e-mail, acknowledgements, and the statements and declarations (also given in main.tex).
 \documentclass[11pt,a4paper]{article}
-\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage[a4paper,margin=2.5cm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
 \usepackage{microtype}
-\usepackage{xcolor}
+\usepackage{setspace}
 \usepackage[hidelinks]{hyperref}
-\input{tables/numbers}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt}
 \begin{document}
+\onehalfspacing
 
 \begin{center}
-{\large\bfseries Graph neural networks on primary and nodal tumour radiomics for outcome prediction in head and neck cancer: a multicentre external validation study}\\[10pt]
-{\normalsize Hasan Shaikh$^{*}$}\\[4pt]
-{\small Department of Computer Science and Engineering, Aligarh Muslim University, Aligarh, Uttar Pradesh 202002, India}\\[6pt]
+{\large\bfseries Do patient-similarity graphs improve CT radiomic outcome prediction in head and neck cancer? Matched comparison with and without the graph}\\[14pt]
+{\normalsize Hasan Shaikh$^{*}$}\\[6pt]
+{\small Department of Computer Science and Engineering, Aligarh Muslim University, Aligarh, Uttar Pradesh 202002, India}\\[8pt]
 {\small $^{*}$Corresponding author. E-mail: \href{mailto:hasanshaikh3198@gmail.com}{hasanshaikh3198@gmail.com}}
-% ORCID is optional for AJSE ("if available"). To add it, insert a line such as:
-% \\[2pt]{\small ORCID: 0000-0000-0000-0000}
 \end{center}
 
-\section*{Abstract}
-Graph neural networks (GNNs) that link similar patients are increasingly used to predict cancer outcomes from computed tomography (CT) radiomics, yet whether the graph itself helps is rarely tested. This study asked what drives their external performance in head and neck squamous cell carcinoma: the graph, or the tumour region the features describe. On the public benchmark of a published convolutional neural network (CNN), \nPatCan{} patients from four Canadian centres were used for development and \nPatMAA{} from a Dutch centre for external testing. Radiomic features of the primary tumour alone, or of the primary and nodal tumour together, were fed to three GNN architectures, and every graph model was paired with an identical network that ignored the graph. The tumour region was decisive. Whole-tumour GNNs reached external areas under the receiver operating characteristic curve of \mainLRMin--\mainLRMax{} for locoregional recurrence, \mainDMMin--\mainDMMax{} for distant metastasis and \mainOSMin--\mainOSMax{} for overall survival, outperforming the CNN in \winsGraph{} of 12 settings against \winsPrimVol{} of 12 for primary-tumour models; including the nodes raised the metastasis value by up to 0.21. Nodes had also been contoured separately in \nodalPctCan\% of development but \nodalPctMAA\% of test patients, so the primary tumour meant different anatomy in each cohort. The graph added nothing: without it, the same network outperformed the CNN in \winsMLP{} of 12 settings, and in \matchedN{} matched comparisons the graph helped in only \matchedTestFracAll\%. Radiomic models should describe the tumour their comparator sees, and graph models should be reported against the same network without the graph.
+\vspace{6pt}
+\textbf{Article type:} Research Article
 
-\textbf{Keywords:} Head and neck cancer, Radiomics, Graph neural network, Nodal tumour volume, External validation, Radiotherapy outcome prediction
+\textbf{Running title:} Patient-similarity graphs for head and neck cancer outcome
+
+\textbf{Keywords:} Head and neck cancer; Radiomics; Graph neural network; Outcome prediction; External validation; Radiotherapy
 
 \section*{Acknowledgements}
 The author thanks the investigators who made the Head-Neck-PET-CT and HN1 collections publicly available through The Cancer Imaging Archive.
 
 \section*{Statements and Declarations}
 
-\paragraph{Funding}
-No funding was received for conducting this study.
+\paragraph{Funding} No funding was received for conducting this study.
 
-\paragraph{Competing Interests}
-The author has no relevant financial or non-financial interests to disclose.
+\paragraph{Competing interests} The author has no relevant financial or non-financial interests to disclose.
 
-\paragraph{Author Contributions}
-Conceptualization, methodology, software, formal analysis, investigation, data curation, visualization, writing (original draft) and writing (review and editing): Hasan Shaikh. The author read and approved the final manuscript.
+\paragraph{Ethics approval} This study is a secondary analysis of de-identified, publicly available data from The Cancer Imaging Archive; no new data were collected and no animals were involved. The original studies obtained institutional ethics approval, so separate approval was not required.
 
-\paragraph{Data Availability}
-All data analysed in this study are publicly accessible. The CT images, radiotherapy structure sets and clinical data of the development cohort are available from The Cancer Imaging Archive as the Head-Neck-PET-CT collection (\url{https://doi.org/10.7937/K9/TCIA.2017.8oje5q00}) and those of the external test cohort as the HN1 collection (\url{https://doi.org/10.7937/tcia.2019.8kap372n}), under the data usage policies of The Cancer Imaging Archive. No new patient data were generated. The radiomic features, tumour volumes and predictions derived in this study can be regenerated from these collections with the released code. The performance of the CNN was taken from the published report of Mateus et al. (Mateus et al., Sci. Rep. 2023).
+\paragraph{Informed consent} Not applicable to this secondary analysis; consent, or a waiver of consent, was obtained by the original studies.
 
-\paragraph{Code Availability}
-The code for feature extraction, construction of the patient-similarity graphs, model training and selection, the ablation and seed analyses, and the script that generates every table, figure and quoted number of this manuscript is openly available at \url{https://github.com/hash123shaikh/Radiomics_Graph_Attention_Network_HNC} under the MIT licence, together with the software environment and step-by-step instructions to reproduce the results.
+\paragraph{Use of generative AI} A large language model (Claude, Anthropic) was used under the author's direction to help draft and edit the text, to search for and check bibliographic records, to draw the method schematic (Fig.~2) from the released code and to help write parts of the analysis code. The author checked all code, text, numbers, references and figures against the analysis outputs and takes full responsibility for the content of the article.
 
-\section*{Compliance with Ethical Standards}
+\paragraph{Author contributions} Hasan Shaikh conceived and designed the study, performed all analyses and wrote the manuscript.
 
-\paragraph{Disclosure of Potential Conflicts of Interest}
-The author declares that there are no conflicts of interest.
+\paragraph{Data availability} All data are publicly available from The Cancer Imaging Archive: Head-Neck-PET-CT (\url{https://doi.org/10.7937/K9/TCIA.2017.8oje5q00}) and HN1 (\url{https://doi.org/10.7937/tcia.2019.8kap372n}).
 
-\paragraph{Research Involving Human Participants and/or Animals}
-This study is a secondary analysis of de-identified, publicly available data from The Cancer Imaging Archive; no new data were collected from human participants and no animals were involved. The original studies that created the collections obtained institutional ethics approval, and separate ethics approval was therefore not required for this analysis.
-
-\paragraph{Informed Consent}
-Not applicable to this secondary analysis. Informed consent, or a waiver of consent, was obtained by the original studies under their institutional approvals.
+\paragraph{Code availability} The code is available at \url{https://github.com/hash123shaikh/Radiomics_Graph_Attention_Network_HNC} under the MIT licence.
 
 \end{document}

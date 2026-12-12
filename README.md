@@ -2,7 +2,7 @@
 
 *A matched comparison of graph neural networks with and without the graph*
 
-> **Target journal:** *Radiological Physics and Technology* (Springer Nature; official journal of the Japanese Society of Radiological Technology and the Japan Society of Medical Physics). Manuscript in preparation for submission, December 2026.
+> **Target journal:** *Radiological Physics and Technology* (Springer Nature; official journal of the Japanese Society of Radiological Technology and the Japan Society of Medical Physics). Submission package ready in [`manuscript/submission/RPT/`](manuscript/submission/RPT/), December 2026.
 
 **Contents:** [In one minute](#in-one-minute) · [The idea](#the-idea) ·
 [How we tested it](#how-we-tested-it) · [What we found](#what-we-found) ·

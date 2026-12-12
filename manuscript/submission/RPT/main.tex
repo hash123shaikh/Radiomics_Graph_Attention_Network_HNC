@@ -1,0 +1,690 @@
+% Single-file version of manuscript/main.tex for Editorial Manager (no subfolders).
+% Built by manuscript/scripts/make_submission.py; the text is identical to the normal build.
+% Patient-similarity graph manuscript, revised after the internal review that followed the editorial rejection,
+% formatted for Radiological Physics and Technology (Springer Nature LaTeX template sn-jnl.cls, single column,
+% double spaced and line numbered, Vancouver references with sn-vancouver-num.bst). Every number in the text comes from tables/numbers.tex
+% (make_assets.py) or tables/numbers_revision.tex (make_revision_tables.py).
+
+\PassOptionsToPackage{table}{xcolor}
+\documentclass[pdflatex,referee,sn-vancouver-num,Numbered]{sn-jnl}% RPT submission format: single column, double spaced, Vancouver references
+\usepackage{lineno}% consecutive line numbers, as required by the journal
+
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{xcolor}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric}
+
+% figures are in the same folder as this file
+% ---- begin tables/numbers.tex ----
+\newcommand{\ablPrimBurDMMax}{0.84}
+\newcommand{\ablPrimBurDMMin}{0.65}
+\newcommand{\ablPrimBurLRMax}{0.63}
+\newcommand{\ablPrimBurLRMin}{0.58}
+\newcommand{\ablPrimBurOSMax}{0.69}
+\newcommand{\ablPrimBurOSMin}{0.65}
+\newcommand{\ablPrimVolDMMax}{0.78}
+\newcommand{\ablPrimVolDMMin}{0.65}
+\newcommand{\ablPrimVolLRMax}{0.63}
+\newcommand{\ablPrimVolLRMin}{0.58}
+\newcommand{\ablPrimVolOSMax}{0.70}
+\newcommand{\ablPrimVolOSMin}{0.65}
+\newcommand{\ablTotBurDMMax}{0.87}
+\newcommand{\ablTotBurDMMin}{0.85}
+\newcommand{\ablTotBurLRMax}{0.63}
+\newcommand{\ablTotBurLRMin}{0.59}
+\newcommand{\ablTotBurOSMax}{0.73}
+\newcommand{\ablTotBurOSMin}{0.70}
+\newcommand{\ablTotVolDMMax}{0.88}
+\newcommand{\ablTotVolDMMin}{0.85}
+\newcommand{\ablTotVolLRMax}{0.63}
+\newcommand{\ablTotVolLRMin}{0.58}
+\newcommand{\ablTotVolOSMax}{0.73}
+\newcommand{\ablTotVolOSMin}{0.72}
+\newcommand{\clinOnlyDMMax}{0.81}
+\newcommand{\clinOnlyDMMin}{0.79}
+\newcommand{\clinOnlyLRMax}{0.57}
+\newcommand{\clinOnlyLRMin}{0.51}
+\newcommand{\clinOnlyOSMax}{0.70}
+\newcommand{\clinOnlyOSMin}{0.69}
+\newcommand{\clsAvail}{1}
+\newcommand{\clsClinDMMax}{0.83}
+\newcommand{\clsClinDMMin}{0.77}
+\newcommand{\clsClinLRMax}{0.76}
+\newcommand{\clsClinLRMin}{0.71}
+\newcommand{\clsClinOSMax}{0.67}
+\newcommand{\clsClinOSMin}{0.64}
+\newcommand{\clsDMCVClin}{0.86}
+\newcommand{\clsDMCVImg}{0.87}
+\newcommand{\clsDMCohClin}{0.88}
+\newcommand{\clsDMCohImg}{0.82}
+\newcommand{\clsDMMax}{0.88}
+\newcommand{\clsDMMin}{0.82}
+\newcommand{\clsLRCVClin}{0.68}
+\newcommand{\clsLRCVImg}{0.58}
+\newcommand{\clsLRCohClin}{0.75}
+\newcommand{\clsLRCohImg}{0.54}
+\newcommand{\clsLRMax}{0.75}
+\newcommand{\clsLRMin}{0.54}
+\newcommand{\clsOSCVClin}{0.74}
+\newcommand{\clsOSCVImg}{0.73}
+\newcommand{\clsOSCohClin}{0.73}
+\newcommand{\clsOSCohImg}{0.73}
+\newcommand{\clsOSMax}{0.74}
+\newcommand{\clsOSMin}{0.73}
+\newcommand{\cnnDMCVClin}{0.88}
+\newcommand{\cnnDMCVImg}{0.83}
+\newcommand{\cnnDMCohClin}{0.93}
+\newcommand{\cnnDMCohImg}{0.89}
+\newcommand{\cnnLRCVClin}{0.57}
+\newcommand{\cnnLRCVImg}{0.53}
+\newcommand{\cnnLRCohClin}{0.59}
+\newcommand{\cnnLRCohImg}{0.45}
+\newcommand{\cnnOSCVClin}{0.68}
+\newcommand{\cnnOSCVImg}{0.63}
+\newcommand{\cnnOSCohClin}{0.69}
+\newcommand{\cnnOSCohImg}{0.67}
+\newcommand{\eTestDM}{7}
+\newcommand{\eTestLR}{30}
+\newcommand{\eTestOS}{45}
+\newcommand{\figGraphK}{20}
+\newcommand{\mainCIDMCohClin}{0.68--0.98}
+\newcommand{\mainCIDMCohImg}{0.71--0.99}
+\newcommand{\mainCILRCohClin}{0.46--0.72}
+\newcommand{\mainCILRCohImg}{0.51--0.74}
+\newcommand{\mainCIOSCohClin}{0.58--0.80}
+\newcommand{\mainCIOSCohImg}{0.61--0.82}
+\newcommand{\mainDMCVClin}{0.87}
+\newcommand{\mainDMCVImg}{0.85}
+\newcommand{\mainDMCohClin}{0.85}
+\newcommand{\mainDMCohImg}{0.87}
+\newcommand{\mainDMMax}{0.87}
+\newcommand{\mainDMMin}{0.85}
+\newcommand{\mainLRCVClin}{0.59}
+\newcommand{\mainLRCVImg}{0.62}
+\newcommand{\mainLRCohClin}{0.60}
+\newcommand{\mainLRCohImg}{0.63}
+\newcommand{\mainLRMax}{0.63}
+\newcommand{\mainLRMin}{0.59}
+\newcommand{\mainOSCVClin}{0.72}
+\newcommand{\mainOSCVImg}{0.73}
+\newcommand{\mainOSCohClin}{0.70}
+\newcommand{\mainOSCohImg}{0.72}
+\newcommand{\mainOSMax}{0.73}
+\newcommand{\mainOSMin}{0.70}
+\newcommand{\matchedN}{1944}
+\newcommand{\matchedTestDeltaDM}{$-$0.006}
+\newcommand{\matchedTestDeltaLR}{$-$0.002}
+\newcommand{\matchedTestDeltaOS}{$-$0.010}
+\newcommand{\matchedTestFracAll}{29}
+\newcommand{\matchedTestFracDM}{26}
+\newcommand{\matchedTestFracLR}{44}
+\newcommand{\matchedTestFracOS}{14}
+\newcommand{\matchedTestMedAll}{$-$0.006}
+\newcommand{\matchedValFracAll}{34}
+\newcommand{\matchedValFracDM}{22}
+\newcommand{\matchedValFracLR}{55}
+\newcommand{\matchedValFracOS}{34}
+\newcommand{\mlpDMCVClin}{0.86}
+\newcommand{\mlpDMCVImg}{0.85}
+\newcommand{\mlpDMCohClin}{0.86}
+\newcommand{\mlpDMCohImg}{0.86}
+\newcommand{\mlpLRCVClin}{0.59}
+\newcommand{\mlpLRCVImg}{0.59}
+\newcommand{\mlpLRCohClin}{0.58}
+\newcommand{\mlpLRCohImg}{0.64}
+\newcommand{\mlpOSCVClin}{0.72}
+\newcommand{\mlpOSCVImg}{0.74}
+\newcommand{\mlpOSCohClin}{0.72}
+\newcommand{\mlpOSCohImg}{0.73}
+\newcommand{\nPatCan}{294}
+\newcommand{\nPatMAA}{137}
+\newcommand{\nTestDM}{109}
+\newcommand{\nTestLR}{121}
+\newcommand{\nTestOS}{135}
+\newcommand{\nodalFracMedCan}{44}
+\newcommand{\nodalFracMedMAA}{30}
+\newcommand{\nodalPctCan}{37}
+\newcommand{\nodalPctMAA}{59}
+\newcommand{\pairedDeltaMax}{+0.050}
+\newcommand{\pairedDeltaMin}{$-$0.023}
+\newcommand{\pairedMinP}{0.03}
+\newcommand{\pairedN}{18}
+\newcommand{\pairedNsig}{1}
+\newcommand{\seedRepeats}{10}
+\newcommand{\seedSDmax}{0.004}
+\newcommand{\seedSDmed}{0.001}
+\newcommand{\seedStableLoss}{3}
+\newcommand{\seedStableWins}{9}
+\newcommand{\winsCls}{9}
+\newcommand{\winsGraph}{9}
+\newcommand{\winsMLP}{8}
+\newcommand{\winsPrimBur}{7}
+\newcommand{\winsPrimVol}{6}
+\newcommand{\winsTotBur}{9}
+\newcommand{\winsTotVol}{9}
+% ---- end tables/numbers.tex ----
+
+% ---- begin tables/numbers_revision.tex ----
+\newcommand{\blPDMCVClin}{0.77}
+\newcommand{\blPDMCVVol}{0.73}
+\newcommand{\blPDMCVVolClin}{0.79}
+\newcommand{\blPDMCohClin}{0.83}
+\newcommand{\blPDMCohVol}{0.73}
+\newcommand{\blPDMCohVolClin}{0.82}
+\newcommand{\blPLRCVClin}{0.71}
+\newcommand{\blPLRCVVol}{0.66}
+\newcommand{\blPLRCVVolClin}{0.77}
+\newcommand{\blPLRCohClin}{0.76}
+\newcommand{\blPLRCohVol}{0.34}
+\newcommand{\blPLRCohVolClin}{0.79}
+\newcommand{\blPOSCVClin}{0.64}
+\newcommand{\blPOSCVVol}{0.66}
+\newcommand{\blPOSCVVolClin}{0.67}
+\newcommand{\blPOSCohClin}{0.67}
+\newcommand{\blPOSCohVol}{0.66}
+\newcommand{\blPOSCohVolClin}{0.68}
+\newcommand{\blWDMCVClin}{0.77}
+\newcommand{\blWDMCVVol}{0.85}
+\newcommand{\blWDMCVVolClin}{0.87}
+\newcommand{\blWDMCohClin}{0.83}
+\newcommand{\blWDMCohVol}{0.85}
+\newcommand{\blWDMCohVolClin}{0.89}
+\newcommand{\blWLRCVClin}{0.71}
+\newcommand{\blWLRCVVol}{0.53}
+\newcommand{\blWLRCVVolClin}{0.76}
+\newcommand{\blWLRCohClin}{0.76}
+\newcommand{\blWLRCohVol}{0.34}
+\newcommand{\blWLRCohVolClin}{0.75}
+\newcommand{\blWOSCVClin}{0.64}
+\newcommand{\blWOSCVVol}{0.72}
+\newcommand{\blWOSCVVolClin}{0.72}
+\newcommand{\blWOSCohClin}{0.67}
+\newcommand{\blWOSCohVol}{0.72}
+\newcommand{\blWOSCohVolClin}{0.73}
+\newcommand{\calDMInt}{$-$1.78}
+\newcommand{\calDMObs}{0.06}
+\newcommand{\calDMPred}{0.14}
+\newcommand{\calDMSlope}{0.45}
+\newcommand{\calLRInt}{$-$0.51}
+\newcommand{\calLRObs}{0.25}
+\newcommand{\calLRPred}{0.33}
+\newcommand{\calLRSlope}{0.18}
+\newcommand{\calOSInt}{0.57}
+\newcommand{\calOSObs}{0.33}
+\newcommand{\calOSPred}{0.28}
+\newcommand{\calOSSlope}{0.23}
+\newcommand{\eqDeltaMax}{+0.050}
+\newcommand{\eqDeltaMin}{$-$0.023}
+\newcommand{\eqImgN}{10}
+\newcommand{\eqImgTotal}{12}
+\newcommand{\eqN}{14}
+\newcommand{\eqTotal}{18}
+\newcommand{\gridAbove}{3}
+\newcommand{\gridBelow}{2}
+\newcommand{\gridRhoMax}{0.81}
+\newcommand{\gridRhoMin}{$-$0.12}
+\newcommand{\gridWithin}{7}
+\newcommand{\mcDMFrac}{46}
+\newcommand{\mcDMHi}{+0.004}
+\newcommand{\mcDMLo}{$-$0.006}
+\newcommand{\mcDMMed}{$-$0.001}
+\newcommand{\mcFracAll}{35}
+\newcommand{\mcLRFrac}{39}
+\newcommand{\mcLRHi}{+0.004}
+\newcommand{\mcLRLo}{$-$0.013}
+\newcommand{\mcLRMed}{$-$0.004}
+\newcommand{\mcN}{1944}
+\newcommand{\mcOSFrac}{20}
+\newcommand{\mcOSHi}{$-$0.002}
+\newcommand{\mcOSLo}{$-$0.012}
+\newcommand{\mcOSMed}{$-$0.007}
+\newcommand{\rgDMClinAll}{+0.13 ($-$0.02 to +0.30)}
+\newcommand{\rgDMClinOS}{+0.11 ($-$0.00 to +0.26)}
+\newcommand{\rgDMImgAll}{+0.17 ($-$0.02 to +0.39)}
+\newcommand{\rgDMImgOS}{+0.23 (+0.02 to +0.46)}
+\newcommand{\rgLRClinAll}{$-$0.01 ($-$0.08 to +0.07)}
+\newcommand{\rgLRClinOS}{$-$0.01 ($-$0.08 to +0.07)}
+\newcommand{\rgLRImgAll}{$-$0.01 ($-$0.14 to +0.12)}
+\newcommand{\rgLRImgOS}{$-$0.01 ($-$0.14 to +0.12)}
+\newcommand{\rgOSClinAll}{+0.01 ($-$0.03 to +0.05)}
+\newcommand{\rgOSClinOS}{+0.01 ($-$0.03 to +0.05)}
+\newcommand{\rgOSImgAll}{+0.07 (+0.02 to +0.12)}
+\newcommand{\rgOSImgOS}{+0.07 (+0.02 to +0.12)}
+% ---- end tables/numbers_revision.tex ----
+
+\def\tablebodyfont{\footnotesize}
+% ---- begin tables/tablestyle.tex ----
+% Shared table style for main.tex and supplementary.tex.
+% Booktabs-type rules, no vertical lines, bold column heads, shaded group rows
+% (as in the reproducibility paper), footnotes with superscript lower-case letters (AJSE).
+% Requires xcolor with the [table] option (loaded via \PassOptionsToPackage{table}{xcolor}).
+\definecolor{tabgroup}{RGB}{221,230,241}   % group (endpoint / section) rows
+\definecolor{tabalt}{RGB}{244,246,249}     % optional zebra rows
+\providecommand{\tablebodyfont}{\small}
+\providecommand{\tablefootnotefont}{\footnotesize}
+\providecommand{\botrule}{\bottomrule}
+% \grouprow{<number of columns>}{<label>}: full-width shaded group heading
+\newcommand{\grouprow}[2]{\rowcolor{tabgroup}\multicolumn{#1}{l}{\textbf{\textit{#2}}}\\}
+% \th{<text>}: bold column heading; \sub{<text>}: indented sub-row label
+\newcommand{\tabh}[1]{\textbf{#1}}
+\newcommand{\sub}[1]{\hspace*{0.9em}#1}
+% \tabnote{...}: table footnotes beneath the table body
+\newcommand{\tabnote}[1]{\par\vspace{4pt}{\tablefootnotefont\leftskip=0pt\rightskip=0pt\parfillskip=0pt plus 1fil\noindent #1\par}}
+% column types
+\newcolumntype{J}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcolumntype{P}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Q}[1]{>{\raggedright\arraybackslash}p{#1}}
+% common table setup: \tabsetup at the start of every table body
+\newcommand{\tabsetup}{\tablebodyfont\renewcommand{\arraystretch}{1.22}\setlength{\tabcolsep}{4pt}}
+% widetab: table body 1.8 cm wider than the text block, centred (extends 0.9 cm into each margin)
+\newenvironment{widetab}{\noindent\hspace*{-0.9cm}\begin{minipage}{\dimexpr\textwidth+1.8cm\relax}\centering}{\end{minipage}\hspace*{-0.9cm}}
+% ---- end tables/tablestyle.tex ----
+
+
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+
+% ---- begin tables/numbers_clinical.tex ----
+\newcommand{\agreeDM}{88}
+\newcommand{\agreeLR}{83}
+\newcommand{\agreeMax}{88}
+\newcommand{\agreeMin}{81}
+\newcommand{\agreeOS}{81}
+\newcommand{\hiRateDM}{29}
+\newcommand{\hiRateLR}{28}
+\newcommand{\hiRateOS}{64}
+\newcommand{\loRateDM}{3}
+\newcommand{\loRateLR}{19}
+\newcommand{\loRateOS}{25}
+\newcommand{\rhoDM}{0.97}
+\newcommand{\rhoLR}{0.96}
+\newcommand{\rhoMax}{0.97}
+\newcommand{\rhoMin}{0.96}
+\newcommand{\rhoOS}{0.96}
+% ---- end tables/numbers_clinical.tex ----
+
+
+\begin{document}
+\linenumbers
+
+\title[Patient-similarity graphs for head and neck cancer outcome]{Do patient-similarity graphs improve CT radiomic outcome prediction in head and neck cancer? Matched comparison with and without the graph}
+
+\author*[1]{\fnm{Hasan} \sur{Shaikh}}\email{hasanshaikh3198@gmail.com}
+
+\affil*[1]{\orgdiv{Department of Computer Science and Engineering}, \orgname{Aligarh Muslim University}, \orgaddress{\city{Aligarh}, \state{Uttar Pradesh}, \postcode{202002}, \country{India}}}
+
+\abstract{\textbf{Purpose:} Graph neural networks (GNNs) that link each patient to similar patients are increasingly proposed for predicting cancer outcome from computed tomography (CT) radiomics, but whether the graph itself helps is rarely tested. This study tested it in head and neck cancer.\par
+\textbf{Methods:} Following the public protocol of a published convolutional neural network (CNN), pretreatment CT of \nPatCan{} Canadian patients was used for development and planning CT of \nPatMAA{} Dutch patients for external testing. Endpoints were locoregional recurrence and distant metastasis at two years and death at four years. Tumour radiomic features, with or without clinical variables, were given to three patient-similarity GNNs, and each GNN was paired with the identical network without the graph. The pairs were compared by external area under the curve (AUC) with a $\pm$0.05 equivalence margin, by calibration and by assigned risk groups.\par
+\textbf{Results:} Graph and no-graph models were equivalent in \eqN{} of \eqTotal{} paired comparisons (AUC differences \eqDeltaMin{} to \eqDeltaMax), and across \mcN{} matched configurations the graph gave the higher AUC in only \mcFracAll\%. Their predicted risks were almost identical (Spearman correlation \rhoMin--\rhoMax), and they placed \agreeMin--\agreeMax\% of test patients in the same risk group. Both were poorly calibrated, and their discrimination was similar to that of the CNN and of logistic regression on tumour volume alone.\par
+\textbf{Conclusions:} The patient-similarity graph added nothing to the same network without it. Graph-based outcome models should be compared with this no-graph control and with simple clinical baselines before they are adopted.}
+
+\keywords{Head and neck cancer, Radiomics, Graph neural network, Outcome prediction, External validation, Radiotherapy}
+
+\maketitle
+
+%% =========================================================================================
+\section{Introduction}\label{sec:intro}
+
+Head and neck cancer caused about 947,000 new cases and 482,000 deaths worldwide in 2022~\cite{bray2024globocan}. Most patients with locally advanced disease are treated with radiotherapy, usually with concurrent chemotherapy~\cite{johnson2020hnscc}, and treatment still fails in many of them. In the public cohorts used here, 11--25\% of patients had locoregional recurrence (LR) and 6--10\% distant metastasis (DM) within two years, and 27--33\% had died within four years (Table~\ref{tab:cohort}). A pretreatment estimate of each patient's risk could help radiation oncologists decide whom to watch more closely or whose treatment to intensify or reduce. The planning computed tomography (CT) is available for every patient and is a natural source of such an estimate, and many radiomic and deep learning models have been built on it~\cite{aerts2014,vallieres2017,diamant2019,kazmierski2023}. Their results are often hard to compare, because each study uses different patients and settings. Mateus et al.~\cite{mateus2023} addressed this by re-implementing a published convolutional neural network (CNN) on two public collections and releasing the protocol, so that other methods can be tested on exactly the same patients.
+
+Graph neural networks (GNNs) are a popular next step. In a patient-similarity graph, each patient is a point (node) described by imaging and clinical features, and lines (edges) join patients who resemble one another. A GNN then predicts each patient's outcome from that patient's own features and from those of the linked patients~\cite{parisot2018population,kipf2017gcn,hamilton2017graphsage,velickovic2018gat}. The idea is attractive for small cohorts, because information is shared between similar patients. Such graphs have been used in neuroimaging~\cite{parisot2018population}, in CT radiomics of COVID-19 pneumonia~\cite{keicher2023covid} and in head and neck cancer, where graphs have been built over lymph nodes~\cite{kazmierski2021lngnn}, tumour sub-regions~\cite{lv2023fsgcn}, anatomical regions~\cite{bae2025radgraph} and patients~\cite{bhasker2023phgn}.
+
+What is usually missing is a fair test of the graph itself. Graph models are typically compared with models of a different kind, such as a CNN or a linear model, so any difference mixes the effect of the graph with differences in inputs, architecture and tuning. A patient hypergraph on primary-tumour radiomics did not outperform a penalised linear model on HN1~\cite{bhasker2023phgn}, whereas patient graphs built from genomic and clinical data improved survival prediction in urological cancers~\cite{kim2023gnnsurv}. Such comparisons show how a graph model performs, but not whether the graph is what made the difference. The simple control is to train the same network twice, once with the graph and once without it, using the same inputs and settings. For a clinic, this question matters in practice. A patient graph must keep the training patients available to make each new prediction, which makes it harder to deploy and share than an ordinary model, so the graph should earn its place.
+
+This study therefore asked one question: does a patient-similarity graph improve CT radiomic outcome prediction in head and neck cancer when everything else is held fixed? On the public protocol of Mateus et al.~\cite{mateus2023}, every GNN was paired with the identical network without the graph. The two were compared by discrimination on an external cohort, using a predefined equivalence margin, and by measures closer to clinical use: calibration and the risk groups each model assigned to individual patients. Both were also compared with the published CNN and with simple clinical baselines.
+
+%% =========================================================================================
+\section{Materials and methods}\label{sec:methods}
+
+\subsection{Patients and endpoints}\label{sec:design}
+This retrospective study used de-identified public data from The Cancer Imaging Archive. The development cohort consisted of \nPatCan{} patients with pretreatment CT and tumour contours from the four Canadian centres of the Head-Neck-PET-CT collection (HN-PET-CT)~\cite{vallieres2017,vallieres2017tcia}. The external test cohort consisted of \nPatMAA{} patients from the HN1 collection, treated at MAASTRO Clinic, the Netherlands~\cite{aerts2014,wee2019hn1}. Table~\ref{tab:cohort} describes both cohorts. Endpoints, follow-up horizons and exclusions followed Mateus et al.~\cite{mateus2023}: LR and DM within two years and death within four years (overall survival, OS), each treated as a yes-or-no outcome. A patient was included for an endpoint if the event occurred within the horizon or if event-free follow-up reached the horizon.
+
+Two development designs were copied exactly from the CNN study~\cite{diamant2019,mateus2023}. In 5-fold cross-validation (CV), the Canadian patients were split into five parts, and each part in turn was used for validation. In the cohort split, two centres (HGJ and CHUS) were used for training and the other two (HMR and CHUM) for validation. In both designs, models were trained on training patients, chosen on validation patients and only then applied to HN1. HN1 outcomes were never used to train or choose any model. Table~\ref{tab:design} summarises the study.
+
+% ---- begin tables/table_cohort.tex ----
+% Table 1. Patient characteristics, in the format of Table 1 of the reproducibility study.
+% Rows "Age" to "HPV status" describe the complete cohorts of Mateus et al. (298 HN-PET-CT, 137 HN1 patients);
+% the remaining rows refer to the patients analysed in this study (numbers.tex / make_assets.py).
+\begin{table*}[!tp]
+\centering
+\caption{Patient characteristics of the datasets: HN-PET-CT was used for training and internal validation and HN1 as the external test set, as in Mateus et al.~\cite{mateus2023} and in this study}\label{tab:cohort}
+\begin{minipage}{0.92\textwidth}
+\tabsetup\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\linewidth}{J P{3.7cm} P{3.7cm}}
+\toprule
+\tabh{Characteristic} & \tabh{HN-PET-CT (Canada)} & \tabh{HN1 (the Netherlands)} \\
+ & \textit{public} & \textit{public} \\
+\midrule
+\tabh{Role in the study} & Training and internal validation & External test \\
+\tabh{Centres} & CHUM, CHUS, HGJ, HMR (Canada) & MAASTRO Clinic (the Netherlands) \\
+\tabh{Patients in the cohort, N} & 298 & 137 \\
+\tabh{Patients analysed in this study, N}$^{a}$ & \nPatCan & \nPatMAA \\
+\tabh{Age, median (range), years} & 63 (18--90) & 61 (44--83) \\
+\grouprow{3}{Sex, n (\%)}
+\sub{Male} & 227 (76.2\%) & 111 (81.0\%) \\
+\sub{Female} & 71 (23.8\%) & 26 (19.0\%) \\
+\grouprow{3}{Tumour site, n (\%)}
+\sub{Oropharynx} & 203 (68.1\%) & 88 (64.2\%) \\
+\sub{Larynx} & 45 (15.1\%) & 49 (35.8\%) \\
+\sub{Hypopharynx} & 13 (4.4\%) & -- \\
+\sub{Nasopharynx} & 28 (9.4\%) & -- \\
+\sub{Unknown} & 9 (3.0\%) & -- \\
+\grouprow{3}{T stage, n (\%)}
+\sub{T1} & 39 (13.1\%) & 35 (25.5\%) \\
+\sub{T2} & 109 (36.6\%) & 32 (23.4\%) \\
+\sub{T3} & 94 (31.5\%) & 24 (17.5\%) \\
+\sub{T4} & 46 (15.4\%) & 46 (33.6\%) \\
+\sub{Unknown} & 10 (3.4\%) & -- \\
+\grouprow{3}{N stage, n (\%)}
+\sub{N0} & 59 (19.8\%) & 60 (43.8\%) \\
+\sub{N1} & 40 (13.4\%) & 16 (11.7\%) \\
+\sub{N2} & 180 (60.4\%) & 58 (42.3\%) \\
+\sub{N3} & 19 (6.4\%) & 3 (2.2\%) \\
+\grouprow{3}{HPV status, n (\%)}
+\sub{Positive} & 78 (26.2\%) & 23 (16.8\%) \\
+\sub{Negative} & 46 (15.4\%) & 58 (42.3\%) \\
+\sub{Unknown} & 174 (58.4\%) & 56 (40.9\%) \\
+\grouprow{3}{Treatment, n (\%)$^{a}$}
+\sub{Concurrent chemotherapy} & 248 (84.4\%) & 37 (27.0\%) \\
+\grouprow{3}{Tumour contours$^{a}$}
+\sub{Separate nodal GTV delineated, n (\%)} & 110 (37.4\%) & 81 (59.1\%) \\
+\sub{Whole-tumour volume, median (IQR), cm$^3$} & 31.3 (16.4--54.0) & 20.1 (6.6--52.1) \\
+\grouprow{3}{Events in the outcome cohorts, events / patients (\%)$^{a,b}$}
+\sub{Locoregional recurrence (LR, 2 years)} & 30 / 276 (10.9\%) & 30 / 121 (24.8\%) \\
+\sub{Distant metastasis (DM, 2 years)} & 27 / 276 (9.8\%) & 7 / 109 (6.4\%) \\
+\sub{Death (OS, 4 years)} & 44 / 164 (26.8\%) & 45 / 135 (33.3\%) \\
+\botrule
+\end{tabularx}
+\tabnote{HPV, human papillomavirus; GTV, gross tumour volume; IQR, interquartile range; OS, overall survival. Rows from age to HPV status describe the complete cohorts of Mateus et al.~\cite{mateus2023}. $^{a}$Patients analysed in this study, that is, HN-PET-CT patients with a GTV delineation who were eligible for at least one endpoint, and all HN1 patients; percentages refer to these patients. $^{b}$Patients with an event within the horizon or event-free follow-up of at least the horizon (2 years for LR and DM, 4 years for OS).}
+\end{minipage}
+\end{table*}
+% ---- end tables/table_cohort.tex ----
+
+
+% ---- begin tables/table_design.tex ----
+% Table 2. The study at a glance: what the graph model and its no-graph control share and where they differ.
+\begin{table}[!tp]
+\centering
+\caption{The study at a glance. The graph model and the no-graph model are identical except for the graph}\label{tab:design}
+\tabsetup\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{Q{3.1cm} J}
+\toprule
+\tabh{Item} & \tabh{What was done} \\
+\midrule
+\grouprow{2}{Data and endpoints}
+Development cohort & \nPatCan{} patients from four Canadian centres (HN-PET-CT), pretreatment CT \\
+External test cohort & \nPatMAA{} patients from MAASTRO Clinic (HN1), planning CT; never used for training or model choice \\
+Endpoints & Locoregional recurrence and distant metastasis within 2 years, death within 4 years \\
+Development designs & 5-fold cross-validation, and a split by centre (two centres for training, two for validation), as in the published CNN study~\cite{mateus2023} \\
+\grouprow{2}{Inputs (identical for both models)}
+Imaging & 2, 4 or 8 CT radiomic features of the whole tumour (primary and nodal GTVs), chosen on training patients \\
+Clinical (optional) & T and N category, tumour-volume group, nodal volume and number of nodal structures \\
+\grouprow{2}{The two models}
+Graph model (GNN) & Each patient is linked to the 5, 10 or 20 most similar training patients; two graph layers (GCN, GraphSAGE or GAT) mix each patient's features with those of the linked patients \\
+No-graph model (MLP) & Same layers, sizes and training, but each patient is predicted from that patient's own features only \\
+\grouprow{2}{Main questions}
+Discrimination & Is the graph model better than the no-graph model on HN1? Equivalence margin $\pm$0.05 AUC \\
+Clinical use & Do the two models put the same patients in the low-, intermediate- and high-risk groups? Are the predicted risks calibrated? \\
+Context & How do both compare with the published CNN, conventional classifiers and tumour volume alone? \\
+\botrule
+\end{tabularx}
+\tabnote{AUC, area under the receiver operating characteristic curve; CNN, convolutional neural network; GAT, graph attention network; GCN, graph convolutional network; GTV, gross tumour volume; MLP, multilayer perceptron.}
+\end{table}
+% ---- end tables/table_design.tex ----
+
+
+\subsection{Tumour contours and CT features}\label{sec:features}
+The images were the CT component of the pretreatment PET/CT at the Canadian centres and the radiotherapy planning CT at MAASTRO. The gross tumour volumes (GTVs) drawn for radiotherapy at each centre were used as supplied. The tumour region was the whole tumour, that is, the primary GTV together with all nodal GTVs (Fig.~\ref{fig:ct}). This region was chosen because the HN1 test images of the published CNN also contain the nodal tumour, so that both approaches describe the same disease. Results for the primary GTV alone are given in Online Resource~1 (Table S9 and Fig.~S3).
+
+Images were resampled to 1\,mm voxels (linear interpolation for CT, nearest neighbour for contours), and 479 radiomic features were computed inside the contour with PyRadiomics~\cite{vangriethuysen2017} and a bin width of 25 Hounsfield units: 14 shape features, 93 intensity and texture features of the original CT, and the same 93 features after Laplacian-of-Gaussian filtering with $\sigma$ of 1, 2, 3 and 5\,mm. The tumour volume and the number of nodal structures were also recorded.
+
+\begin{figure}[!tp]
+\centering
+\includegraphics[width=\textwidth]{Fig1.pdf}
+\caption{Tumour region on pretreatment CT. Axial slices of one development (\textbf{a}) and one external test (\textbf{b}) patient. Radiomic features were computed from the whole tumour, that is, the primary GTV (orange) and the nodal GTVs (blue) together. Volumes refer to the complete structures. Images from the HN-PET-CT and HN1 collections~\cite{vallieres2017tcia,wee2019hn1}}\label{fig:ct}
+\end{figure}
+
+\subsection{Clinical variables}\label{sec:clin}
+The clinical variables were those used by the CNN with clinical data~\cite{mateus2023}: T category, N category (N0, N1, N2 or higher) and tumour volume in four groups, here computed from the whole tumour, with the logarithm of the nodal volume and the number of nodal structures added. Models were built with imaging features alone and with imaging and clinical variables together, as in the CNN study. For reference, a graph using the clinical variables alone was also trained.
+
+\subsection{The patient graph and the no-graph control}\label{sec:gnn}
+Figure~\ref{fig:arch} shows how the graph model works. First, a small number of features (2, 4 or 8) was chosen from the training patients only. Every patient, including validation and test patients, then became a node in one graph. Each node was linked to its 5, 10 or 20 most similar training patients, with similarity measured on the chosen features. Validation and test patients received links but sent none, so their outcomes could not influence any other patient. Three common types of GNN were used: a graph convolutional network (GCN)~\cite{kipf2017gcn}, GraphSAGE~\cite{hamilton2017graphsage} and a graph attention network (GAT)~\cite{velickovic2018gat}. Each had two graph layers of 32 units, in which every patient's representation is updated from its own features and those of its linked patients, followed by an output that gives the probability of the event.
+
+The no-graph control was the same network with both graph layers replaced by ordinary layers of the same size, which is a multilayer perceptron (MLP). It received exactly the same features and was trained in exactly the same way, but it predicted each patient from that patient's own features only. Any difference between the two therefore comes from the graph.
+
+Before training, missing values were replaced by the training median and features were standardised, using training patients only. All networks were trained for 150 epochs with the Adam optimiser and a loss weighted for the smaller number of events. Each model was trained with ten random starts, and the ten predictions were averaged. The full settings are listed in Online Resource~1 (Supplementary Note~2).
+
+\begin{figure}[!tp]
+\centering
+\includegraphics[width=\textwidth]{Fig2.pdf}
+\caption{How the graph model works. (1) Radiomic features are computed from the whole tumour on CT and a few are selected on training data, with or without clinical variables. (2) Each patient becomes a node and is linked to the most similar training patients; test patients receive links but send none. (3) Two graph layers update each patient's representation from the patient's own features and those of the linked patients (inset). (4) The output is the probability of the event, evaluated on HN1 by the AUC. Bottom: the no-graph control is the identical network without the links (MLP). Bar lengths in (4) are illustrative. CT image from the HN1 collection~\cite{wee2019hn1}}\label{fig:arch}
+\end{figure}
+
+\subsection{Model choice}\label{sec:grid}
+For each endpoint, design and input set, a range of settings was tried: two feature pools (the 107 shape and original-image features, or all 479), three ways of selecting features on training data (minimum-redundancy maximum-relevance~\cite{peng2005mrmr}, the lasso~\cite{tibshirani1996lasso} and a simple correlation filter), three numbers of features, three numbers of links and the three GNN types. This gave 162 graph models and 18 no-graph models per setting. The graph model and the no-graph model with the highest validation AUC were chosen separately, and only these two were applied to HN1 for the main comparison.
+
+\subsection{Comparison models}\label{sec:cls}
+Three kinds of comparison were used. The first was the published CNN, whose external AUCs were taken from Tables 3 and 4 of Mateus et al.~\cite{mateus2023}. The second was conventional classifiers trained on the same features with an extended clinical set (age, sex, human papillomavirus status, T and N category, tumour subsite and concurrent chemotherapy): L2-penalised logistic regression and random forests~\cite{pedregosa2011sklearn,breiman2001rf}, chosen by the same rule. The third was fixed logistic regression, without any tuning, on tumour volume alone, on the extended clinical set alone and on both.
+
+\subsection{Statistical analysis}\label{sec:stats}
+Discrimination was measured by the AUC on HN1. To follow the CNN report, CV results are given as the mean and range of the five per-fold AUCs, and cohort-split results as the AUC with a 95\% bootstrap confidence interval (CI; 1000 resamples)~\cite{efron1993}.
+
+The main question was answered in two ways. First, the chosen graph model and the chosen no-graph model were compared on the same HN1 patients with a paired bootstrap of their AUC difference (2000 resamples). The two were called equivalent when the 90\% CI of the difference lay entirely within $\pm$0.05. This is the usual two one-sided tests procedure at the 5\% level, and 0.05 was taken as the smallest AUC difference that would matter clinically. Second, to avoid relying on one chosen model, every graph model was compared with the no-graph model that used the same features. The median difference across these \mcN{} pairs was given a 95\% CI by resampling patients, because all pairs were tested on the same patients.
+
+Two analyses addressed clinical use, in the cohort split with imaging and clinical inputs. Calibration was summarised by the calibration intercept and slope, and shown by plotting the observed event rate against the predicted risk in four equal groups of patients. For risk groups, the predicted risks of the validation patients were divided into thirds, and the two cut-offs were applied unchanged to HN1, giving low-, intermediate- and high-risk groups without using any test outcome. For each endpoint, the observed event rate in each group, the share of HN1 patients placed in the same group by both models and the Spearman correlation between their predicted risks were reported.
+
+Because the CNN's predictions are not public, no statistical test against the CNN was possible, and that comparison is descriptive. To show how much the result depended on which graph model was chosen, the external AUC of all 162 graph models is also reported. Stability was checked by retraining each chosen model with ten further sets of ten random starts. All analyses used Python 3.8 with PyRadiomics 3.0.1~\cite{vangriethuysen2017}, PyTorch 2.0.1~\cite{paszke2019pytorch}, PyTorch Geometric 2.3.1~\cite{fey2019pyg} and scikit-learn 1.3.0~\cite{pedregosa2011sklearn}. A large language model (Claude, Anthropic) was used under the author's direction to help write parts of the analysis code and to draft and edit the text; the author checked all code, numbers and text against the analysis outputs. Reporting follows TRIPOD+AI~\cite{collins2024tripodai}, CLAIM 2024~\cite{tejani2024claim} and CLEAR~\cite{kocak2023clear}; the completed checklists and the self-assessed METRICS~\cite{kocak2024metrics} and RQS~\cite{lambin2017rqs} scores are given in Online Resource~1. No protocol was registered in advance.
+
+%% =========================================================================================
+\section{Results}\label{sec:results}
+
+\subsection{Patients}\label{sec:res-cohort}
+The HN1 test cohort included \nTestLR{} patients with \eTestLR{} LR events, \nTestDM{} with \eTestDM{} DM events and \nTestOS{} with \eTestOS{} deaths (Table~\ref{tab:cohort}). The test patients had smaller tumours, more N0 disease and less concurrent chemotherapy than the development patients, and the number of DM events in the test cohort was small.
+
+\subsection{The graph did not improve discrimination}\label{sec:res-graph}
+Table~\ref{tab:paired} and Fig.~\ref{fig:forest} compare the chosen graph model with the chosen no-graph model on HN1. The AUC differences were small, from \eqDeltaMin{} to \eqDeltaMax, and the two models were equivalent within $\pm$0.05 in \eqN{} of \eqTotal{} comparisons, including \eqImgN{} of \eqImgTotal{} with imaging inputs. In the four comparisons that were not shown to be equivalent, the intervals were too wide to decide rather than favouring the graph, and the only interval that excluded zero favoured the no-graph model.
+
+The result did not depend on which model was chosen. Across all \mcN{} pairs of a graph model and the no-graph model with the same features, the graph gave the higher external AUC in only \mcFracAll\% (Fig.~S1 in Online Resource~1). The median difference was \mcLRMed{} (95\% CI \mcLRLo{} to \mcLRHi) for LR, \mcDMMed{} (\mcDMLo{} to \mcDMHi) for DM and \mcOSMed{} (\mcOSLo{} to \mcOSHi) for OS. The graph therefore did not help for any endpoint, and for OS it was slightly worse.
+
+% ---- begin tables/table_paired.tex ----
+% Table 3. Graph versus the same network without the graph, with an equivalence test (revision).
+\begin{table*}[!tp]
+\centering
+\begin{widetab}
+\caption{Does the graph help? External AUC on HN1 of the graph model (GNN) and of the same network without the graph (MLP), each chosen on validation, with an equivalence test against a margin of $\pm$0.05}\label{tab:paired}
+\tabsetup
+\begin{tabularx}{\linewidth}{Q{1.65cm} Q{2.75cm} P{1.1cm} P{1.25cm} P{3.3cm} P{2.3cm} C}
+\toprule
+\tabh{Design} & \tabh{Inputs} & \tabh{Graph AUC} & \tabh{No-graph AUC} & \tabh{$\Delta$AUC [95\% CI]}$^{a}$ & \tabh{90\% CI}$^{a}$ & \tabh{Equivalent}$^{b}$ \\
+\midrule
+\grouprow{7}{Locoregional recurrence (2 years)}
+5-fold CV & Imaging & 0.67 & 0.62 & +0.050 [$-$0.053, +0.150] & [$-$0.037, +0.135] & no \\
+ & Imaging + clinical & 0.61 & 0.60 & +0.010 [$-$0.041, +0.066] & [$-$0.035, +0.055] & no \\
+ & Clinical & 0.58 & 0.57 & +0.006 [$-$0.017, +0.033] & [$-$0.014, +0.027] & yes \\
+Cohort split & Imaging & 0.63 & 0.64 & $-$0.009 [$-$0.047, +0.027] & [$-$0.041, +0.021] & yes \\
+ & Imaging + clinical & 0.60 & 0.58 & +0.013 [$-$0.025, +0.055] & [$-$0.019, +0.047] & yes \\
+ & Clinical & 0.51 & 0.48 & +0.029 [$-$0.009, +0.073] & [$-$0.003, +0.065] & no \\
+\grouprow{7}{Distant metastasis (2 years)}
+5-fold CV & Imaging & 0.88 & 0.88 & +0.004 [$-$0.010, +0.023] & [$-$0.007, +0.019] & yes \\
+ & Imaging + clinical & 0.87 & 0.87 & $-$0.006 [$-$0.029, +0.013] & [$-$0.024, +0.009] & yes \\
+ & Clinical & 0.83 & 0.84 & $-$0.014 [$-$0.052, +0.013] & [$-$0.043, +0.009] & yes \\
+Cohort split & Imaging & 0.87 & 0.86 & +0.008 [$-$0.016, +0.035] & [$-$0.012, +0.029] & yes \\
+ & Imaging + clinical & 0.85 & 0.86 & $-$0.001 [$-$0.033, +0.033] & [$-$0.027, +0.026] & yes \\
+ & Clinical & 0.79 & 0.81 & $-$0.021 [$-$0.063, +0.012] & [$-$0.055, +0.007] & no \\
+\grouprow{7}{Overall survival (4 years)}
+5-fold CV & Imaging & 0.74 & 0.74 & $-$0.004 [$-$0.019, +0.011] & [$-$0.017, +0.009] & yes \\
+ & Imaging + clinical & 0.72 & 0.72 & $-$0.003 [$-$0.017, +0.012] & [$-$0.015, +0.010] & yes \\
+ & Clinical & 0.69 & 0.72 & $-$0.023 [$-$0.048, $-$0.001] & [$-$0.044, $-$0.004] & yes \\
+Cohort split & Imaging & 0.72 & 0.73 & $-$0.014 [$-$0.049, +0.019] & [$-$0.042, +0.015] & yes \\
+ & Imaging + clinical & 0.70 & 0.72 & $-$0.023 [$-$0.053, +0.006] & [$-$0.048, +0.001] & yes \\
+ & Clinical & 0.70 & 0.70 & $-$0.003 [$-$0.027, +0.023] & [$-$0.023, +0.019] & yes \\
+\botrule
+\end{tabularx}
+\tabnote{$\Delta$AUC, graph minus no graph. Graph, best of GCN, GraphSAGE and GAT on validation; no graph, the same network with the graph layers replaced by ordinary layers (MLP). AUCs are computed from the predictions averaged over the five fold models (CV) or from the single model (cohort split), which is why the CV values differ slightly from the mean of per-fold AUCs in Table~\ref{tab:main}. $^{a}$Paired patient-level bootstrap (2000 resamples). $^{b}$Equivalent when the 90\% CI lies within $\pm$0.05 (two one-sided tests at the 5\% level).}
+\end{widetab}
+\end{table*}
+% ---- end tables/table_paired.tex ----
+
+
+\begin{figure}[!tp]
+\centering
+\includegraphics[width=\textwidth]{Fig3.pdf}
+\caption{Difference in external AUC between the graph model and the same network without the graph, for each endpoint, design and input set. Points show the difference and lines its 90\% CI from a paired bootstrap of the HN1 patients. The shaded band is the equivalence margin of $\pm$0.05: when the whole line lies inside it, the two models are equivalent. Values to the right of zero favour the graph}\label{fig:forest}
+\end{figure}
+
+\subsection{The graph and no-graph models gave nearly the same risk to each patient}\label{sec:res-risk}
+At the level of individual patients, the two models behaved almost identically (Table~\ref{tab:risk}, Fig.~\ref{fig:risk}). The Spearman correlation between their predicted risks on HN1 was \rhoLR{} for LR, \rhoDM{} for DM and \rhoOS{} for OS, and they placed \agreeLR\%, \agreeDM\% and \agreeOS\% of test patients in the same risk group. Both models separated patients into groups with different outcomes, most clearly for DM and OS. With the graph model, \hiRateOS\% of high-risk patients died within four years against \loRateOS\% of low-risk patients, and \hiRateDM\% of high-risk patients developed DM against \loRateDM\% of low-risk patients. The no-graph model gave very similar rates. For LR the groups differed little (\loRateLR\% against \hiRateLR\% with the graph model).
+
+Neither model was well calibrated (Fig.~\ref{fig:risk}a--c). The calibration slope of the graph model was \calLRSlope{} for LR, \calDMSlope{} for DM and \calOSSlope{} for OS, far below the ideal value of 1, which means that its predicted risks were too extreme. For DM, the mean predicted risk was \calDMPred{} against an observed rate of \calDMObs. The predicted probabilities should therefore not be read as absolute risks without recalibration.
+
+% ---- begin tables/table_risk.tex ----
+% Risk groups on HN1 (make_clinical_figures.py). Cut-offs: tertiles of the predicted risk of the validation patients.
+\begin{table}[!tp]
+\centering
+\begin{widetab}
+\caption{Observed events in the HN1 test patients assigned to low, intermediate and high predicted risk by the graph model and by the same network without the graph (cohort split, imaging and clinical inputs)}\label{tab:risk}
+\tabsetup
+\begin{tabularx}{\linewidth}{Q{2.6cm} P{2.0cm} P{2.0cm} P{2.0cm} P{2.0cm} C}
+\toprule
+ & \multicolumn{3}{c}{\tabh{Predicted risk group}} & & \\
+\cmidrule(lr){2-4}
+\tabh{Model} & \tabh{Low} & \tabh{Intermediate} & \tabh{High} & \tabh{All} & \tabh{Same group / $\rho$}$^{a}$ \\
+\midrule
+\grouprow{6}{Locoregional recurrence (2 years)}
+Graph (GNN) & 7/36 (19\%) & 8/31 (26\%) & 15/54 (28\%) & 30/121 (25\%) & 83\% / 0.96 \\
+No graph (MLP) & 9/50 (18\%) & 7/25 (28\%) & 14/46 (30\%) & 30/121 (25\%) &  \\
+\grouprow{6}{Distant metastasis (2 years)}
+Graph (GNN) & 2/75 (3\%) & 0/17 (0\%) & 5/17 (29\%) & 7/109 (6\%) & 88\% / 0.97 \\
+No graph (MLP) & 2/75 (3\%) & 0/18 (0\%) & 5/16 (31\%) & 7/109 (6\%) &  \\
+\grouprow{6}{Overall survival (4 years)}
+Graph (GNN) & 21/84 (25\%) & 8/26 (31\%) & 16/25 (64\%) & 45/135 (33\%) & 81\% / 0.96 \\
+No graph (MLP) & 19/89 (21\%) & 8/19 (42\%) & 18/27 (67\%) & 45/135 (33\%) &  \\
+\botrule
+\end{tabularx}
+\tabnote{Risk groups were defined by the tertiles of the predicted risk of the validation patients (HMR and CHUM) and applied unchanged to HN1, so no test outcome was used. Cells give events / patients (\%). $^{a}$Share of HN1 patients placed in the same risk group by the two models, and Spearman correlation $\rho$ between their predicted risks.}
+\end{widetab}
+\end{table}
+% ---- end tables/table_risk.tex ----
+
+
+\begin{figure}[!tp]
+\centering
+\includegraphics[width=\textwidth]{Fig4.pdf}
+\caption{Clinical behaviour of the graph model (blue) and the same network without the graph (green) on the HN1 test patients (cohort split, imaging and clinical inputs). \textbf{a--c} Calibration: observed event rate against mean predicted risk in four equal groups of patients; the dashed line marks perfect calibration. \textbf{d--f} Observed event rate in the low-, intermediate- and high-risk groups, defined by cut-offs taken from the validation patients. Numbers above the bars give the patients in each group, and the dotted line the overall event rate. The share of patients placed in the same group by both models is shown in each panel}\label{fig:risk}
+\end{figure}
+
+\subsection{Comparison with the published CNN and simple models}\label{sec:res-main}
+Table~\ref{tab:main} and Fig.~\ref{fig:auc} place both models next to the published CNN and simpler alternatives. The chosen graph models reached an external AUC of \mainLRMin--\mainLRMax{} for LR, \mainDMMin--\mainDMMax{} for DM and \mainOSMin--\mainOSMax{} for OS. They were similar to the CNN for DM, and higher for LR and OS, where the CNN itself was weak. These comparisons are descriptive, and the no-graph model reached almost the same values in every setting, so the graph cannot be credited for any of them.
+
+Simple models did as well. Logistic regression on tumour volume alone, with no tuning, reached \blWDMCohVol{} for DM and \blWOSCohVol{} for OS in the cohort split, as high as the graph models. For LR, tumour volume did not discriminate (\blWLRCohVol), but the extended clinical variables alone reached \blWLRCohClin, above every imaging model. Conventional classifiers on the same features with the extended clinical set reached \clsLRMin--\clsLRMax{} for LR, \clsDMMin--\clsDMMax{} for DM and \clsOSMin--\clsOSMax{} for OS.
+
+Figure~\ref{fig:grid} shows that the choice of settings mattered more than the graph. Across all 162 graph models of each setting, the median external AUC lay within 0.05 of the CNN in \gridWithin{} of 12 settings, above it in \gridAbove{} and below it in \gridBelow. The correlation between validation and external AUC ranged from \gridRhoMin{} to \gridRhoMax, so the model that looked best on validation was often not the best on HN1. Retraining the chosen models with \seedRepeats{} further sets of random starts changed the external AUC very little (median standard deviation \seedSDmed, maximum \seedSDmax; Fig.~S2).
+
+% ---- begin tables/table_main.tex ----
+% Table 3. External discrimination on HN1 of the whole-tumour models chosen on validation, compared with the CNN.
+\begin{table*}[!tp]
+\centering
+\begin{widetab}
+\caption{External AUC on HN1 of the models chosen on validation, compared with the published CNN, with conventional classifiers and with logistic regression on tumour volume alone}\label{tab:main}
+\tabsetup
+\begin{tabularx}{\linewidth}{Q{1.65cm} Q{2.75cm} P{0.7cm} C C C P{0.9cm}}
+\toprule
+ & & \tabh{CNN}$^{a}$ & \tabh{Graph}$^{b}$ & \tabh{No graph}$^{b}$ & \tabh{Logistic / RF}$^{c}$ & \tabh{Volume}$^{d}$ \\
+\tabh{Design} & \tabh{Inputs} & \tabh{AUC} & \tabh{AUC} & \tabh{AUC} & \tabh{AUC} & \tabh{AUC} \\
+\midrule
+\grouprow{7}{Locoregional recurrence (2 years)}
+5-fold CV & Imaging & 0.53 & 0.62 (0.52--0.68) & 0.59 (0.55--0.62) & 0.58 (0.56--0.62) & 0.53 \\
+ & Imaging + clinical & 0.57 & 0.59 (0.53--0.65) & 0.59 (0.50--0.64) & 0.68 (0.62--0.73) & 0.76 \\
+Cohort split & Imaging & 0.45 & 0.63 [0.51, 0.74] & 0.64 [0.52, 0.75] & 0.54 [0.41, 0.67] & 0.34 \\
+ & Imaging + clinical & 0.59 & 0.60 [0.46, 0.72] & 0.58 [0.45, 0.71] & 0.75 [0.66, 0.84] & 0.75 \\
+\grouprow{7}{Distant metastasis (2 years)}
+5-fold CV & Imaging & 0.83 & 0.85 (0.82--0.86) & 0.85 (0.81--0.87) & 0.87 (0.84--0.89) & 0.85 \\
+ & Imaging + clinical & 0.88 & 0.87 (0.85--0.88) & 0.86 (0.85--0.88) & 0.86 (0.83--0.89) & 0.87 \\
+Cohort split & Imaging & 0.89 & 0.87 [0.71, 0.99] & 0.86 [0.70, 0.99] & 0.82 [0.63, 0.98] & 0.85 \\
+ & Imaging + clinical & 0.93 & 0.85 [0.68, 0.98] & 0.86 [0.71, 0.97] & 0.88 [0.74, 0.99] & 0.89 \\
+\grouprow{7}{Overall survival (4 years)}
+5-fold CV & Imaging & 0.63 & 0.73 (0.72--0.75) & 0.74 (0.74--0.75) & 0.73 (0.72--0.74) & 0.72 \\
+ & Imaging + clinical & 0.68 & 0.72 (0.70--0.74) & 0.72 (0.71--0.73) & 0.74 (0.74--0.75) & 0.72 \\
+Cohort split & Imaging & 0.67 & 0.72 [0.61, 0.82] & 0.73 [0.63, 0.83] & 0.73 [0.63, 0.82] & 0.72 \\
+ & Imaging + clinical & 0.69 & 0.70 [0.58, 0.80] & 0.72 [0.61, 0.81] & 0.73 [0.62, 0.82] & 0.73 \\
+\botrule
+\end{tabularx}
+\tabnote{5-fold CV: mean (range) of the five per-fold AUCs; cohort split: AUC [95\% bootstrap CI]. GNN, graph neural network; MLP, multilayer perceptron; RF, random forest. $^{a}$Mateus et al.~\cite{mateus2023}, Tables 3 and 4. $^{b}$Whole-tumour features and tumour-burden clinical variables; the GNN is the best of GCN, GraphSAGE and GAT on validation (architectures in Table S1), and the MLP is the same network without edges, chosen separately. $^{c}$L2-penalised logistic regression or random forest on the same whole-tumour features with the extended clinical set (age, sex, HPV status, T and N category, subsite, concurrent chemotherapy), chosen on validation. $^{d}$L2-penalised logistic regression ($C=0.3$) on the whole-tumour GTV volume alone (imaging rows) or with the extended clinical set (imaging + clinical rows); no selection.}
+\end{widetab}
+\end{table*}
+% ---- end tables/table_main.tex ----
+
+
+\begin{figure}[!tp]
+\centering
+\includegraphics[width=\textwidth]{Fig5.pdf}
+\caption{External AUC on HN1 of the chosen graph model (circles, with the range of per-fold AUCs in CV or the 95\% bootstrap CI in the cohort split), the same network without the graph (squares), the conventional classifier (triangles) and the published CNN (diamonds)~\cite{mateus2023}. The two kinds of interval are not comparable. The dashed line marks chance}\label{fig:auc}
+\end{figure}
+
+\begin{figure}[!tp]
+\centering
+\includegraphics[width=\textwidth]{Fig6.pdf}
+\caption{External AUC on HN1 of all 162 graph models tried in each setting (box plots and dots), the graph model chosen on validation (open circle), the median of the 18 no-graph models (green square) and the published CNN (red line)~\cite{mateus2023}. Img, imaging; Img+Cl, imaging and clinical. The spread of the boxes shows how much the result depends on the settings chosen}\label{fig:grid}
+\end{figure}
+
+%% =========================================================================================
+\section{Discussion}\label{sec:discussion}
+This study tested whether a patient-similarity graph improves CT radiomic outcome prediction in head and neck cancer when everything else is held fixed. It did not. On the public protocol of a published CNN, three types of GNN were equivalent to the same network without the graph for LR, DM and OS. This held for the chosen models and across all matched settings. The two kinds of model also gave nearly the same predicted risk to each test patient and placed more than four in five patients in the same risk group. From a clinical point of view, the graph and no-graph models are therefore the same model.
+
+A likely reason is that the links between patients were built from the same CT features that described each patient. When the graph combines a patient's features with those of similar patients, it mainly pulls each prediction towards the average of patients who already look alike, and an ordinary network on the same features can learn much the same thing. This agrees with an earlier patient hypergraph on primary-tumour radiomics that did not outperform a penalised linear model on HN1~\cite{bhasker2023phgn}. The gains reported in neuroimaging, COVID-19 pneumonia and genomic survival prediction came from links defined by other information~\cite{parisot2018population,keicher2023covid,kim2023gnnsurv}, such as acquisition site or molecular data. Graphs of that kind were not tested here and might behave differently.
+
+The finding has practical consequences. Without the no-graph control, the conclusion of this study would have been different: the graph models were similar to or better than the published CNN in most settings, and this could easily have been credited to the graph. The control costs one extra training run. It also matters for use in the clinic. A patient-similarity graph needs the training patients to be stored and linked to every new patient at prediction time, which complicates deployment, data sharing and software validation, whereas a network without the graph that performs equally well is simpler to run, check and share. Studies of graph-based outcome models should therefore report the same network without the graph, ideally with a predefined equivalence margin, and show how much the results vary across the settings tried.
+
+The results also show what does matter in cohorts of this size. Logistic regression on tumour volume alone did as well as the graph models for DM and OS, and a clinical model with age, HPV status and stage was among the best models for LR. Tumour volume and nodal disease are well-known risk factors for distant failure~\cite{kjems2023volume,jensen2020nodalfdg}, and describing the whole tumour rather than the primary GTV alone gave higher AUCs for DM (Online Resource~1, Table S9). Simple descriptors of tumour burden and a complete clinical model therefore set the level that more complex imaging models must beat. For the radiation oncologist, the risk groups in Fig.~\ref{fig:risk} show that high-risk patients for DM and death can be identified from pretreatment CT and routine clinical data, but the graph contributes nothing to this, and the poor calibration means that predicted probabilities would need to be recalibrated locally before any clinical use.
+
+This study has limitations. The whole-tumour region was chosen after the primary-GTV results on HN1 had been seen, so the test cohort was used more than once; this affects the comparison with the CNN more than the graph-versus-no-graph comparison, which was made within the same features. The test cohort had only \eTestDM{} DM events, so DM estimates are imprecise. The graphs were limited to links based on CT feature similarity with up to 20 neighbours, and graphs built from other information were not tested. Both models were poorly calibrated, and clinical benefit, for example by decision curve analysis, was not assessed. The tumour contours of the public collections were used as supplied, and nodal disease was contoured separately less often in the development cohort than in the test cohort. Finally, only one external cohort was available, and the results should be confirmed in others.
+
+%% =========================================================================================
+\section{Conclusions}\label{sec:conclusions}
+A patient-similarity graph built from CT radiomic features did not improve the prediction of locoregional recurrence, distant metastasis or death in head and neck cancer compared with the same network without the graph, and both gave nearly the same risk to each patient. Graph-based outcome models should be compared with this simple no-graph control and with clinical baselines such as tumour volume before their extra complexity is accepted.
+
+%% =========================================================================================
+\bmhead{Supplementary Information}
+Online Resource~1 gives the models chosen on validation (Table S1), the seed re-runs (Table S2), the completed TRIPOD+AI, CLAIM 2024, CLEAR, METRICS and RQS checklists (Tables S3--S7), the external AUC over all graph models (Table S8), the results for the primary GTV alone (Table S9), the full model settings (Supplementary Note~2) and Figures S1--S3.
+
+\bmhead{Acknowledgements}
+The author thanks the investigators who made the Head-Neck-PET-CT and HN1 collections publicly available through The Cancer Imaging Archive.
+
+\section*{Declarations}
+
+\bmhead{Funding}
+No funding was received for conducting this study.
+
+\bmhead{Competing interests}
+The author has no relevant financial or non-financial interests to disclose.
+
+\bmhead{Ethical approval}
+This study is a secondary analysis of de-identified, publicly available data from The Cancer Imaging Archive; no new data were collected and no animals were involved. The original studies obtained institutional ethics approval, so separate approval was not required.
+
+\bmhead{Informed consent}
+Not applicable to this secondary analysis; consent, or a waiver of consent, was obtained by the original studies.
+
+\bmhead{Use of generative AI}
+A large language model (Claude, Anthropic) was used under the author's direction to help draft and edit the text, to search for and check bibliographic records, to draw the schematic in Fig.~\ref{fig:arch} from the released code and to help write parts of the analysis code (Section~\ref{sec:stats}). The author checked all code, text, numbers, references and figures against the analysis outputs and takes full responsibility for the content of this article.
+
+\bmhead{Author contributions}
+Hasan Shaikh conceived and designed the study, performed all analyses and wrote the manuscript.
+
+\bmhead{Data availability}
+All data are publicly available from The Cancer Imaging Archive: Head-Neck-PET-CT (\url{https://doi.org/10.7937/K9/TCIA.2017.8oje5q00}) and HN1 (\url{https://doi.org/10.7937/tcia.2019.8kap372n}). The radiomic features, tumour volumes and predictions can be regenerated from these collections with the released code. The performance of the CNN was taken from the report of Mateus et al.~\cite{mateus2023}.
+
+\bmhead{Code availability}
+The code for feature extraction, graph construction, model training and selection, the ablation, seed and revision analyses, and the scripts that generate every table, figure and quoted number are available at \url{https://github.com/hash123shaikh/Radiomics_Graph_Attention_Network_HNC} under the MIT licence, with the software environment and step-by-step instructions.
+
+\bibliography{references}
+
+\end{document}

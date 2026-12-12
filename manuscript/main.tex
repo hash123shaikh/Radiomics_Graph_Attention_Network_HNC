@@ -1,10 +1,11 @@
 % Patient-similarity graph manuscript, revised after the internal review that followed the editorial rejection,
 % formatted for Radiological Physics and Technology (Springer Nature LaTeX template sn-jnl.cls, single column,
-% numbered references with sn-nature.bst). Every number in the text comes from tables/numbers.tex
+% double spaced and line numbered, Vancouver references with sn-vancouver-num.bst). Every number in the text comes from tables/numbers.tex
 % (make_assets.py) or tables/numbers_revision.tex (make_revision_tables.py).
 
 \PassOptionsToPackage{table}{xcolor}
-\documentclass[pdflatex,sn-nature]{sn-jnl}
+\documentclass[pdflatex,referee,sn-vancouver-num,Numbered]{sn-jnl}% RPT submission format: single column, double spaced, Vancouver references
+\usepackage{lineno}% consecutive line numbers, as required by the journal
 
 \usepackage{graphicx}
 \usepackage{amsmath,amssymb,amsfonts}
@@ -31,17 +32,18 @@
 \input{tables/numbers_clinical}
 
 \begin{document}
+\linenumbers
 
-\title[Patient-similarity graphs for head and neck cancer outcome]{Do patient-similarity graphs improve CT radiomic outcome prediction in head and neck cancer? A matched comparison with and without the graph}
+\title[Patient-similarity graphs for head and neck cancer outcome]{Do patient-similarity graphs improve CT radiomic outcome prediction in head and neck cancer? Matched comparison with and without the graph}
 
 \author*[1]{\fnm{Hasan} \sur{Shaikh}}\email{hasanshaikh3198@gmail.com}
 
 \affil*[1]{\orgdiv{Department of Computer Science and Engineering}, \orgname{Aligarh Muslim University}, \orgaddress{\city{Aligarh}, \state{Uttar Pradesh}, \postcode{202002}, \country{India}}}
 
 \abstract{\textbf{Purpose:} Graph neural networks (GNNs) that link each patient to similar patients are increasingly proposed for predicting cancer outcome from computed tomography (CT) radiomics, but whether the graph itself helps is rarely tested. This study tested it in head and neck cancer.\par
-\textbf{Methods:} Following the public protocol of a published convolutional neural network (CNN), pretreatment CT of \nPatCan{} Canadian patients was used for development and planning CT of \nPatMAA{} Dutch patients for external testing. Endpoints were locoregional recurrence and distant metastasis at two years and death at four years. Tumour radiomic features, with or without clinical variables, were given to three patient-similarity GNNs, and each GNN was paired with the identical network without the graph. The pairs were compared by external area under the curve (AUC) with an equivalence margin of $\pm$0.05, by calibration and by assigned risk groups.\par
+\textbf{Methods:} Following the public protocol of a published convolutional neural network (CNN), pretreatment CT of \nPatCan{} Canadian patients was used for development and planning CT of \nPatMAA{} Dutch patients for external testing. Endpoints were locoregional recurrence and distant metastasis at two years and death at four years. Tumour radiomic features, with or without clinical variables, were given to three patient-similarity GNNs, and each GNN was paired with the identical network without the graph. The pairs were compared by external area under the curve (AUC) with a $\pm$0.05 equivalence margin, by calibration and by assigned risk groups.\par
 \textbf{Results:} Graph and no-graph models were equivalent in \eqN{} of \eqTotal{} paired comparisons (AUC differences \eqDeltaMin{} to \eqDeltaMax), and across \mcN{} matched configurations the graph gave the higher AUC in only \mcFracAll\%. Their predicted risks were almost identical (Spearman correlation \rhoMin--\rhoMax), and they placed \agreeMin--\agreeMax\% of test patients in the same risk group. Both were poorly calibrated, and their discrimination was similar to that of the CNN and of logistic regression on tumour volume alone.\par
-\textbf{Conclusions:} The patient-similarity graph added nothing to the same network without it. Graph-based outcome models should be compared with this no-graph control and with simple clinical baselines before their added complexity is accepted.}
+\textbf{Conclusions:} The patient-similarity graph added nothing to the same network without it. Graph-based outcome models should be compared with this no-graph control and with simple clinical baselines before they are adopted.}
 
 \keywords{Head and neck cancer, Radiomics, Graph neural network, Outcome prediction, External validation, Radiotherapy}
 
@@ -110,7 +112,7 @@ The main question was answered in two ways. First, the chosen graph model and th
 
 Two analyses addressed clinical use, in the cohort split with imaging and clinical inputs. Calibration was summarised by the calibration intercept and slope, and shown by plotting the observed event rate against the predicted risk in four equal groups of patients. For risk groups, the predicted risks of the validation patients were divided into thirds, and the two cut-offs were applied unchanged to HN1, giving low-, intermediate- and high-risk groups without using any test outcome. For each endpoint, the observed event rate in each group, the share of HN1 patients placed in the same group by both models and the Spearman correlation between their predicted risks were reported.
 
-Because the CNN's predictions are not public, no statistical test against the CNN was possible, and that comparison is descriptive. To show how much the result depended on which graph model was chosen, the external AUC of all 162 graph models is also reported. Stability was checked by retraining each chosen model with ten further sets of ten random starts. All analyses used Python 3.8 with PyRadiomics 3.0.1~\cite{vangriethuysen2017}, PyTorch 2.0.1~\cite{paszke2019pytorch}, PyTorch Geometric 2.3.1~\cite{fey2019pyg} and scikit-learn 1.3.0~\cite{pedregosa2011sklearn}. Reporting follows TRIPOD+AI~\cite{collins2024tripodai}, CLAIM 2024~\cite{tejani2024claim} and CLEAR~\cite{kocak2023clear}; the completed checklists and the self-assessed METRICS~\cite{kocak2024metrics} and RQS~\cite{lambin2017rqs} scores are given in Online Resource~1. No protocol was registered in advance.
+Because the CNN's predictions are not public, no statistical test against the CNN was possible, and that comparison is descriptive. To show how much the result depended on which graph model was chosen, the external AUC of all 162 graph models is also reported. Stability was checked by retraining each chosen model with ten further sets of ten random starts. All analyses used Python 3.8 with PyRadiomics 3.0.1~\cite{vangriethuysen2017}, PyTorch 2.0.1~\cite{paszke2019pytorch}, PyTorch Geometric 2.3.1~\cite{fey2019pyg} and scikit-learn 1.3.0~\cite{pedregosa2011sklearn}. A large language model (Claude, Anthropic) was used under the author's direction to help write parts of the analysis code and to draft and edit the text; the author checked all code, numbers and text against the analysis outputs. Reporting follows TRIPOD+AI~\cite{collins2024tripodai}, CLAIM 2024~\cite{tejani2024claim} and CLEAR~\cite{kocak2023clear}; the completed checklists and the self-assessed METRICS~\cite{kocak2024metrics} and RQS~\cite{lambin2017rqs} scores are given in Online Resource~1. No protocol was registered in advance.
 
 %% =========================================================================================
 \section{Results}\label{sec:results}
@@ -177,7 +179,9 @@ The results also show what does matter in cohorts of this size. Logistic regress
 
 This study has limitations. The whole-tumour region was chosen after the primary-GTV results on HN1 had been seen, so the test cohort was used more than once; this affects the comparison with the CNN more than the graph-versus-no-graph comparison, which was made within the same features. The test cohort had only \eTestDM{} DM events, so DM estimates are imprecise. The graphs were limited to links based on CT feature similarity with up to 20 neighbours, and graphs built from other information were not tested. Both models were poorly calibrated, and clinical benefit, for example by decision curve analysis, was not assessed. The tumour contours of the public collections were used as supplied, and nodal disease was contoured separately less often in the development cohort than in the test cohort. Finally, only one external cohort was available, and the results should be confirmed in others.
 
-In conclusion, a patient-similarity graph built from CT radiomic features did not improve the prediction of locoregional recurrence, distant metastasis or death in head and neck cancer compared with the same network without the graph, and both gave nearly the same risk to each patient. Graph-based outcome models should be compared with this simple no-graph control and with clinical baselines such as tumour volume before their extra complexity is accepted.
+%% =========================================================================================
+\section{Conclusions}\label{sec:conclusions}
+A patient-similarity graph built from CT radiomic features did not improve the prediction of locoregional recurrence, distant metastasis or death in head and neck cancer compared with the same network without the graph, and both gave nearly the same risk to each patient. Graph-based outcome models should be compared with this simple no-graph control and with clinical baselines such as tumour volume before their extra complexity is accepted.
 
 %% =========================================================================================
 \bmhead{Supplementary Information}
@@ -191,8 +195,8 @@ The author thanks the investigators who made the Head-Neck-PET-CT and HN1 collec
 \bmhead{Funding}
 No funding was received for conducting this study.
 
-\bmhead{Conflict of interest}
-The author declares no conflict of interest.
+\bmhead{Competing interests}
+The author has no relevant financial or non-financial interests to disclose.
 
 \bmhead{Ethical approval}
 This study is a secondary analysis of de-identified, publicly available data from The Cancer Imaging Archive; no new data were collected and no animals were involved. The original studies obtained institutional ethics approval, so separate approval was not required.
@@ -201,7 +205,7 @@ This study is a secondary analysis of de-identified, publicly available data fro
 Not applicable to this secondary analysis; consent, or a waiver of consent, was obtained by the original studies.
 
 \bmhead{Use of generative AI}
-A large language model (Claude, Anthropic) was used to edit the text, to search for and check bibliographic records, to draw the schematic in Fig.~\ref{fig:arch} from the released code, and to help write the analysis code added in revision. The author checked all code, text, numbers, references and figures against the analysis outputs and takes full responsibility for the content of this article.
+A large language model (Claude, Anthropic) was used under the author's direction to help draft and edit the text, to search for and check bibliographic records, to draw the schematic in Fig.~\ref{fig:arch} from the released code and to help write parts of the analysis code (Section~\ref{sec:stats}). The author checked all code, text, numbers, references and figures against the analysis outputs and takes full responsibility for the content of this article.
 
 \bmhead{Author contributions}
 Hasan Shaikh conceived and designed the study, performed all analyses and wrote the manuscript.

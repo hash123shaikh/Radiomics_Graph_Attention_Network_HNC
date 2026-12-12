@@ -4,11 +4,13 @@
 
 | Path | Content |
 |---|---|
-| `main.tex` | manuscript (Springer Nature `sn-jnl`) |
+| `main.tex` | manuscript (Springer Nature `sn-jnl`, journal format: single column, double spaced, line numbered, Vancouver references) |
 | `supplementary.tex` | Online Resource 1: supplementary tables, figures, notes and the reporting checklists |
 | `title_page.tex`, `cover_letter.tex` | separate submission files |
 | `fig2_standalone.tex` | builds Fig. 2 (TikZ source `figures/Fig2.tex`) as a separate PDF |
 | `figures/`, `tables/` | figures and tables used by the manuscript (edited for the journal; these are the authoritative versions) |
+| `submission/RPT/` | **ready-to-upload package for Radiological Physics and Technology**: single-file `main.tex`, Fig1–Fig6, title page, cover letter, `ESM_1.pdf`, checklist, novel points; see `SUBMISSION_GUIDE.md` (built by `scripts/make_submission.py`) |
+| `RPT_Submission_Checklist.xlsx`, `Novel_Scientific_Points.txt` | journal checklist (filled in) and the 3–5 points asked for at submission |
 | `submission_figures/` | Fig1–Fig6 in main-text order as vector PDF and 600 dpi TIFF (LZW) for upload: 1 CT, 2 method, 3 forest plot, 4 calibration and risk groups, 5 AUC vs CNN, 6 all graph models |
 | `manuscript_overleaf.zip` | Overleaf bundle (main, supplement, title page, cover letter, figures, tables); tested to compile from a clean unzip |
 | `scripts/make_revision_tables.py`, `scripts/make_clinical_figures.py` | revision tables, forest/grid/risk figures and their number files |

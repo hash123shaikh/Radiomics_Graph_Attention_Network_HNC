@@ -1,0 +1,7 @@
+Novel Scientific Points (for the Editorial Manager field; 3-5 points, max. 100 characters each, not published)
+
+1. A matched test: every graph neural network was paired with the same network without the graph
+2. Graph and no-graph models were equivalent within 0.05 AUC in 14 of 18 paired comparisons
+3. Both gave nearly the same risk per patient and put 81-88% of patients in the same risk group
+4. Tumour volume alone predicted metastasis and survival about as well as the graph models
+5. Graph-based outcome models should be reported against the same network without the graph
