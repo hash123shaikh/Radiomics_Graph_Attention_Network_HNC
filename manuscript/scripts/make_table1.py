@@ -129,7 +129,7 @@ def main():
 \begin{{widetab}}
 \caption{{Baseline characteristics of the development and external test cohorts}}\label{{tab:cohort}}
 \tabsetup\renewcommand{{\arraystretch}}{{1.15}}
-\begin{{tabularx}}{{\linewidth}}{{J P{{2.45cm}} P{{2.45cm}} P{{2.3cm}} P{{1.15cm}}}}
+\begin{{tabularx}}{{\linewidth}}{{J P{{2.75cm}} P{{2.75cm}} P{{2.55cm}} P{{1.3cm}}}}
 \toprule
 \tabh{{Characteristic}} & \tabh{{Development}} & \tabh{{External test}} & \tabh{{Total}} & \tabh{{\textit{{P}}}} \\
  & ($n$ = {N['dev']}) & ($n$ = {N['test']}) & ($n$ = {N['all']}) & \\

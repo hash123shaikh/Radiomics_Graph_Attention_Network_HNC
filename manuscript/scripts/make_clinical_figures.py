@@ -258,7 +258,7 @@ def risk_groups():
 \begin{widetab}
 \caption{Observed event rates in the external test cohort by predicted risk group}\label{tab:risk}
 \tabsetup
-\begin{tabularx}{\linewidth}{J P{2.0cm} P{2.0cm} P{2.0cm} P{2.0cm} P{1.9cm}}
+\begin{tabularx}{\linewidth}{J P{2.3cm} P{2.3cm} P{2.3cm} P{2.3cm} P{2.1cm}}
 \toprule
  & \multicolumn{3}{c}{\tabh{Predicted risk group}} & & \\
 \cmidrule(lr){2-4}

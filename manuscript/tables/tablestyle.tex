@@ -22,7 +22,7 @@
 % common table setup: \tabsetup at the start of every table body
 \newcommand{\tabsetup}{\tablebodyfont\renewcommand{\arraystretch}{1.22}\setlength{\tabcolsep}{4pt}}
 % widetab: table body 1.8 cm wider than the text block, centred (extends 0.9 cm into each margin)
-\newenvironment{widetab}{\noindent\hspace*{-0.9cm}\begin{minipage}{\dimexpr\textwidth+1.8cm\relax}\centering}{\end{minipage}\hspace*{-0.9cm}}
+\newenvironment{widetab}{\noindent\hspace*{-2.0cm}\begin{minipage}{\dimexpr\textwidth+4.0cm\relax}\centering}{\end{minipage}\hspace*{-2.0cm}}
 % header colour and a group row that carries a p value in the last of five columns (Table 1)
 \definecolor{tabhead}{RGB}{0,95,107}
 \newcommand{\grouprowp}[2]{\rowcolor{tabgroup}\multicolumn{4}{l}{\textbf{#1}} & #2 \\}

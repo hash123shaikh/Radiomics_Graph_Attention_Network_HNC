@@ -111,13 +111,8 @@ The matched control was the identical network with the neighbour term of Eq.~(\r
 \end{figure}
 
 \subsection{Model development and selection}\label{sec:grid}
-Model development followed four sequential stages (Fig.~\ref{fig:dev}). The development cohort was first partitioned according to the two designs of the benchmark~\cite{diamant2019,mateus2023}: five-fold cross-validation (CV), in which each fold served once as the validation set, and a cohort split, in which two centres (HGJ and CHUS) formed the training set and the remaining two (HMR and CHUM) the validation set. Candidate models were then trained on the training patients. For each combination of endpoint, design and input set, 162 graph models were trained, spanning two feature pools (107 shape and original-image features, or all 479 features), three feature selection methods (minimum-redundancy maximum-relevance~\cite{peng2005mrmr}, the lasso~\cite{tibshirani1996lasso} and a correlation filter), three feature numbers, three neighbourhood sizes and three GNN architectures, together with 18 no-graph models using the same feature choices. The graph model and the no-graph model with the highest validation AUC were selected separately, and only these two models were applied, once, to the external test cohort. Test outcomes were not used at any stage of training, selection or threshold definition.
+Model development followed four sequential stages. The development cohort was first partitioned according to the two designs of the benchmark~\cite{diamant2019,mateus2023}: five-fold cross-validation (CV), in which each fold served once as the validation set, and a cohort split, in which two centres (HGJ and CHUS) formed the training set and the remaining two (HMR and CHUM) the validation set. Candidate models were then trained on the training patients. For each combination of endpoint, design and input set, 162 graph models were trained, spanning two feature pools (107 shape and original-image features, or all 479 features), three feature selection methods (minimum-redundancy maximum-relevance~\cite{peng2005mrmr}, the lasso~\cite{tibshirani1996lasso} and a correlation filter), three feature numbers, three neighbourhood sizes and three GNN architectures, together with 18 no-graph models using the same feature choices. The graph model and the no-graph model with the highest validation AUC were selected separately, and only these two models were applied, once, to the external test cohort. Test outcomes were not used at any stage of training, selection or threshold definition.
 
-\begin{figure}[!htb]
-\centering
-\includegraphics[width=\textwidth]{fig_dev.pdf}
-\caption{Model development and what it reveals about the patient graph. \textbf{a} Development workflow. \textbf{b--d} Validation AUC against external AUC for the 162 graph models of the cohort split with radiomic and clinical inputs, coloured by GNN architecture, with the selected graph model (star) and the selected no-graph model (square); the dashed line marks equal validation and external AUC. \textbf{e--g} Difference in external AUC between each graph model and the no-graph model with identical features (all 1944 pairs, both designs and input sets), by number of neighbours per patient and GNN architecture; boxes show the interquartile range and whiskers 1.5 times the interquartile range. The shaded band marks the equivalence margin of $\pm$0.05}\label{fig:dev}
-\end{figure}
 
 \subsection{Reference and baseline models}\label{sec:cls}
 The graph model was evaluated against five reference models (Table~\ref{tab:models}). The matched no-graph model provided the primary comparison, as it differed from the graph model only in the absence of patient links. The published CNN~\cite{mateus2023}, a two-dimensional network developed on the same patients and designs, served as the deep learning benchmark; its external AUCs were taken from the original report because individual predictions are not publicly available. Conventional machine learning comprised L2-penalised logistic regression and random forests~\cite{pedregosa2011sklearn,breiman2001rf}, trained on the same radiomic features with an extended clinical set (age, sex, human papillomavirus (HPV) status, T and N category, tumour subsite and concurrent chemotherapy) and selected by the same criterion as the graph model. Three logistic regression models without tuning, based on tumour volume, the extended clinical set and their combination, represented information that is routinely available and thus defined the performance that an imaging model must exceed to be of clinical value.
@@ -143,7 +138,7 @@ The patient graph did not improve discrimination (Table~\ref{tab:paired}, Fig.~\
 
 \begin{figure}[!htb]
 \centering
-\includegraphics[width=\textwidth]{fig_forest.pdf}
+\makebox[\textwidth][c]{\includegraphics[width=\dimexpr\textwidth+4cm\relax]{fig_forest.pdf}}
 \caption{Difference in external AUC between the selected graph and no-graph models for locoregional recurrence within 2 years (\textbf{a}), distant metastasis within 2 years (\textbf{b}) and death within 4 years (\textbf{c}). Points indicate the difference and lines its 90\% CI from a paired bootstrap of the test patients. The shaded band denotes the equivalence margin of $\pm$0.05; filled points indicate equivalence. Positive values favour the graph}\label{fig:forest}
 \end{figure}
 
@@ -154,7 +149,7 @@ Both models stratified the test patients into groups with markedly different out
 
 \begin{figure}[!htb]
 \centering
-\includegraphics[width=\textwidth]{fig_riskgroups.pdf}
+\makebox[\textwidth][c]{\includegraphics[width=\dimexpr\textwidth+4cm\relax]{fig_riskgroups.pdf}}
 \caption{Observed event rates in the external test cohort by predicted risk group for the graph model (blue) and the no-graph model (green): locoregional recurrence within 2 years (\textbf{a}), distant metastasis within 2 years (\textbf{b}) and death within 4 years (\textbf{c}). Risk groups were defined by tertile cut-offs from the validation patients (cohort split, radiomic and clinical inputs). Percentages are shown above and events / patients below the bars; the dotted line marks the event rate of the whole test cohort}\label{fig:risk}
 \end{figure}
 
@@ -163,7 +158,7 @@ Both models were poorly calibrated (Fig.~\ref{fig:cal}). The calibration slope o
 
 \begin{figure}[!htb]
 \centering
-\includegraphics[width=\textwidth]{fig_calibration.pdf}
+\makebox[\textwidth][c]{\includegraphics[width=\dimexpr\textwidth+4cm\relax]{fig_calibration.pdf}}
 \caption{Calibration in the external test cohort for locoregional recurrence within 2 years (\textbf{a}), distant metastasis within 2 years (\textbf{b}) and death within 4 years (\textbf{c}). Observed event rate is plotted against mean predicted risk in quartiles of patients for the graph model (blue circles) and the no-graph model (green squares); the dashed line indicates perfect calibration, and the calibration slope of the graph model is given in each panel}\label{fig:cal}
 \end{figure}
 
@@ -174,12 +169,18 @@ External performance of all models is summarised in Table~\ref{tab:main} and Fig
 
 \begin{figure}[!htb]
 \centering
-\includegraphics[width=\textwidth]{fig_compare.pdf}
+\makebox[\textwidth][c]{\includegraphics[width=\dimexpr\textwidth+4cm\relax]{fig_compare.pdf}}
 \caption{External AUC of all evaluated models for locoregional recurrence within 2 years (\textbf{a}), distant metastasis within 2 years (\textbf{b}) and death within 4 years (\textbf{c}). Filled markers denote the cohort split, with 95\% bootstrap CIs where predictions were available, and open markers the mean of five-fold CV. Graph, no-graph, conventional and CNN models use radiomic and clinical inputs. The dashed line marks chance performance. CNN values from the original report~\cite{mateus2023}}\label{fig:auc}
 \end{figure}
 
 \subsection{Sensitivity to model configuration and random initialisation}\label{sec:res-sens}
-Model configuration had a larger influence on external performance than the graph itself (Supplementary Fig.~S4). Validation AUC was only moderately related to external AUC, so the configuration selected on validation was not necessarily the best on the test cohort (Fig.~\ref{fig:dev}b--d). Neither the number of neighbours nor the GNN architecture changed the effect of the graph: the median difference from the matched no-graph model was close to zero for every neighbourhood size and architecture, with nearly all differences inside the equivalence margin (Fig.~\ref{fig:dev}e--g). Across the 162 graph models of each setting, the median external AUC was within 0.05 of the CNN in \gridWithin{} of 12 settings, above it in \gridAbove{} and below it in \gridBelow, and the correlation between validation and external AUC ranged from \gridRhoMin{} to \gridRhoMax. Retraining the selected models with \seedRepeats{} further sets of random seeds altered the external AUC only marginally (median standard deviation \seedSDmed, maximum \seedSDmax; Supplementary Fig.~S2).
+Model configuration had a larger influence on external performance than the graph itself (Supplementary Fig.~S4). Validation AUC was only moderately related to external AUC, so the configuration selected on validation was not necessarily the best on the test cohort (Fig.~\ref{fig:dev}a--c). Neither the number of neighbours nor the GNN architecture changed the effect of the graph: the median difference from the matched no-graph model was close to zero for every neighbourhood size and architecture, with nearly all differences inside the equivalence margin (Fig.~\ref{fig:dev}d--f). Across the 162 graph models of each setting, the median external AUC was within 0.05 of the CNN in \gridWithin{} of 12 settings, above it in \gridAbove{} and below it in \gridBelow, and the correlation between validation and external AUC ranged from \gridRhoMin{} to \gridRhoMax. Retraining the selected models with \seedRepeats{} further sets of random seeds altered the external AUC only marginally (median standard deviation \seedSDmed, maximum \seedSDmax; Supplementary Fig.~S2).
+
+\begin{figure}[!htb]
+\centering
+\makebox[\textwidth][c]{\includegraphics[width=\dimexpr\textwidth+4cm\relax]{fig_dev.pdf}}
+\caption{What the 162 graph models per setting reveal about the patient graph. \textbf{a--c} Validation AUC against external AUC for the 162 graph models of the cohort split with radiomic and clinical inputs, coloured by GNN architecture, with the selected graph model (star) and the selected no-graph model (square); the dashed line marks equal validation and external AUC. \textbf{d--f} Difference in external AUC between each graph model and the no-graph model with identical features (all 1944 pairs, both designs and input sets), by number of neighbours per patient and GNN architecture; boxes show the interquartile range and whiskers 1.5 times the interquartile range. The shaded band marks the equivalence margin of $\pm$0.05}\label{fig:dev}
+\end{figure}
 
 %% =========================================================================================
 \section{Discussion}\label{sec:discussion}

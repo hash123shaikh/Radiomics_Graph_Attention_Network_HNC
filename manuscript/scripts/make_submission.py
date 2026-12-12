@@ -20,11 +20,11 @@ OUT = HERE / 'submission' / 'RPT'
 # figure file used in main.tex -> name of the upload file (main-text order)
 FIGMAP = {
     'Fig1.pdf': 'Fig1.pdf',
-    'fig_dev.pdf': 'Fig3.pdf',
-    'fig_forest.pdf': 'Fig4.pdf',
-    'fig_riskgroups.pdf': 'Fig5.pdf',
-    'fig_calibration.pdf': 'Fig6.pdf',
-    'fig_compare.pdf': 'Fig7.pdf',
+    'fig_forest.pdf': 'Fig3.pdf',
+    'fig_riskgroups.pdf': 'Fig4.pdf',
+    'fig_calibration.pdf': 'Fig5.pdf',
+    'fig_compare.pdf': 'Fig6.pdf',
+    'fig_dev.pdf': 'Fig7.pdf',
 }
 
 
