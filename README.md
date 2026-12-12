@@ -1,81 +1,106 @@
-# Do patient-similarity graphs improve CT radiomic outcome prediction in head and neck cancer? A matched comparison with and without the graph
+# Do patient-similarity graphs improve CT radiomic outcome prediction in head and neck cancer?
+
+*A matched comparison of graph neural networks with and without the graph*
 
 > **Target journal:** *Radiological Physics and Technology* (Springer Nature; official journal of the Japanese Society of Radiological Technology and the Japan Society of Medical Physics). Manuscript in preparation for submission, December 2026.
 
-Code and manuscript of a multicentre external validation study. It asks whether **patient-similarity
-graph neural networks**, built on CT radiomic features, can predict recurrence, metastasis and death
-after radiotherapy for head and neck cancer as well as a published deep learning model. It also asks
-**what actually drives their performance**: the patient graph, or how the tumour is described.
-
-<p align="center">
-  <img src="manuscript/figures/Fig2_architecture.png" width="100%" alt="Overview of the method: whole-tumour radiomic features, inductive patient graph, two message-passing layers, ten-seed ensemble, external evaluation, and the no-graph control">
-</p>
-
-> **Revised manuscript (December 2026), prepared for *Radiological Physics and Technology*.**
-> The paper asks one question: does the patient graph help when everything else is held fixed? Every graph
-> network was paired with the identical network without the graph. The two were **equivalent within ±0.05 AUC
-> in 14 of 18 paired comparisons**, and across 1944 matched configurations the graph raised the external AUC in
-> only 35%. At the patient level, the graph and no-graph models gave **almost the same predicted risk**
-> (Spearman 0.96–0.97) and put **81–88% of test patients in the same low/intermediate/high risk group**.
-> Both were poorly calibrated, and **logistic regression on tumour volume alone** did as well for distant
-> metastasis (0.85) and survival (0.72). Results for the primary GTV alone are in the supplement.
-> Revision analyses: `scripts/revision_checks.py`, `manuscript/scripts/make_revision_tables.py` and
-> `manuscript/scripts/make_clinical_figures.py` (step 12 of `run_study.sh`).
-
-**Contents:** [The study in brief](#the-study-in-brief) ·
-[Quick start](#quick-start) · [Step by step](#step-by-step) ·
-[What to expect](#what-to-expect) · [Reading the results](#reading-the-results) ·
-[Repository layout](#repository-layout) · [Reproducibility](#reproducibility)
+**Contents:** [In one minute](#in-one-minute) · [The idea](#the-idea) ·
+[How we tested it](#how-we-tested-it) · [What we found](#what-we-found) ·
+[Why it matters](#why-it-matters-for-the-clinic) · [Quick start](#quick-start) ·
+[Step by step](#step-by-step) · [Repository layout](#repository-layout) ·
+[Reproducibility](#reproducibility)
 
 ---
 
-## The study in brief
+## In one minute
 
-### Background
-Radiotherapy for head and neck squamous cell carcinoma (HNSCC) often fails locally, at distant sites
-or both, usually within two years. A reliable pretreatment estimate of each patient's risk could guide
-treatment intensification or de-escalation. Mateus et al. (*Sci Rep* 2023) published a convolutional
-neural network (CNN) for this task. They also made public a **benchmark protocol**: fixed patients,
-endpoints and validation designs on which other methods can be compared.
+After radiotherapy for head and neck cancer, some patients have their cancer come back, some develop
+metastases, and some die within a few years. If we could predict this **from the planning CT scan before
+treatment**, doctors could adjust treatment for each patient.
 
-Graph neural networks are attractive for small cohorts. In a **patient-similarity (population) graph**
-every patient is a node, and edges connect patients with similar features. A network such as GCN,
-GraphSAGE or GAT then predicts each patient's outcome from the patient's own features and those of
-the neighbours. Whether the graph adds anything is rarely tested, because the same network without
-edges is seldom reported.
+A popular new idea is to use a **graph neural network (GNN)**: put all patients in a network, connect
+each patient to the patients who look most similar on CT, and let the model "learn from similar
+patients". Many papers report good results with this idea, but almost none check whether the **graph
+itself** is what helps.
 
-### Questions
-1. Can a graph neural network on CT radiomics match the published CNN on its own benchmark?
-2. Does it matter which tumour the radiomic features describe: the primary tumour only, or the
-   primary tumour together with the involved lymph nodes (the **whole tumour**)?
-3. Does the patient graph itself help, compared with the identical network without edges?
+**This project asks one simple question:**
 
-### Design
+> If we take the same model, the same patients and the same CT features, and only remove the
+> connections between patients, does the prediction get worse?
+
+**Short answer: no.** The graph model and the identical model without the graph performed the same,
+gave almost the same risk to each patient, and put most patients in the same risk group.
+
+---
+
+## The idea
+
+<p align="center">
+  <img src="manuscript/figures/Fig2_architecture.png" width="100%" alt="How the graph model works: CT radiomic features, a patient-similarity graph, two message-passing layers, and the no-graph control">
+</p>
+
+1. **From CT to numbers.** The tumour is outlined on each patient's CT. From this region we compute
+   **radiomic features**: numbers describing the tumour's size, shape, brightness and texture.
+2. **From patients to a graph.** Every patient becomes a **node**. Each patient is **linked to the 5, 10
+   or 20 most similar training patients** (k-nearest neighbours on the radiomic features).
+3. **Learning from neighbours.** A GNN (**GCN, GraphSAGE or GAT**) mixes each patient's features with
+   those of the linked patients over two layers (**message passing**) and outputs a risk between 0 and 1.
+4. **The fair control.** We train the **exact same network without any links** (a multilayer perceptron,
+   MLP). Same features, same layers, same training. The **only difference is the graph**, so any gap
+   between the two shows what the graph adds.
+
+---
+
+## How we tested it
 
 | | |
 |---|---|
-| **Development cohort** | Head-Neck-PET-CT (TCIA), four Canadian centres (CHUM, CHUS, HGJ, HMR), 294 patients with CT and delineations |
-| **External test cohort** | HN1 (TCIA), MAASTRO Clinic, the Netherlands, 137 patients; used for testing only |
-| **Endpoints** | Locoregional recurrence (LR) and distant metastasis (DM) within 2 years; death (OS) within 4 years; each binary, as in Mateus et al. |
-| **Validation designs** | (a) stratified 5-fold cross-validation on the Canadian patients; (b) cohort split: train HGJ + CHUS, validate HMR + CHUM. MAASTRO labels are never used for training or model selection. |
-| **Tumour definitions** | Primary GTV only, or whole tumour = union of the primary and all nodal GTVs |
-| **Features** | PyRadiomics, 1 mm voxels, bin width 25 HU: 479 whole-tumour features (14 shape, 93 original, 372 LoG); 1223 primary-GTV features (the same plus 744 wavelet features) |
-| **Inputs** | imaging only, or imaging + the clinical variables of the CNN study (T and N category, GTV volume bins; optionally nodal-burden variables) |
-| **Models** | GCN, GraphSAGE and GAT on an inductive k-nearest-neighbour patient graph (test patients receive edges from training patients but send none), and an **MLP with identical layers and no edges** as control |
-| **Model choice** | a grid of feature sets, selectors (mRMR, LASSO, univariate filter), feature counts and neighbourhood sizes; the configuration with the highest **validation** AUC is chosen; every model is a 10-seed ensemble |
-| **Additional analyses** | 2×2 ablation (tumour definition × clinical variables); paired bootstrap graph vs MLP; matched comparison of every graph configuration with the MLP on the same features; retraining with 10 fresh seed ensembles; conventional classifiers (logistic regression, random forest) |
+| **Patients** | **431** patients with head and neck cancer from **5 hospitals** in two public datasets |
+| **Training** | 294 patients from four Canadian centres (TCIA *Head-Neck-PET-CT*) |
+| **Testing** | 137 patients from MAASTRO Clinic, the Netherlands (TCIA *HN1*). Never used for training or model choice |
+| **What we predict** | **Locoregional recurrence** and **distant metastasis** within 2 years, and **death** within 4 years |
+| **Inputs** | CT radiomic features alone, or together with clinical data (T and N stage, tumour volume) |
+| **Model search** | **162 graph models** per setting: 3 GNN types × 3 neighbour counts × 3 feature-selection methods (mRMR, LASSO, correlation filter) × 3 feature counts × 2 feature pools. The best on validation patients was taken to the test set |
+| **Validation** | 5-fold cross-validation, and a split by hospital (two centres train, two validate), following the protocol of a published CNN (Mateus et al., *Sci Rep* 2023) |
+| **Main test** | Is the graph model **equivalent** to the no-graph model? Paired bootstrap, equivalence margin ±0.05 AUC (TOST) |
+| **Clinical checks** | Do both models give each patient the **same risk**? Do they put patients in the **same low / intermediate / high risk group**? Are the risks **calibrated**? |
 
-### Main findings
-* With whole-tumour features, the graph networks reached external AUCs of **0.59–0.63** (LR),
-  **0.85–0.87** (DM) and **0.70–0.73** (OS). They exceeded the CNN in **9 of 12** endpoint × design
-  × input settings, against 6 of 12 with primary-GTV features.
-* The gain came from the **tumour definition**: including the nodal GTVs in the radiomic region raised
-  the DM AUC by up to 0.21. Nodal burden entered as clinical variables added nothing once the nodes
-  were part of the region.
-* The **patient graph added nothing**. The MLP without edges exceeded the CNN in 8 of 12 settings,
-  and only 1 of 18 paired differences was significant, in favour of the MLP. With identical features
-  the graph network was better on MAASTRO in only 29% of 1944 matched comparisons.
-* For LR, a clinical model including age and HPV status outperformed every imaging model.
+---
+
+## What we found
+
+<p align="center">
+  <img src="manuscript/figures/fig_forest.png" width="90%" alt="Forest plot: difference in external AUC between the graph and no-graph models, all within or near the ±0.05 equivalence band">
+</p>
+
+| Question | Answer |
+|---|---|
+| Does the graph improve prediction? | **No.** Graph and no-graph models were **equivalent in 14 of 18** comparisons (differences −0.02 to +0.05 AUC). Over **1944 matched pairs**, the graph won only **35%** of the time |
+| Do they give patients the same risk? | **Yes.** Correlation between their predicted risks was **0.96–0.97** |
+| Do they put patients in the same risk group? | **Mostly.** **81–88%** of test patients landed in the same low, intermediate or high risk group |
+| Do the risk groups mean anything clinically? | **Yes.** Death within 4 years: **64%** in the high-risk group against **25%** in the low-risk group. Distant metastasis: **29%** against **3%** |
+| Are the predicted risks reliable as numbers? | **Not yet.** Both models were **poorly calibrated** and would need local recalibration before use |
+| How do they compare with simpler options? | Similar to the published **CNN**, and **tumour volume alone** in a logistic regression did about as well for distant metastasis and survival |
+
+<p align="center">
+  <img src="manuscript/figures/fig_risk.png" width="90%" alt="Calibration curves and risk-group event rates for the graph and no-graph models">
+</p>
+
+---
+
+## Why it matters for the clinic
+
+* A graph model must **store the training patients** and rebuild the graph for every new patient. If
+  it gives the same answer as a model without the graph, the simpler model is easier to deploy, check
+  and explain.
+* Studies that propose graph models should **always report the same network without the graph**.
+  Without that control, any gain may come from the features or the tuning, not from the graph.
+* What drove performance here was **what the features describe** (tumour volume, clinical stage), not
+  the connections between patients.
+
+The full paper is in [`manuscript/main.pdf`](manuscript/main.pdf) and the supplement is in
+[`manuscript/supplementary.pdf`](manuscript/supplementary.pdf). Results of our run are in
+[`results/`](results/).
 
 ---
 
@@ -253,11 +278,13 @@ Where the results appear in the manuscript:
 
 | Manuscript | Source |
 |---|---|
-| Table 1 (cohorts) | `results/cohort_summary.csv`, `features/tumour_burden.csv`, clinical data |
-| Table 3, Fig. 3 (external AUC vs the CNN) | `popgnn_burden_total_family_selection.csv`, `results/conventional/` |
-| Table 4, Fig. 4 (ablation) | the four `*_family_selection.csv` files |
-| Table 5, Fig. 5 (graph vs MLP) | `popgnn_burden_total_graph_vs_mlp_paired.csv`, `_matched.csv` |
-| Fig. 6, Table S2 (seeds) | `popgnn_burden_total_seed_robustness.csv` |
+| Table 1 (patients) | `results/cohort_summary.csv`, `features/tumour_burden.csv`, clinical data |
+| Table 3, Fig. 3 (graph vs no-graph, equivalence) | `results/revision/equivalence.csv`, `results/revision/matched_cluster.csv`, `popgnn_burden_total_graph_vs_mlp_paired.csv` |
+| Table 4, Fig. 4 (risk groups, calibration) | `results/revision/risk_groups.csv`, `results/revision/calibration.csv` |
+| Table 5, Fig. 5 (comparison with the CNN and simple models) | `popgnn_burden_total_family_selection.csv`, `results/conventional/`, `results/revision/simple_baselines.csv` |
+| Fig. 6 (all 162 graph models) | `results/revision/grid_distribution.csv` |
+| Figs. S1–S2 (matched pairs, seeds) | `popgnn_burden_total_graph_vs_mlp_matched.csv`, `popgnn_burden_total_seed_robustness.csv` |
+| Table S9, Fig. S3 (primary GTV vs whole tumour) | the four `*_family_selection.csv` files, `results/revision/region_paired.csv` |
 
 ---
 
