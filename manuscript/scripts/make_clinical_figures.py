@@ -253,15 +253,16 @@ def risk_groups():
             ag = f"\\multirow{{2}}{{*}}{{{100 * r.agree:.0f} / {r.rho:.2f}}}" if fam == 'graph' else ''
             body.append(f"\\sub{{{nm}}} & {cell(r.low_n, r.low_e)} & {cell(r.mid_n, r.mid_e)} & {cell(r.high_n, r.high_e)} & {cell(r.n, r.e)} & {ag} \\\\")
     T = r"""% Risk groups on HN1 (make_clinical_figures.py). Cut-offs: tertiles of the predicted risk of the validation patients.
-\begin{table}[!tp]
+\begin{table}[!htb]
 \centering
 \begin{widetab}
-\caption{Observed outcomes of the external test patients in the low-, intermediate- and high-risk groups assigned by the graph model and by the identical network without the graph}\label{tab:risk}
+\caption{Observed event rates in the external test cohort by predicted risk group}\label{tab:risk}
 \tabsetup
 \begin{tabularx}{\linewidth}{J P{2.0cm} P{2.0cm} P{2.0cm} P{2.0cm} P{1.9cm}}
 \toprule
-\rowcolor{tabhead} & \multicolumn{3}{c}{\color{white}\tabh{Predicted risk group}} & & \\
-\rowcolor{tabhead}\color{white}\tabh{Model} & \color{white}\tabh{Low} & \color{white}\tabh{Intermediate} & \color{white}\tabh{High} & \color{white}\tabh{All} & \color{white}\tabh{Agreement}$^{a}$ \\
+ & \multicolumn{3}{c}{\tabh{Predicted risk group}} & & \\
+\cmidrule(lr){2-4}
+\tabh{Model} & \tabh{Low} & \tabh{Intermediate} & \tabh{High} & \tabh{All} & \tabh{Agreement}$^{a}$ \\
 \midrule
 """ + '\n'.join(body) + r"""
 \botrule

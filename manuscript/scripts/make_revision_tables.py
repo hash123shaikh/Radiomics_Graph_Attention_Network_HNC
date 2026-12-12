@@ -49,7 +49,7 @@ for t in TASKS:
                         f"[{m(e.ci90_lo)}, {m(e.ci90_hi)}] & {'yes' if e.equivalent else 'no'} \\\\")
             first = False
 body = r"""% Table 3. Graph versus the same network without the graph, with an equivalence test (revision).
-\begin{table*}[!tp]
+\begin{table*}[!htb]
 \centering
 \begin{widetab}
 \caption{Does the graph help? External AUC on HN1 of the graph model (GNN) and of the same network without the graph (MLP), each chosen on validation, with an equivalence test against a margin of $\pm$0.05}\label{tab:paired}
@@ -101,7 +101,7 @@ lines.append('\\multicolumn{14}{@{}l}{\\textit{Same 107 original and shape featu
 for pre, reg, cl in REPS:
     lines.append(f'{reg} & {cl} & ' + ' & '.join(f'{best(pre, t, d, i, True):.2f}' for t in TASKS for d in DESIGNS for i in INPUTS) + ' \\\\')
 body = r"""% Table 4. Representation ablation (2 x 2): tumour region x clinical variables (revision: no win counts, matched features).
-\begin{table*}[!tp]
+\begin{table*}[!htb]
 \centering
 \caption{Representation ablation: external AUC on HN1 of the GNN chosen on validation for each combination of radiomic tumour region and clinical variables, with all features of each region and with the same original and shape features in both regions}\label{tab:ablation}
 \tabsetup\setlength{\tabcolsep}{2.6pt}
@@ -147,7 +147,7 @@ for t in TASKS:
                         f"{100 * g.frac_above_cnn:.0f} & {100 * g.frac_above_cnn_by_005:.0f} / {100 * g.frac_below_cnn_by_005:.0f} & {p(g.spearman_val_ext)} \\\\")
             first = False
 body = r"""% Table S8. Distribution of the external AUC over the whole graph grid (revision).
-\begin{table*}[!tp]
+\begin{table*}[!htb]
 \centering
 \caption{External AUC on HN1 over all 162 graph configurations of each setting (whole-tumour features, tumour-burden clinical variables), compared with the configuration chosen on validation and with the CNN}\label{tab:grid}
 \tabsetup

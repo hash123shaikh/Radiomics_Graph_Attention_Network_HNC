@@ -1,13 +1,14 @@
 % Risk groups on HN1 (make_clinical_figures.py). Cut-offs: tertiles of the predicted risk of the validation patients.
-\begin{table}[!tp]
+\begin{table}[!htb]
 \centering
 \begin{widetab}
-\caption{Observed outcomes of the external test patients in the low-, intermediate- and high-risk groups assigned by the graph model and by the identical network without the graph}\label{tab:risk}
+\caption{Observed event rates in the external test cohort by predicted risk group}\label{tab:risk}
 \tabsetup
 \begin{tabularx}{\linewidth}{J P{2.0cm} P{2.0cm} P{2.0cm} P{2.0cm} P{1.9cm}}
 \toprule
-\rowcolor{tabhead} & \multicolumn{3}{c}{\color{white}\tabh{Predicted risk group}} & & \\
-\rowcolor{tabhead}\color{white}\tabh{Model} & \color{white}\tabh{Low} & \color{white}\tabh{Intermediate} & \color{white}\tabh{High} & \color{white}\tabh{All} & \color{white}\tabh{Agreement}$^{a}$ \\
+ & \multicolumn{3}{c}{\tabh{Predicted risk group}} & & \\
+\cmidrule(lr){2-4}
+\tabh{Model} & \tabh{Low} & \tabh{Intermediate} & \tabh{High} & \tabh{All} & \tabh{Agreement}$^{a}$ \\
 \midrule
 \grouprow{6}{Locoregional recurrence within 2 years}
 \sub{Graph model (GNN)} & 7/36 (19) & 8/31 (26) & 15/54 (28) & 30/121 (25) & \multirow{2}{*}{83 / 0.96} \\

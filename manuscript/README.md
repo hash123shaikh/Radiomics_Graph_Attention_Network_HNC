@@ -5,7 +5,7 @@
 | Path | Content |
 |---|---|
 | `main.tex` | manuscript (Springer Nature `sn-jnl`, journal format: single column, double spaced, line numbered, Vancouver references) |
-| `supplementary.tex` | Online Resource 1: supplementary tables, figures, notes and the reporting checklists |
+| `supplementary.tex` | supplementary material: supplementary tables, figures, notes and the reporting checklists |
 | `title_page.tex`, `cover_letter.tex` | separate submission files |
 | `fig2_standalone.tex` | builds Fig. 2 (TikZ source `figures/Fig2.tex`) as a separate PDF |
 | `figures/`, `tables/` | figures and tables used by the manuscript (edited for the journal; these are the authoritative versions) |

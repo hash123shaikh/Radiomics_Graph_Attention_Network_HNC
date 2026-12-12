@@ -8,7 +8,7 @@
 \providecommand{\tablefootnotefont}{\footnotesize}
 \providecommand{\botrule}{\bottomrule}
 % \grouprow{<number of columns>}{<label>}: full-width shaded group heading
-\newcommand{\grouprow}[2]{\rowcolor{tabgroup}\multicolumn{#1}{l}{\textbf{\textit{#2}}}\\}
+\newcommand{\grouprow}[2]{\multicolumn{#1}{@{}l}{\textit{#2}}\\}
 % \th{<text>}: bold column heading; \sub{<text>}: indented sub-row label
 \newcommand{\tabh}[1]{\textbf{#1}}
 \newcommand{\sub}[1]{\hspace*{0.9em}#1}
@@ -25,4 +25,4 @@
 \newenvironment{widetab}{\noindent\hspace*{-0.9cm}\begin{minipage}{\dimexpr\textwidth+1.8cm\relax}\centering}{\end{minipage}\hspace*{-0.9cm}}
 % header colour and a group row that carries a p value in the last of five columns (Table 1)
 \definecolor{tabhead}{RGB}{31,78,121}
-\newcommand{\grouprowp}[2]{\rowcolor{tabgroup}\multicolumn{4}{l}{\textbf{#1}} & #2 \\}
+\newcommand{\grouprowp}[2]{\multicolumn{4}{@{}l}{#1} & #2 \\}

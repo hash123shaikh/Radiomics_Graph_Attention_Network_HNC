@@ -10,7 +10,7 @@ Built by `manuscript/scripts/make_submission.py`. Every file below is ready to u
 | `Fig1.pdf` … `Fig7.pdf` | Figure (one item per figure, in this order) |
 | `references.bib`, `main.bbl`, `sn-jnl.cls`, `sn-vancouver-num.bst` | LaTeX supplementary files (needed to build the PDF) |
 | `Title_page.pdf` | Title page |
-| `ESM_1.pdf` | Electronic Supplementary Material (Online Resource 1) |
+| `ESM_1.pdf` | Electronic Supplementary Material (supplementary material) |
 | `RPT_Submission_Checklist.xlsx` | Supplementary Material (only for review), as the journal requires |
 | `Cover_letter.pdf` | Cover letter |
 | `Manuscript_reference_build.pdf` | Not uploaded. Use it to check that the PDF Editorial Manager builds looks the same |
@@ -37,7 +37,7 @@ and keep `main.tex` and the other LaTeX files as source files (the journal requi
 | Title | ≤ 20 words, no uncommon abbreviations | 17 words; only CT |
 | Abstract | ≤ 250 words, no references | about 245 words |
 | Keywords | 4–6 | 6 |
-| Main text (incl. acknowledgements and declarations) | ≤ 4000 words | about 3400 |
+| Main text (incl. acknowledgements and declarations) | ≤ 4000 words | about 3150 |
 | References | ≤ 50, Vancouver, numbered in square brackets, with DOI links | 34 |
 | Figures + tables | ≤ 14 | 12 (5 tables, 7 figures) |
 | Layout | single column, double spacing, consecutive line numbers | yes |
