@@ -26,3 +26,11 @@ All tables are aggregated: one row per model configuration or per cohort. They c
 | `popgnn` | Primary GTV only | As in Mateus et al. |
 
 Configuration strings read `featureset|selector|k|g<neighbours>|model|inputs`; see the main README for details.
+
+## `revision/` (Radiological Physics and Technology revision, December 2026)
+
+Copies of the revision analyses written to `outputs/results/revision/` by `run_study.sh` step 12:
+graph vs no-graph equivalence (`equivalence.csv`), matched-pair cluster bootstrap (`matched_cluster.csv`),
+distribution of all graph configurations (`grid_distribution.csv`), calibration (`calibration.csv`),
+risk groups (`risk_groups.csv`), simple baselines (`simple_baselines.csv`), primary-only vs whole-tumour
+(`region_paired.csv`) and the full console log (`log.txt`).

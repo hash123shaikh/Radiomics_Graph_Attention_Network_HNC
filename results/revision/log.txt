@@ -1,0 +1,102 @@
+
+== equivalence
+task        design           inputs  delta  ci95_lo  ci95_hi  ci90_lo  ci90_hi  equivalent
+  LR     MATEUS_CV          imaging  0.050   -0.053    0.150   -0.037    0.135       False
+  LR     MATEUS_CV imaging+clinical  0.010   -0.041    0.066   -0.035    0.055       False
+  LR     MATEUS_CV         clinical  0.006   -0.017    0.033   -0.014    0.027        True
+  LR MATEUS_COHORT          imaging -0.009   -0.047    0.027   -0.041    0.021        True
+  LR MATEUS_COHORT imaging+clinical  0.013   -0.025    0.055   -0.019    0.047        True
+  LR MATEUS_COHORT         clinical  0.029   -0.009    0.073   -0.003    0.065       False
+  DM     MATEUS_CV          imaging  0.004   -0.010    0.023   -0.007    0.019        True
+  DM     MATEUS_CV imaging+clinical -0.006   -0.029    0.013   -0.024    0.009        True
+  DM     MATEUS_CV         clinical -0.014   -0.052    0.013   -0.043    0.009        True
+  DM MATEUS_COHORT          imaging  0.008   -0.016    0.035   -0.012    0.029        True
+  DM MATEUS_COHORT imaging+clinical -0.001   -0.033    0.033   -0.027    0.026        True
+  DM MATEUS_COHORT         clinical -0.021   -0.063    0.012   -0.055    0.007       False
+  OS     MATEUS_CV          imaging -0.004   -0.019    0.011   -0.017    0.009        True
+  OS     MATEUS_CV imaging+clinical -0.003   -0.017    0.012   -0.015    0.010        True
+  OS     MATEUS_CV         clinical -0.023   -0.048   -0.001   -0.044   -0.004        True
+  OS MATEUS_COHORT          imaging -0.014   -0.049    0.019   -0.042    0.015        True
+  OS MATEUS_COHORT imaging+clinical -0.023   -0.053    0.006   -0.048    0.001        True
+  OS MATEUS_COHORT         clinical -0.003   -0.027    0.023   -0.023    0.019        True
+
+== matched_cluster
+task  n_pairs  median_delta  ci95_lo  ci95_hi  frac_graph_better
+  LR      648        -0.004   -0.013    0.004              0.386
+  DM      648        -0.001   -0.006    0.004              0.455
+  OS      648        -0.007   -0.012   -0.002              0.199
+
+== grid_distribution
+task        design           inputs  n_configs  selected  median    q1    q3  cnn  frac_above_cnn  frac_above_cnn_by_005  frac_below_cnn_by_005  spearman_val_ext
+  LR     MATEUS_CV          imaging        162     0.623   0.597 0.577 0.627 0.53           1.000                  0.716                  0.000             0.335
+  LR     MATEUS_CV imaging+clinical        162     0.591   0.590 0.580 0.606 0.57           0.858                  0.043                  0.000             0.047
+  LR MATEUS_COHORT          imaging        162     0.627   0.450 0.431 0.604 0.45           0.512                  0.438                  0.025             0.813
+  LR MATEUS_COHORT imaging+clinical        162     0.598   0.497 0.469 0.551 0.59           0.043                  0.000                  0.648             0.530
+  DM     MATEUS_CV          imaging        162     0.848   0.850 0.842 0.856 0.83           0.833                  0.000                  0.000             0.473
+  DM     MATEUS_CV imaging+clinical        162     0.866   0.859 0.854 0.865 0.88           0.043                  0.000                  0.000            -0.124
+  DM MATEUS_COHORT          imaging        162     0.870   0.865 0.846 0.880 0.89           0.068                  0.000                  0.216             0.660
+  DM MATEUS_COHORT imaging+clinical        162     0.854   0.863 0.846 0.874 0.93           0.000                  0.000                  0.852             0.522
+  OS     MATEUS_CV          imaging        162     0.734   0.728 0.723 0.734 0.63           1.000                  1.000                  0.000             0.548
+  OS     MATEUS_CV imaging+clinical        162     0.719   0.705 0.701 0.708 0.68           1.000                  0.000                  0.000             0.422
+  OS MATEUS_COHORT          imaging        162     0.721   0.723 0.713 0.734 0.67           0.907                  0.543                  0.000             0.584
+  OS MATEUS_COHORT imaging+clinical        162     0.696   0.711 0.702 0.718 0.69           0.926                  0.006                  0.000             0.263
+
+== region_paired
+task           inputs              features  whole  primary  delta  ci95_lo  ci95_hi
+  LR          imaging          all features  0.627    0.634 -0.007   -0.136    0.125
+  LR          imaging original + shape only  0.627    0.634 -0.007   -0.136    0.125
+  LR imaging+clinical          all features  0.598    0.604 -0.006   -0.078    0.072
+  LR imaging+clinical original + shape only  0.598    0.604 -0.006   -0.078    0.072
+  DM          imaging          all features  0.870    0.700  0.169   -0.024    0.393
+  DM          imaging original + shape only  0.887    0.658  0.228    0.021    0.460
+  DM imaging+clinical          all features  0.854    0.720  0.134   -0.019    0.299
+  DM imaging+clinical original + shape only  0.870    0.762  0.108   -0.002    0.258
+  OS          imaging          all features  0.721    0.652  0.068    0.023    0.120
+  OS          imaging original + shape only  0.721    0.652  0.068    0.023    0.120
+  OS imaging+clinical          all features  0.696    0.690  0.006   -0.033    0.045
+  OS imaging+clinical original + shape only  0.696    0.690  0.006   -0.033    0.045
+
+== calibration
+task  mean_predicted  observed  cal_intercept  cal_slope
+  LR           0.332     0.248         -0.512      0.185
+  DM           0.145     0.064         -1.783      0.454
+  OS           0.275     0.333          0.565      0.232
+
+== simple_baselines
+      region task        design                            model  external_auc
+whole tumour   LR     MATEUS_CV                       GTV volume         0.532
+whole tumour   LR     MATEUS_CV              clinical (extended)         0.709
+whole tumour   LR     MATEUS_CV GTV volume + clinical (extended)         0.763
+whole tumour   LR MATEUS_COHORT                       GTV volume         0.341
+whole tumour   LR MATEUS_COHORT              clinical (extended)         0.757
+whole tumour   LR MATEUS_COHORT GTV volume + clinical (extended)         0.754
+whole tumour   DM     MATEUS_CV                       GTV volume         0.849
+whole tumour   DM     MATEUS_CV              clinical (extended)         0.772
+whole tumour   DM     MATEUS_CV GTV volume + clinical (extended)         0.871
+whole tumour   DM MATEUS_COHORT                       GTV volume         0.849
+whole tumour   DM MATEUS_COHORT              clinical (extended)         0.832
+whole tumour   DM MATEUS_COHORT GTV volume + clinical (extended)         0.895
+whole tumour   OS     MATEUS_CV                       GTV volume         0.724
+whole tumour   OS     MATEUS_CV              clinical (extended)         0.643
+whole tumour   OS     MATEUS_CV GTV volume + clinical (extended)         0.723
+whole tumour   OS MATEUS_COHORT                       GTV volume         0.724
+whole tumour   OS MATEUS_COHORT              clinical (extended)         0.672
+whole tumour   OS MATEUS_COHORT GTV volume + clinical (extended)         0.729
+ primary GTV   LR     MATEUS_CV                       GTV volume         0.662
+ primary GTV   LR     MATEUS_CV              clinical (extended)         0.709
+ primary GTV   LR     MATEUS_CV GTV volume + clinical (extended)         0.773
+ primary GTV   LR MATEUS_COHORT                       GTV volume         0.338
+ primary GTV   LR MATEUS_COHORT              clinical (extended)         0.757
+ primary GTV   LR MATEUS_COHORT GTV volume + clinical (extended)         0.791
+ primary GTV   DM     MATEUS_CV                       GTV volume         0.725
+ primary GTV   DM     MATEUS_CV              clinical (extended)         0.772
+ primary GTV   DM     MATEUS_CV GTV volume + clinical (extended)         0.792
+ primary GTV   DM MATEUS_COHORT                       GTV volume         0.725
+ primary GTV   DM MATEUS_COHORT              clinical (extended)         0.832
+ primary GTV   DM MATEUS_COHORT GTV volume + clinical (extended)         0.825
+ primary GTV   OS     MATEUS_CV                       GTV volume         0.661
+ primary GTV   OS     MATEUS_CV              clinical (extended)         0.643
+ primary GTV   OS     MATEUS_CV GTV volume + clinical (extended)         0.671
+ primary GTV   OS MATEUS_COHORT                       GTV volume         0.661
+ primary GTV   OS MATEUS_COHORT              clinical (extended)         0.672
+ primary GTV   OS MATEUS_COHORT GTV volume + clinical (extended)         0.684
