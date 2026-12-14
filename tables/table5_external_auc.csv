@@ -1,0 +1,13 @@
+endpoint,design,inputs,published_cnn,graph_model,no_graph_model,logistic_or_rf,tumour_volume,graph_above_cnn
+Locoregional recurrence within 2 years,5-fold CV,radiomics,0.53,0.62 (0.52-0.68),0.59 (0.55-0.62),0.58 (0.56-0.62),0.53,yes
+Locoregional recurrence within 2 years,5-fold CV,radiomics + clinical,0.57,0.59 (0.53-0.65),0.59 (0.50-0.64),0.68 (0.62-0.73),0.76,yes
+Locoregional recurrence within 2 years,Cohort split,radiomics,0.45,"0.63 [0.51, 0.74]","0.64 [0.52, 0.75]","0.54 [0.41, 0.67]",0.34,yes
+Locoregional recurrence within 2 years,Cohort split,radiomics + clinical,0.59,"0.60 [0.46, 0.72]","0.58 [0.45, 0.71]","0.75 [0.66, 0.84]",0.75,yes
+Distant metastasis within 2 years,5-fold CV,radiomics,0.83,0.85 (0.82-0.86),0.85 (0.81-0.87),0.87 (0.84-0.89),0.85,yes
+Distant metastasis within 2 years,5-fold CV,radiomics + clinical,0.88,0.87 (0.85-0.88),0.86 (0.85-0.88),0.86 (0.83-0.89),0.87,no
+Distant metastasis within 2 years,Cohort split,radiomics,0.89,"0.87 [0.71, 0.99]","0.86 [0.70, 0.99]","0.82 [0.63, 0.98]",0.85,no
+Distant metastasis within 2 years,Cohort split,radiomics + clinical,0.93,"0.85 [0.68, 0.98]","0.86 [0.71, 0.97]","0.88 [0.74, 0.99]",0.89,no
+Death within 4 years,5-fold CV,radiomics,0.63,0.73 (0.72-0.75),0.74 (0.74-0.75),0.73 (0.72-0.74),0.72,yes
+Death within 4 years,5-fold CV,radiomics + clinical,0.68,0.72 (0.70-0.74),0.72 (0.71-0.73),0.74 (0.74-0.75),0.72,yes
+Death within 4 years,Cohort split,radiomics,0.67,"0.72 [0.61, 0.82]","0.73 [0.63, 0.83]","0.73 [0.63, 0.82]",0.72,yes
+Death within 4 years,Cohort split,radiomics + clinical,0.69,"0.70 [0.58, 0.80]","0.72 [0.61, 0.81]","0.73 [0.62, 0.82]",0.73,yes

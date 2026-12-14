@@ -7,17 +7,16 @@ using the predictions already saved by train_population_graph.py (no retraining)
   all     : every model (the original selection)
 
 For every task x design x input set the validation-chosen configuration of each family is compared with
-the published CNN of Mateus et al. (CV: mean of per-fold MAASTRO AUCs; cohort: MAASTRO AUC + 95% CI),
+the published CNN benchmark (CV: mean of per-fold MAASTRO AUCs; cohort: MAASTRO AUC + 95% CI),
 and graph-chosen versus MLP-chosen is tested with a paired patient-level bootstrap on MAASTRO.
 A matched analysis contrasts every graph configuration with the MLP that shares its features
 (feature set, selector, k, inputs), on validation and on test.
 
-Step 8.
-  python scripts/compare_graph_mlp.py [--prefix popgnn_burden_total]
+Step 6.
+  python scripts/compare_graph_mlp.py
 -> outputs/results/population_graph/<prefix>_family_selection.csv, <prefix>_graph_vs_mlp_paired.csv,
    <prefix>_graph_vs_mlp_matched.csv
 """
-import argparse
 
 import numpy as np
 import pandas as pd
@@ -54,14 +53,12 @@ def paired_boot(y, p1, p2, seed=0):
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--prefix', default='popgnn_burden_total')
-    a = ap.parse_args()
+    prefix = 'popgnn_burden_total'
     sel, paired, matched = [], [], []
     for t in ('LR', 'DM', 'OS'):
         for d in ('MATEUS_CV', 'MATEUS_COHORT'):
-            S = pd.read_csv(RES / f'{a.prefix}_{t}_{d}.csv')
-            P = pd.read_csv(RES / f'{a.prefix}_pred_{t}_{d}.csv.gz')
+            S = pd.read_csv(RES / f'{prefix}_{t}_{d}.csv')
+            P = pd.read_csv(RES / f'{prefix}_pred_{t}_{d}.csv.gz')
             for inp in ('imaging', 'imaging+clinical', 'clinical'):
                 chosen = {}
                 for fam, models in FAMILIES.items():
@@ -100,9 +97,9 @@ def main():
                                     val_delta_median=dv.median(), val_frac_graph_better=(dv > 0).mean(),
                                     test_delta_median=dt.median(), test_frac_graph_better=(dt > 0).mean()))
     sel, paired, matched = pd.DataFrame(sel), pd.DataFrame(paired), pd.DataFrame(matched)
-    sel.to_csv(RES / f'{a.prefix}_family_selection.csv', index=False)
-    paired.to_csv(RES / f'{a.prefix}_graph_vs_mlp_paired.csv', index=False)
-    matched.to_csv(RES / f'{a.prefix}_graph_vs_mlp_matched.csv', index=False)
+    sel.to_csv(RES / f'{prefix}_family_selection.csv', index=False)
+    paired.to_csv(RES / f'{prefix}_graph_vs_mlp_paired.csv', index=False)
+    matched.to_csv(RES / f'{prefix}_graph_vs_mlp_matched.csv', index=False)
     pd.set_option('display.width', 250)
     pd.set_option('display.max_colwidth', 50)
     v = sel[sel.inputs != 'clinical'].pivot_table(index=['task', 'design', 'inputs'], columns='family',

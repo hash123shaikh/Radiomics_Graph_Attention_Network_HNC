@@ -1,5 +1,5 @@
 """
-Step 3. Tumour burden from the delineations (mm^3): primary GTV volume, nodal GTV volume, number of nodal
+Step 2. Tumour burden from the delineations (mm^3): primary GTV volume, nodal GTV volume, number of nodal
 GTV structures and total GTV volume (union of primary and nodal GTVs). Structures: see
 hnc_popgraph/data/delineations.py.
 

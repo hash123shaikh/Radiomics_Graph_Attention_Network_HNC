@@ -6,8 +6,8 @@ and input set) is retrained with R fresh, disjoint blocks of N_SEEDS seeds (the 
 seeds 0..9; here blocks start at 1000). Each block is a complete re-run of the 10-seed ensemble, so the
 spread of the MAASTRO AUC across blocks shows how much of the reported result is seed luck.
 
-Step 9.
-  python scripts/seed_robustness.py --region total --clinical burden --repeats 10 --n_jobs 4
+Step 7.
+  python scripts/seed_robustness.py --repeats 10 --n_jobs 4
 -> outputs/results/population_graph/<prefix>_seed_robustness.csv (one row per configuration x block)
 """
 import argparse
@@ -22,7 +22,7 @@ import train_population_graph as R
 
 def features(cfg, ids, n_tr, y, G):
     featset, fs, k, _, _, inp = cfg.split('|')
-    C = R.mateus_clinical(ids, G).values
+    C = R.clinical_features(ids, G).values
     if inp == 'clinical':
         return C
     cols = [c for c in G.columns if R.FEATURE_SETS[featset](c)]
@@ -34,8 +34,7 @@ def features(cfg, ids, n_tr, y, G):
     return np.hstack([X, C]) if inp == 'imaging+clinical' else X
 
 
-def run(task, design, cfgs, repeats, region, clinical):
-    R.configure(region, clinical)
+def run(task, design, cfgs, repeats):
     G = R.feature_table()
     rows = []
     for fold, split in R.splits(task, design):
@@ -63,16 +62,13 @@ def auc(d):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--repeats', type=int, default=10)
-    ap.add_argument('--region', choices=['primary', 'total'], default='total')
-    ap.add_argument('--clinical', choices=['mateus', 'burden'], default='burden')
     ap.add_argument('--n_jobs', type=int, default=4)
     a = ap.parse_args()
-    R.configure(a.region, a.clinical)
     from joblib import Parallel, delayed
     Sel = pd.read_csv(R.OUT / f'{R.PREFIX}_family_selection.csv')
     Sel = Sel[Sel.family.isin(['graph', 'mlp'])]
     jobs = [(t, d, sorted(set(x.config))) for (t, d), x in Sel.groupby(['task', 'design'])]
-    res = Parallel(n_jobs=a.n_jobs, verbose=10)(delayed(run)(t, d, c, a.repeats, a.region, a.clinical) for t, d, c in jobs)
+    res = Parallel(n_jobs=a.n_jobs, verbose=10)(delayed(run)(t, d, c, a.repeats) for t, d, c in jobs)
     out = []
     for t, d, P in res:
         for (cfg, r), x in P.groupby(['config', 'repeat']):

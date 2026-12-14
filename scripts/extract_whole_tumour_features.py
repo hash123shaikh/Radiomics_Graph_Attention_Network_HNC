@@ -1,5 +1,5 @@
 """
-Step 4. Radiomic features of the whole tumour (union of the primary and all nodal GTVs), defined
+Step 3. Radiomic features of the whole tumour (union of the primary and all nodal GTVs), defined
 identically in both cohorts: CT resampled to 1 mm isotropic (linear), mask nearest neighbour, cropped to
 the mask with a 10 mm margin; PyRadiomics with the study settings, 14 shape + 93 original + 93 x 4 LoG
 (sigma 1, 2, 3, 5 mm) = 479 features.

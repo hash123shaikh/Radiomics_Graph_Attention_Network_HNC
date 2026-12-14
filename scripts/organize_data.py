@@ -1,5 +1,5 @@
 r"""
-Step 0a. Arrange the public TCIA downloads into the folder layout the pipeline reads (see README).
+Before step 1 (a). Arrange the public TCIA downloads into the folder layout the pipeline reads (see README).
 
   HN1 (MAASTRO), TCIA download (NBIA Data Retriever, any nesting of patient/study/series folders):
       python scripts/organize_data.py hn1 --src <download folder> --clinical <HN1 clinical .csv> \

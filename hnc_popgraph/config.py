@@ -30,8 +30,6 @@ MAASTRO_DIR = _env_path('HNC_MAASTRO_DIR', DATA_DIR / 'MAASTRO')
 
 PREPROCESSED_DIR = OUTPUT_DIR / 'preprocessed'                 # 1 mm CT + primary GTV per patient
 FEATURES_DIR     = OUTPUT_DIR / 'features'
-PRIMARY_GTV_DIR  = FEATURES_DIR / 'primary_gtv'                # per-patient primary-GTV features
-PRIMARY_GTV_CSV  = FEATURES_DIR / 'primary_gtv_features.csv'
 WHOLE_TUMOUR_CSV = FEATURES_DIR / 'whole_tumour_features.csv'  # primary + nodal GTVs
 TUMOUR_BURDEN_CSV = FEATURES_DIR / 'tumour_burden.csv'
 SPLITS_DIR       = OUTPUT_DIR / 'splits'
@@ -40,7 +38,7 @@ GRAPH_RESULTS    = RESULTS_DIR / 'population_graph'
 CLASSICAL_RESULTS = RESULTS_DIR / 'conventional'
 COHORT_SUMMARY_CSV = RESULTS_DIR / 'cohort_summary.csv'
 
-for _d in (PREPROCESSED_DIR, PRIMARY_GTV_DIR, SPLITS_DIR, GRAPH_RESULTS, CLASSICAL_RESULTS):
+for _d in (PREPROCESSED_DIR, SPLITS_DIR, GRAPH_RESULTS, CLASSICAL_RESULTS):
     _d.mkdir(parents=True, exist_ok=True)
 
 # ── cohorts ──────────────────────────────────────────────────────────────────────────────────────

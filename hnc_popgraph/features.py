@@ -8,32 +8,14 @@ import pandas as pd
 from hnc_popgraph import config
 
 
-def primary_gtv_table():
-    """Primary-GTV features (shape + original + LoG + wavelet), one row per patient. Built once from
-    outputs/features/primary_gtv/<pid>.npz and cached as primary_gtv_features.csv."""
-    f = config.PRIMARY_GTV_CSV
-    if f.exists():
-        return pd.read_csv(f, index_col=0)
-    rows = {}
-    for p in sorted(config.PRIMARY_GTV_DIR.glob('*.npz')):
-        if p.name.endswith('.tmp.npz'):
-            continue
-        with np.load(p, allow_pickle=False) as d:
-            rows[p.stem] = pd.Series(d['gtv'], index=[str(x) for x in d['gtv_names']])
-    df = pd.DataFrame(rows).T
-    df.index.name = 'patient_id'
-    df.to_csv(f)
-    return df
-
-
 def whole_tumour_table():
     """Whole-tumour (primary + nodal GTV) features: shape + original + LoG, 479 per patient."""
     return pd.read_csv(config.WHOLE_TUMOUR_CSV, index_col=0)
 
 
-def feature_table(region):
-    """region: 'primary' (primary GTV) or 'total' (whole tumour)."""
-    return whole_tumour_table() if region == 'total' else primary_gtv_table()
+def feature_table():
+    """Radiomic features used by every model: the whole tumour (primary + nodal GTV), 479 per patient."""
+    return whole_tumour_table()
 
 
 FEATURE_SETS = {

@@ -1,0 +1,8 @@
+role,model,input,description
+Index model,"Graph neural network (GCN, GraphSAGE or GAT)","2-8 selected radiomic features, with or without clinical variables",Each patient is linked to its 5-20 most similar training patients; two message-passing layers
+Matched control,Multilayer perceptron (no-graph model),Identical to the graph model,Same architecture and training without patient links
+Deep learning benchmark,Published CNN,"Axial CT slice through the largest tumour area, with or without clinical variables",AUC taken from the original report
+Conventional machine learning,Logistic regression (L2) or random forest,Radiomic features and extended clinical variables,Tuned and selected like the graph model
+Clinical baseline,Logistic regression,Tumour volume (primary + nodal GTV),No tuning
+Clinical baseline,Logistic regression,Extended clinical variables,No tuning
+Clinical baseline,Logistic regression,Tumour volume + extended clinical variables,No tuning

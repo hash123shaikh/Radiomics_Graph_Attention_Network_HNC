@@ -1,5 +1,5 @@
 """
-Step 0b. Check the installation and the data before running the study.
+Before step 1 (b). Check the installation and the data before running the study.
 
 Verifies that the required Python packages import, that both cohort folders contain the expected files,
 and that the number of patients and events per endpoint equals that of the paper.

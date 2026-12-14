@@ -1,5 +1,5 @@
 """
-Step 5. Patients and events per endpoint and cohort (eligible patients of the study splits).
+Step 4. Patients and events per endpoint and cohort (eligible patients of the study splits).
 
   python scripts/cohort_summary.py   -> outputs/results/cohort_summary.csv
 """

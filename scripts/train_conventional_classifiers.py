@@ -1,7 +1,7 @@
 """
-Step 10. Conventional classifiers on the same features and splits.
+Step 8. Conventional classifiers on the same whole-tumour features and splits.
 
-grid  feature set   orig (93) | orig+shape (107) | full (479 whole tumour; 1223 primary GTV, incl. wavelet)
+grid  feature set   orig (93) | orig+shape (107) | full (479)
       selection     mrmr | lasso | ucorr (univariate AUC + |r|<0.8 redundancy filter)   (train only)
       k             2, 4, 6, 10, 15
       classifier    logistic L2 (C 0.03, 0.3, 3) | random forest (depth 3, 6)
@@ -11,8 +11,8 @@ plus two simple references: GTV volume alone and clinical-only (logistic).
 Model choice = highest VALIDATION AUC (pooled out-of-fold for MATEUS_CV, HMR+CHUM for MATEUS_COHORT);
 MAASTRO test AUC is reported for every configuration but never used for choosing.
 
-  python scripts/train_conventional_classifiers.py --region total --n_jobs 4
--> outputs/results/conventional/classical[_total]_<task>_<design>.csv and classical[_total]_pred_<task>_<design>.csv.gz
+  python scripts/train_conventional_classifiers.py --n_jobs 4
+-> outputs/results/conventional/classical_total_<task>_<design>.csv and classical_total_pred_<task>_<design>.csv.gz
 """
 import argparse
 import warnings
@@ -123,21 +123,14 @@ def summarise(P):
     return pd.DataFrame(out)
 
 
-CLS_FEAT, PFX = 'total', 'classical_total'
-
-
-def configure(region):
-    """region: 'primary' GTV | 'total' (whole tumour)."""
-    global CLS_FEAT, PFX
-    CLS_FEAT, PFX = region, ('classical' if region == 'primary' else f'classical_{region}')
+PFX = 'classical_total'                 # whole-tumour features
 
 
 def feature_table():
-    return _table(CLS_FEAT)
+    return _table()
 
 
-def run(task, design, region):
-    configure(region)
+def run(task, design):
     G = feature_table()
     sp = [(k, s) for k, s in splits(task, design)]
     rows = []
@@ -157,14 +150,12 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--tasks', nargs='+', default=['DM', 'OS', 'LR'])
     ap.add_argument('--designs', nargs='+', default=['MATEUS_CV', 'MATEUS_COHORT'])
-    ap.add_argument('--region', choices=['primary', 'total'], default='total')
     ap.add_argument('--n_jobs', type=int, default=4)
     a = ap.parse_args()
-    configure(a.region)
     feature_table()
     from joblib import Parallel, delayed
     jobs = [(t, d) for t in a.tasks for d in a.designs]
-    for t, d in Parallel(n_jobs=min(a.n_jobs, len(jobs)), verbose=5)(delayed(run)(t, d, a.region) for t, d in jobs):
+    for t, d in Parallel(n_jobs=min(a.n_jobs, len(jobs)), verbose=5)(delayed(run)(t, d) for t, d in jobs):
         S = pd.read_csv(RES_DIR / f'{PFX}_{t}_{d}.csv')
         print(f'\n=== {t} {d}: top 5 by validation AUC')
         print(S.head(5)[['config', 'val_auc', 'test_auc', 'test_auc_fold_mean']].to_string(index=False))

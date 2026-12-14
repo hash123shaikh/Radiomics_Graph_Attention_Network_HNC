@@ -1,0 +1,19 @@
+region,task,design,model,external_auc
+whole tumour,LR,MATEUS_CV,GTV volume,0.5317948717948718
+whole tumour,LR,MATEUS_CV,clinical (extended),0.709047619047619
+whole tumour,LR,MATEUS_CV,GTV volume + clinical (extended),0.7632234432234432
+whole tumour,LR,MATEUS_COHORT,GTV volume,0.341025641025641
+whole tumour,LR,MATEUS_COHORT,clinical (extended),0.7573260073260073
+whole tumour,LR,MATEUS_COHORT,GTV volume + clinical (extended),0.7538461538461538
+whole tumour,DM,MATEUS_CV,GTV volume,0.8487394957983192
+whole tumour,DM,MATEUS_CV,clinical (extended),0.7719887955182073
+whole tumour,DM,MATEUS_CV,GTV volume + clinical (extended),0.8708683473389357
+whole tumour,DM,MATEUS_COHORT,GTV volume,0.8487394957983192
+whole tumour,DM,MATEUS_COHORT,clinical (extended),0.8319327731092436
+whole tumour,DM,MATEUS_COHORT,GTV volume + clinical (extended),0.8949579831932772
+whole tumour,OS,MATEUS_CV,GTV volume,0.7244444444444446
+whole tumour,OS,MATEUS_CV,clinical (extended),0.6433333333333333
+whole tumour,OS,MATEUS_CV,GTV volume + clinical (extended),0.7232098765432099
+whole tumour,OS,MATEUS_COHORT,GTV volume,0.7244444444444446
+whole tumour,OS,MATEUS_COHORT,clinical (extended),0.6722222222222222
+whole tumour,OS,MATEUS_COHORT,GTV volume + clinical (extended),0.7286419753086419

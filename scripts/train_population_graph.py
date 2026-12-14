@@ -1,10 +1,10 @@
 """
-Population-graph neural networks (one node per patient) for LR, DM and OS on the study splits.
+Step 5. Patient-similarity graph neural networks (one node per patient) for LR, DM and OS on the study splits.
 
 Nodes      every patient of the split (training, validation and MAASTRO test); node features are
-           radiomic features (primary GTV or whole tumour) selected on the training patients only,
-           optionally with the clinical variables of Mateus et al. (T stage, N stage, GTV volume bins);
-           with --clinical burden the volume bins use the total GTV and two nodal-burden variables are added.
+           whole-tumour radiomic features selected on the training patients only, optionally with the
+           clinical variables (T stage, N stage, whole-tumour volume bins, log nodal volume, number of
+           nodal structures).
 Edges      inductive k-nearest-neighbour graph in node-feature space: every node is linked to its
            k nearest TRAINING patients (never to validation or test patients), so validation and test
            predictions are computed from their own features and those of training neighbours only.
@@ -13,13 +13,9 @@ Models     GCN, GraphSAGE, GAT (2 layers) and an MLP without edges (control); pr
 Selection  highest VALIDATION AUC (pooled out-of-fold for MATEUS_CV, HMR+CHUM for MATEUS_COHORT);
            MAASTRO labels are never used for training or choosing.
 
-Steps 6 (main analysis) and 7 (ablation).
-  python scripts/train_population_graph.py --region total --clinical burden --n_jobs 4    (main analysis)
-  python scripts/train_population_graph.py --region primary --clinical mateus             (ablation; and the
-                                                                  two other region x clinical combinations)
--> outputs/results/population_graph/<prefix>_<task>_<design>.csv (one row per configuration) and
-   <prefix>_pred_<task>_<design>.csv.gz (validation and test probabilities);
-   prefix = popgnn[_burden][_total]
+  python scripts/train_population_graph.py --n_jobs 4
+-> outputs/results/population_graph/popgnn_burden_total_<task>_<design>.csv (one row per configuration) and
+   popgnn_burden_total_pred_<task>_<design>.csv.gz (validation and test probabilities)
 """
 import argparse
 import os
@@ -45,27 +41,19 @@ torch.set_num_threads(1)
 OUT = config.GRAPH_RESULTS
 N_SEEDS = 10
 EPOCHS = 150
-CLIN, FEAT, PREFIX = None, None, None
-
-
-def configure(region='total', clinical='burden'):
-    """region: 'primary' GTV | 'total' (whole tumour); clinical: 'mateus' (volume bins) | 'burden'."""
-    global CLIN, FEAT, PREFIX
-    FEAT, CLIN = region, clinical
-    PREFIX = 'popgnn' + ('' if CLIN == 'mateus' else f'_{CLIN}') + ('' if FEAT == 'primary' else f'_{FEAT}')
-
-
-configure()
+PREFIX = 'popgnn_burden_total'          # whole-tumour features + tumour-burden clinical variables
 
 
 def feature_table():
-    return _table(FEAT)
-VOL_BINS = [(0, 11000), (11000, 24000), (24000, 43000), (43000, np.inf)]   # mm^3, Mateus et al.
+    return _table()
+
+
+VOL_BINS = [(0, 11000), (11000, 24000), (24000, 43000), (43000, np.inf)]   # mm^3, as in the CNN benchmark
 
 
 # ── features ────────────────────────────────────────────────────────────────────────────────────
-def mateus_clinical(ids, G):
-    """T stage (T1-T4), N stage (N0, N1, N2+) and GTV volume quartile bins, as in Mateus et al."""
+def clinical_features(ids, G):
+    """T stage (T1-T4), N stage (N0, N1, N2+), whole-tumour volume bins, log nodal volume, number of nodal GTVs."""
     from hnc_popgraph.data.clinical import encode_clinical
     H = pd.concat([encode_clinical('HNPET', harmonized=True)[0], encode_clinical('MAASTRO', harmonized=True)[0]])
     h = H.loc[ids]
@@ -74,11 +62,10 @@ def mateus_clinical(ids, G):
     X['n0'], X['n1'], X['n2+'] = h.n_n0.values, h.n_n1.values, (h.n_n2 + h.n_n3).values
     for t in ('t1', 't2', 't3', 't4'):
         X[t] = h['t_' + t].values
-    if CLIN == 'burden':                          # total GTV (primary + nodal) instead of primary only
-        B = pd.read_csv(config.TUMOUR_BURDEN_CSV, index_col=0).loc[ids]
-        v = B.vol_total.fillna(pd.Series(v, index=ids)).values
-        X['log_nodal'] = np.log1p(B.vol_nodal.fillna(0).values) / 12
-        X['n_nodal'] = np.minimum(B.n_nodal_gtv.fillna(0).values, 4) / 4
+    B = pd.read_csv(config.TUMOUR_BURDEN_CSV, index_col=0).loc[ids]   # whole tumour = primary + nodal GTVs
+    v = B.vol_total.fillna(pd.Series(v, index=ids)).values
+    X['log_nodal'] = np.log1p(B.vol_nodal.fillna(0).values) / 12
+    X['n_nodal'] = np.minimum(B.n_nodal_gtv.fillna(0).values, 4) / 4
     for i, (a, b) in enumerate(VOL_BINS):
         X[f'vol{i}'] = ((v >= a) & (v < b)).astype(float)
     return X.astype(np.float32)
@@ -172,7 +159,7 @@ def run_split(task, fold, split, G):
     tr_idx = list(range(n_tr))
     y = np.array([split['labels'][p] for p in ids], dtype=np.float32)
     role = np.array(['train'] * n_tr + ['val'] * n_va + ['test'] * len(split['test']))
-    C = mateus_clinical(ids, G).values
+    C = clinical_features(ids, G).values
     rows = []
 
     def record(cfg, prob):
@@ -181,7 +168,7 @@ def run_split(task, fold, split, G):
             rows.append(pd.DataFrame({'config': cfg, 'fold': fold, 'split': s, 'patient_id': np.array(ids)[msk],
                                       'label': y[msk], 'prob': prob[msk]}))
 
-    # clinical only (Mateus variables), every model
+    # clinical variables only, every model
     for gk, kind in product(GRID['graph_k'], GRID['model']):
         if kind == 'mlp' and gk != GRID['graph_k'][0]:
             continue
@@ -229,8 +216,7 @@ def summarise(P):
     return pd.DataFrame(out)
 
 
-def job(task, design, fold, split, region, clinical):
-    configure(region, clinical)          # joblib workers re-import this module
+def job(task, design, fold, split):
     return run_split(task, fold, split, feature_table())
 
 
@@ -238,15 +224,12 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--tasks', nargs='+', default=['LR', 'DM', 'OS'])
     ap.add_argument('--designs', nargs='+', default=['MATEUS_CV', 'MATEUS_COHORT'])
-    ap.add_argument('--region', choices=['primary', 'total'], default='total')
-    ap.add_argument('--clinical', choices=['mateus', 'burden'], default='burden')
     ap.add_argument('--n_jobs', type=int, default=4)
     a = ap.parse_args()
-    configure(a.region, a.clinical)
     from joblib import Parallel, delayed
     feature_table()
     jobs = [(t, d, k or 0, s) for t in a.tasks for d in a.designs for k, s in splits(t, d)]
-    res = Parallel(n_jobs=a.n_jobs, verbose=10)(delayed(job)(*j, a.region, a.clinical) for j in jobs)
+    res = Parallel(n_jobs=a.n_jobs, verbose=10)(delayed(job)(*j) for j in jobs)
     for t in a.tasks:
         for d in a.designs:
             P = pd.concat([r for (tt, dd, _, _), r in zip(jobs, res) if tt == t and dd == d])
