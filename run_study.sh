@@ -31,6 +31,8 @@ step 6  "select models on validation; graph vs no-graph" $PY scripts/compare_gra
 step 7  "retrain selected models with new seeds"         $PY scripts/seed_robustness.py --n_jobs "$J"
 step 8  "conventional classifiers and clinical baselines" $PY scripts/train_conventional_classifiers.py --n_jobs "$J"
 step 9  "evaluation: equivalence, calibration, baselines" $PY scripts/evaluate.py
-step 10 "tables"                                         $PY reporting/make_tables.py
-step 11 "figures"                                        $PY reporting/make_figures.py
+step 10 "why the graph does not help, and when it could" bash -c "
+        $PY scripts/graph_mechanisms.py --n_jobs $J && $PY scripts/graph_mechanisms.py --summarise"
+step 11 "tables"                                         $PY reporting/make_tables.py
+step 12 "figures"                                        $PY reporting/make_figures.py
 echo "=== Done. Results: outputs/results/   Tables: tables/   Figures: figures/"

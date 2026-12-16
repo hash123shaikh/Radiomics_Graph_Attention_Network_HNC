@@ -16,6 +16,13 @@ Data: 294 patients from four Canadian centres (development) and 137 patients fro
 comparisons, gave almost the same risk to each patient (Spearman 0.96–0.97) and placed 81–88% of test
 patients in the same low / intermediate / high risk group.
 
+**Why, and when a graph could help.** Links built from CT features connect patients whose features
+already say the same thing, so the neighbours add no outcome information (step 10). Graphs from clinical
+variables, random links and two published graph methods behaved the same way. In a controlled experiment
+the graph began to help only once links carried information the patient's own features did not, and the
+gain tracked that added information (Spearman 0.66). This added information can be checked with a simple
+logistic model before any graph network is built.
+
 <p align="center">
   <img src="figures/fig2_method_overview.png" width="100%" alt="Method: whole-tumour radiomic features, patient-similarity graph, two message-passing layers, and the identical network without the graph">
 </p>
@@ -112,12 +119,13 @@ N_JOBS=12 ./run_study.sh     # more parallel workers (default 4)
 | 7 | `scripts/seed_robustness.py` | retrains the selected models with ten new blocks of random seeds | `…/population_graph/*_seed_robustness.csv` |
 | 8 | `scripts/train_conventional_classifiers.py` | logistic regression, random forest, and tumour-volume and clinical baselines | `outputs/results/conventional/` |
 | 9 | `scripts/evaluate.py` | equivalence test (±0.05 AUC), matched comparison, calibration, baselines | `outputs/results/evaluation/` |
-| 10 | `reporting/make_tables.py` | every table as CSV | `tables/` |
-| 11 | `reporting/make_figures.py` | every figure as PNG and PDF | `figures/` |
+| 10 | `scripts/graph_mechanisms.py` | why the graph adds nothing and when it could: graph statistics, graphs from clinical variables and random links, links with controlled outcome information, and two published graph methods, each against its no-graph version | `outputs/results/mechanism/` |
+| 11 | `reporting/make_tables.py` | every table as CSV | `tables/` |
+| 12 | `reporting/make_figures.py` | every figure as PNG and PDF | `figures/` |
 
 **Run time.** Steps 1–3 read every DICOM series once. Step 5 dominates: about 67,000 network trainings
 (18 splits × 370 configurations × 10 seeds), roughly 10 CPU-hours, so about 3 hours with `N_JOBS=4`.
-Step 7 needs about 1.5 CPU-hours; the other steps take minutes.
+Step 7 needs about 1.5 CPU-hours and step 10 about 10 CPU-hours (40 minutes with `N_JOBS=18`); the other steps take minutes.
 
 ### How the graph model works (step 5)
 
@@ -146,6 +154,7 @@ Step 7 needs about 1.5 CPU-hours; the other steps take minutes.
 | `fig5_calibration` | observed against predicted risk |
 | `fig6_model_comparison` | external AUC of all models: graph, no graph, conventional ML, published CNN, baselines |
 | `fig7_graph_configurations` | all 162 graph models: validation vs external AUC; graph effect by number of neighbours and GNN type |
+| `fig8_when_graph_helps` | why CT links add nothing, other graph sources and published methods, and the dose-response with informative links |
 | `figS1_matched_pairs` | graph minus no-graph model for all 1944 configurations with identical features |
 | `figS2_seed_robustness` | external AUC after retraining with new random seeds |
 | `figS3_all_configurations` | external AUC of all graph models per setting |
@@ -163,6 +172,7 @@ Step 7 needs about 1.5 CPU-hours; the other steps take minutes.
 | `table3_graph_vs_no_graph.csv` | external AUC of the selected graph and no-graph models, with the equivalence test |
 | `table4_risk_groups.csv` | events / patients per predicted-risk group, and agreement between the two models |
 | `table5_external_auc.csv` | external AUC of all models next to the published CNN |
+| `table6_graph_sources.csv` | graph statistics and graph-minus-no-graph AUC for every graph source and published method |
 
 **Results of our run** are in [`results/`](results/) (aggregated, no patient data). The per-patient
 predictions that some figures need are not shared, because they are derived from patient data; run the

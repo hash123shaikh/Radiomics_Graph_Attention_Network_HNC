@@ -11,6 +11,7 @@ Writes figures/<name>.png (300 dpi) and figures/<name>.pdf:
   fig5_calibration            observed against predicted risk
   fig6_model_comparison       external AUC of all models (graph, no graph, conventional ML, CNN, baselines)
   fig7_graph_configurations   all 162 graph models: validation vs external AUC; graph effect by neighbours
+  fig8_when_graph_helps       when patient links help: graph statistics, real and published graphs, dose-response
   figS1_matched_pairs         graph minus no-graph model for all 1944 matched configurations
   figS2_seed_robustness       external AUC after retraining with new random seeds
   figS3_all_configurations    external AUC of all graph models per setting
@@ -284,6 +285,77 @@ def fig7_graph_configurations(D):
         save(fig, 'fig7_graph_configurations', tight=False)
 
 
+# ── Figure 8 ────────────────────────────────────────────────────────────────────────────────────
+def fig8_when_graph_helps():
+    from scipy.stats import spearmanr
+    V, M = C.mechanism()
+    real = ['ct_features', 'clinical_variables', 'random']
+    pub = ['parisot', 'hgnn']
+    informed = sorted(g for g in M.graph.unique() if g.startswith('informed'))
+    col = {'ct_features': BLUE, 'clinical_variables': PURPLE, 'random': GREY, 'parisot': RED, 'hgnn': ORANGE}
+    with plt.rc_context({'axes.labelsize': 9.5, 'xtick.labelsize': 8.5, 'ytick.labelsize': 8.5}):
+        fig, axes = plt.subplots(2, 2, figsize=(9.0, 7.0))
+        # a: why CT links add nothing: information in neighbours vs redundancy
+        ax = axes[0, 0]
+        for g in real:
+            x = M[M.graph == g]
+            ax.scatter(x.redundancy_r2, x.neighbour_label_auc, s=34, color=col[g], edgecolor='white', lw=0.5,
+                       label=C.GRAPH_NAMES[g], zorder=3)
+        ax.axhline(0.5, color=GREY, ls='--', lw=0.8)
+        ax.set_xlabel('Redundancy: neighbours\' features predicted\nfrom own features ($R^2$)')
+        ax.set_ylabel('Outcome information in neighbours\n(neighbour-label AUC)')
+        ax.legend(loc='lower right', fontsize=7.8)
+        ax.set_title('CT-feature links are redundant')
+        # b: real and published graphs vs their no-graph versions
+        ax = axes[0, 1]
+        names = real + pub
+        for j, g in enumerate(names):
+            d = V[V.variant == g].delta.values
+            ax.boxplot(d, positions=[j], widths=0.55, showfliers=False, patch_artist=True,
+                       boxprops=dict(facecolor=col[g], alpha=0.45, edgecolor=col[g]), medianprops=dict(color=INK, lw=1.3),
+                       whiskerprops=dict(color=col[g]), capprops=dict(color=col[g]))
+            ax.scatter(np.full(len(d), j) + np.random.default_rng(j).uniform(-0.15, 0.15, len(d)), d, s=7, color=col[g], alpha=0.7, zorder=3)
+        ax.axhspan(-0.05, 0.05, color=BAND, zorder=0); ax.axhline(0, color=INK2, lw=0.8)
+        ax.set_xticks(range(len(names)))
+        ax.set_xticklabels(['CT\nfeatures', 'Clinical\nvariables', 'Random', 'Population\nGCN', 'Hyper-\ngraph'])
+        ax.set_ylabel('AUC difference\n(graph $-$ same network without graph)')
+        ax.set_ylim(-0.12, 0.12)
+        ax.set_title('Real-data and published graphs')
+        # c: dose-response with informative links
+        ax = axes[1, 0]
+        qs = [0.0] + [float(g.split('q')[1]) for g in informed]
+        gs = ['ct_features'] + informed
+        for t, c in zip(C.TASKS, (BLUE, GREEN, ORANGE)):
+            med = [V[(V.variant == g) & (V.task == t)].delta.median() for g in gs]
+            ax.plot(np.array(qs) * 100, med, marker='o', color=c, lw=1.5, label=C.TNAME[t])
+        ax.axhspan(-0.05, 0.05, color=BAND, zorder=0); ax.axhline(0, color=INK2, lw=0.8)
+        ax.set_xlabel('Links replaced by patients with the same outcome (%)')
+        ax.set_ylabel('AUC difference (graph $-$ no graph)\nmedian over settings')
+        ax.legend(fontsize=7.8, loc='upper left')
+        ax.set_title('Benefit appears only with informative links')
+        # d: added information predicts the benefit
+        ax = axes[1, 1]
+        for g in informed + ['random', 'clinical_variables', 'ct_features']:
+            x = M[M.graph == g]
+            c = col.get(g, '#9ecae1' if g != 'ct_features' else BLUE)
+            if g.startswith('informed'):
+                c = plt.cm.Greens(0.35 + 0.6 * qs[gs.index(g)] / max(qs))
+            ax.scatter(x.added_info, x.delta, s=24 if g in real else 20, color=c, edgecolor='white', lw=0.4, zorder=4 if g in real else 3)
+        Md = M.dropna(subset=['added_info'])
+        rho = spearmanr(Md.added_info, Md.delta).correlation
+        ax.axhspan(-0.05, 0.05, color=BAND, zorder=0); ax.axhline(0, color=INK2, lw=0.8); ax.axvline(0, color=INK2, lw=0.8)
+        ax.text(0.04, 0.95, f'Spearman $\\rho$ = {rho:.2f}', transform=ax.transAxes, va='top', fontsize=8.5, color=INK2)
+        ax.set_xlabel('Information added by the neighbours\n(AUC gain over own features, logistic model)')
+        ax.set_ylabel('AUC difference (graph $-$ no graph)')
+        ax.set_title('Added information predicts the benefit')
+        h = [Line2D([], [], marker='o', ls='', color=col[g], label=C.GRAPH_NAMES[g]) for g in ('ct_features', 'clinical_variables', 'random')]
+        h += [Line2D([], [], marker='o', ls='', color=plt.cm.Greens(0.75), label='Informed links (simulation)')]
+        ax.legend(handles=h, fontsize=7.3, loc='upper left', bbox_to_anchor=(0.0, 0.9))
+        letters(axes, size=9.5)
+        fig.tight_layout(h_pad=1.6, w_pad=1.6)
+        save(fig, 'fig8_when_graph_helps')
+
+
 # ── Supplementary figures ───────────────────────────────────────────────────────────────────────
 def figS1_matched_pairs(D):
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.8), sharey=True)
@@ -376,6 +448,7 @@ if __name__ == '__main__':
     fig6_model_comparison(C.family_selection(), C.conventional_selected())
     D = C.matched_pairs()
     fig7_graph_configurations(D)
+    fig8_when_graph_helps()
     figS1_matched_pairs(D)
     figS2_seed_robustness()
     figS3_all_configurations()

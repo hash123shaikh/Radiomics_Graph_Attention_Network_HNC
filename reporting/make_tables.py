@@ -8,6 +8,7 @@ Writes tables/<name>.csv:
   table3_graph_vs_no_graph   external AUC of the selected graph and no-graph models, with equivalence test
   table4_risk_groups         events / patients in low, intermediate and high predicted risk groups
   table5_external_auc        external AUC of all models next to the published CNN
+  table6_graph_sources       graph statistics and graph-minus-control AUC for every graph source
 """
 import glob
 import json
@@ -170,9 +171,26 @@ def table5_external_auc():
                                      'logistic_or_rf', 'tumour_volume', 'graph_above_cnn']), 'table5_external_auc')
 
 
+# ── Table 6 ─────────────────────────────────────────────────────────────────────────────────────
+def table6_graph_sources():
+    V, M = C.mechanism()
+    order = ['ct_features', 'clinical_variables', 'random', 'parisot', 'hgnn'] + sorted(g for g in M.graph.unique() if g.startswith('informed'))
+    rows = []
+    for g in order:
+        x, v = M[M.graph == g], V[V.variant == g]
+        name = C.GRAPH_NAMES[g] if g in C.GRAPH_NAMES else f"Informed links, {float(g.split('q')[1]) * 100:.0f}% (simulation)"
+        st = lambda c: f'{x[c].median():.3f}' if c in x and x[c].notna().any() else ''
+        rows.append([name, st('excess_homophily'), st('neighbour_label_auc'), st('redundancy_r2'), st('added_info'),
+                     f'{v.delta.median():+.3f} ({v.delta.min():+.3f} to {v.delta.max():+.3f})',
+                     f'{100 * v.equivalent.mean():.0f}%', f'{100 * v.better.mean():.0f}%'])
+    save(pd.DataFrame(rows, columns=['graph', 'excess_homophily', 'neighbour_label_auc', 'redundancy_r2', 'added_information',
+                                     'auc_difference_median_range', 'equivalent', 'graph_better']), 'table6_graph_sources')
+
+
 if __name__ == '__main__':
     table1_patients()
     table2_models()
     table3_graph_vs_no_graph()
     table4_risk_groups()
     table5_external_auc()
+    table6_graph_sources()

@@ -20,6 +20,7 @@ from hnc_popgraph.benchmark import CNN_AUC  # noqa: E402,F401
 PG = config.GRAPH_RESULTS                    # outputs/results/population_graph
 CL = config.CLASSICAL_RESULTS                # outputs/results/conventional
 EV = PG.parent / 'evaluation'                # outputs/results/evaluation
+MX = PG.parent / 'mechanism'                 # outputs/results/mechanism (graph_mechanisms.py)
 FIGURES = ROOT / 'figures'
 TABLES = ROOT / 'tables'
 PREFIX = 'popgnn_burden_total'               # whole-tumour features + tumour-burden clinical variables
@@ -129,3 +130,24 @@ def matched_pairs():
     D = pd.concat(rows)
     assert len(D) == 1944, len(D)
     return D
+
+
+GRAPH_NAMES = {'ct_features': 'CT features (main analysis)', 'clinical_variables': 'Clinical variables',
+               'random': 'Random links', 'parisot': 'Population GCN (Parisot et al.)', 'hgnn': 'Hypergraph network (HGNN)'}
+
+
+def mechanism():
+    """Graph statistics and graph-minus-control AUC per setting, for every graph variant (graph_mechanisms.py).
+
+    added_info = AUC gain when the neighbours' mean outcome is added to a logistic model of the patient's own
+    features (test patients); excess_homophily = share of neighbours with the same outcome minus chance.
+    """
+    V = pd.read_csv(MX / 'graph_variants.csv')
+    S = pd.read_csv(MX / 'graph_statistics.csv')
+    S['added_info'] = S.lr_own_plus_neighbours_auc - S.lr_own_auc
+    S['excess_homophily'] = S.homophily - S.homophily_random
+    keys = ['task', 'design', 'inputs']
+    s = S.groupby(keys + ['graph'])[['added_info', 'excess_homophily', 'neighbour_label_auc', 'redundancy_r2']].mean().reset_index()
+    v = V.groupby(keys + ['variant']).agg(delta=('delta', 'mean'), equivalent=('equivalent', 'mean'),
+                                           better=('better', 'mean')).reset_index().rename(columns={'variant': 'graph'})
+    return V, s.merge(v, on=keys + ['graph'], how='right')

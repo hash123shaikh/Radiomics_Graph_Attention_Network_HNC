@@ -20,6 +20,8 @@ derived from patient data. Run the pipeline on the public TCIA data to regenerat
 | `evaluation/matched_cluster.csv` | median graph minus no-graph difference over all matched pairs, patient-level bootstrap CI | `scripts/evaluate.py` |
 | `evaluation/grid_distribution.csv` | external AUC over all 162 graph models per setting | `scripts/evaluate.py` |
 | `evaluation/calibration.csv` | calibration intercept and slope of the selected graph model | `scripts/evaluate.py` |
+| `mechanism/graph_statistics.csv` | per graph and split: homophily, neighbour-label AUC, redundancy, information added by the neighbours | `scripts/graph_mechanisms.py` |
+| `mechanism/graph_variants.csv` | external AUC of every graph variant against its no-graph version, with paired bootstrap CI | `scripts/graph_mechanisms.py` |
 | `evaluation/simple_baselines.csv` | logistic regression on tumour volume, on the clinical variables, and on both | `scripts/evaluate.py` |
 
 `popgnn_burden_total` means graph models on whole-tumour features (primary + nodal GTV) with the

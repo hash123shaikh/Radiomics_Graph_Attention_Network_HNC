@@ -1,0 +1,11 @@
+graph,excess_homophily,neighbour_label_auc,redundancy_r2,added_information,auc_difference_median_range,equivalent,graph_better
+CT features (main analysis),0.010,0.692,0.834,-0.000,-0.000 (-0.040 to +0.025),83%,0%
+Clinical variables,0.012,0.621,0.499,-0.000,+0.008 (-0.059 to +0.068),56%,6%
+Random links,-0.002,0.508,-0.106,-0.000,-0.015 (-0.050 to +0.017),58%,0%
+Population GCN (Parisot et al.),,,,,+0.009 (-0.013 to +0.054),75%,0%
+Hypergraph network (HGNN),,,,,-0.003 (-0.013 to +0.014),83%,0%
+"Informed links, 2% (simulation)",0.014,0.704,0.827,-0.000,+0.004 (-0.040 to +0.033),81%,0%
+"Informed links, 5% (simulation)",0.020,0.752,0.811,0.002,+0.010 (-0.028 to +0.061),61%,6%
+"Informed links, 10% (simulation)",0.030,0.843,0.794,0.012,+0.021 (-0.029 to +0.116),33%,25%
+"Informed links, 20% (simulation)",0.048,0.928,0.759,0.053,+0.048 (-0.045 to +0.219),3%,61%
+"Informed links, 30% (simulation)",0.064,0.958,0.713,0.088,+0.108 (+0.021 to +0.337),0%,83%
